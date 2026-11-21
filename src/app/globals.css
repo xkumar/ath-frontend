@@ -1,0 +1,17 @@
+:root{
+  --body:var(--font-inter),"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:var(--font-inter),"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+/* Chatbase chat bubble: on phones and tablets it floats above the trip page's sticky bottom bar (56px) while that bar is showing */
+@media (max-width: 1000px) {
+  #chatbase-bubble-button { transition: bottom 0.3s ease; }
+  html[data-trip-bar] #chatbase-bubble-button { bottom: 76px !important; }
+  html[data-trip-bar] #chatbase-bubble-window { bottom: 140px !important; }
+}
+@media (prefers-reduced-motion: reduce) { #chatbase-bubble-button { transition: none; } }
+
+/* the chat bubble and its greeting step aside while a pop-up (inquiry form, photo viewer, menu) is open, so they never cover its fields */
+body:has(#frame.lock) #chatbase-bubble-button,
+body:has(#frame.lock) #chatbase-bubble-window,
+body:has(#frame.lock) #chatbase-message-bubbles { display: none !important; }
