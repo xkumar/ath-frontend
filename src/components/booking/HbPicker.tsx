@@ -10,7 +10,7 @@ const rest = COUNTRIES.filter((c) => !PRIORITY.includes(c[0]));
 
 const Flag = ({ iso }: { iso: string }) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img className="hb-fl" src={`/m/flags/${iso.toLowerCase()}.png`} alt={`Flag of ${byIso(iso)?.[1] ?? iso}`} width={24} height={18} loading="lazy" />
+  <img className="hb-fl" src={iso.toLowerCase() === "np" ? "/m/flags/np.svg" : `/m/flags/${iso.toLowerCase()}.png`} alt={`Flag of ${byIso(iso)?.[1] ?? iso}`} width={24} height={18} loading="lazy" />
 );
 const Chev = () => (
   <Icon name="ui-chevron-down" />

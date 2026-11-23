@@ -1,4 +1,3 @@
-import { num } from "@/lib/tripHtml";
 import { Icon } from "@/icons/Icon";
 import type { Trip } from "@/lib/types";
 
@@ -21,34 +20,29 @@ export function Crumbs({ t }: { t: Trip }) {
 
 export function Head({ t }: { t: Trip }) {
   const r = t.rating;
-  const parts: React.ReactNode[] = [];
-  if (r.show && r.count) {
-    parts.push(
-      <span key="ta" className="tp-ta">
-        <Icon name="brand-tripadvisor" />
-        <span className="tp-stars" aria-hidden="true">
-          {Array.from({ length: 5 }, (_, i) => (
-            <Icon key={i} name="ui-star" />
-          ))}
-        </span>
-        <b>{num(r.count)} reviews</b> on Tripadvisor
-      </span>,
-    );
-  }
-  if (r.show) {
-    parts.push(
-      <span key="rec">
-        Recommended by <b>99%</b> of travellers
-      </span>,
-    );
-  }
+  const reviews = r.count ? `${r.count} reviews in TripAdvisor` : null;
   return (
     <header className="tp-head">
       <div className="tp-title">
         <h1 className={t.display_title.length > 56 ? "tp-h1-s" : t.display_title.length > 44 ? "tp-h1-m" : undefined}>{t.display_title}</h1>
-        {parts.length ? (
+        {r.show ? (
           <p className="tp-rate">
-            {parts.flatMap((p, i) => (i ? [<span key={`d${i}`} className="tp-dot" aria-hidden="true" />, p] : [p]))}
+            {reviews ? (
+              <span className="tp-ta">
+                <Icon name="ui-ta-bubbles" className="tp-bub" />
+                {r.url ? (
+                  <a href={r.url} target="_blank" rel="noopener noreferrer">
+                    {reviews}
+                  </a>
+                ) : (
+                  <span>{reviews}</span>
+                )}
+              </span>
+            ) : null}
+            <span className="tp-rec">
+              <Icon name="ui-heart-badge" />
+              Recommended by 99% of travelers
+            </span>
           </p>
         ) : null}
       </div>

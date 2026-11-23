@@ -28,7 +28,7 @@ export default async function SiteMapPage() {
           <p className="ds-lead">Every page of the website in one list.</p>
         </header>
         {m ? (
-          <div className="sm">
+          <div className="smap">
             <section className="sm-sec" aria-labelledby="sm-company">
               <h2 id="sm-company">Company</h2>
               <ul>

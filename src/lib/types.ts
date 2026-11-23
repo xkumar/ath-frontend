@@ -60,7 +60,7 @@ export type Trip = {
   map: { image: string | null; file: string | null; elevation: { day?: string; label: string; altitude_m: number }[]; distance: { rows: { day: string; start: string; end: string; distance: { km: string; mi: string } | null; duration: string | null; altitude: { m: number; ft: number } | null }[]; total: { km: string; mi: string } | null } | null };
   video: { url: string; title: string | null } | null;
   faqs: { name: string; items: { question: string; answer: string }[] }[];
-  good_to_know: { intro: string | null; items: { title: string; body: string }[] };
+  good_to_know: { title?: string; intro: string | null; items: { title: string; body: string }[] };
   reviews: { name: string; country: string | null; rating: number; title: string | null; body: string; source: string; date: string | null; this_trip: boolean }[];
   video_reviews: { title: string; code: string; thumbnail: string | null }[];
   different: { title: string; items: { icon: { url: string; alt: string } | null; title: string; html: string }[] };

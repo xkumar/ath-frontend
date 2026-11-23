@@ -222,11 +222,11 @@ export function Faqs({ t }: { t: Trip }) {
 export function Good({ t }: { t: Trip }) {
   const g = t.good_to_know;
   const list = useExpandAll(g.items.length, (i) => i === 0);
-  if (!g.items.length && !g.intro) return null;
+  if (!g.items.length) return null;   // shown only when there is at least one topic
   return (
     <section className="tp-sec" id="tp-good" aria-labelledby="tp-gd-h">
       <div className="tp-sh">
-        <h2 id="tp-gd-h">Good to know</h2>
+        <h2 id="tp-gd-h">{g.title || "Good to know"}</h2>
         <button className="tp-ea" id="tp-gea" type="button" aria-pressed={list.all} onClick={list.toggleAll}>
           {list.all ? "Collapse all" : "Expand all"}
         </button>

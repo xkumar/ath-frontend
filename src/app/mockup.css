@@ -103,7 +103,7 @@ a{color:inherit}
 .opt img{width:32px;height:20px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
 .opt span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .opt b{font-weight:600;font-size:14px}
-.opt small{color:var(--mmute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.opt small{color:#4A4A4A;font-size:12.5px;font-variant-numeric:tabular-nums}
 .opt i{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--mline);flex:none;display:grid;place-items:center}
 .opt[aria-checked="true"]{background:var(--m1)}
 .opt[aria-checked="true"] i{border-color:var(--mink);background:var(--gold)}
@@ -1279,7 +1279,7 @@ details[open]>summary>svg{transform:rotate(180deg)}
 .tp-gd table{width:calc(100% - 32px);margin:0 16px 12px;border-collapse:collapse;font-size:14px;line-height:20px}
 .tp-gd th,.tp-gd td{padding:8px 0;text-align:left;border-top:1px solid var(--line);color:var(--t2ink)}
 .tp-gd thead th{font:600 12px/16px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-top:0}
-.tp-gd tbody th{font-weight:500}
+.tp-gd tbody th{font-weight:500;color:var(--t2head)}
 .tp-gd td{text-align:right;font-weight:700;color:var(--t2head);font-variant-numeric:tabular-nums}
 .tp-bnote{margin:0;font-size:13px;line-height:20px;color:var(--muted)}
 .tp-trust{list-style:none;margin:4px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13px;line-height:20px;color:var(--t2ink)}
@@ -3336,7 +3336,6 @@ a.ac-chip{text-decoration:none}
 .tp-pk2 .pi svg,.tp-pkd>summary .pi svg{width:26px;height:26px;display:block}
 .rsrc svg{width:14px;height:14px;flex:none;display:block}
 .tmr .rsrc svg{width:28px;height:28px}
-.tp-ta svg{width:20px;height:20px;flex:none}
 /* trip page: a thin stroke around the trek map (drawn over the picture; the old inset shadow was hidden under it) */
 .tp-mapimg{outline:1px solid var(--line);outline-offset:-1px}
 .tp-mapimg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -4524,18 +4523,42 @@ html[data-hdr-away] .hdr{transform:translateY(-100%);visibility:hidden;transitio
 #tp-itinerary .tp-dn{color:var(--ink)}
 
 /* /site-map/: every page of the site in lists (company, each destination with its activities and trips, the blog) */
-.sm{display:grid;gap:clamp(28px,3.6cqi,48px);padding:0 0 clamp(40px,5cqi,72px)}
+.smap{display:grid;gap:clamp(28px,3.6cqi,48px);padding:0 0 clamp(40px,5cqi,72px)}
 .sm-sec{padding-top:clamp(20px,2.4cqi,28px);border-top:1px solid var(--line)}
-.sm h2{margin:0 0 16px;font-size:clamp(22px,2cqi,28px);line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--t2head)}
-.sm h3{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--t2head)}
-.sm a{color:inherit;text-decoration:none}
-.sm a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
-.sm a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
-.sm ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.sm li{font-size:15px;line-height:24px;color:var(--t2ink)}
+.smap h2{margin:0 0 16px;font-size:clamp(22px,2cqi,28px);line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--t2head)}
+.smap h3{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--t2head)}
+.smap a{color:inherit;text-decoration:none}
+.smap a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.smap a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.smap ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.smap li{font-size:15px;line-height:24px;color:var(--t2ink)}
 .sm-sec>ul{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:24px}
 .sm-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;align-items:start}
 .sm-grp h3 a{color:var(--t2head)}
 @container (max-width: 1000px){ .sm-cols{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @container (max-width: 640px){ .sm-cols{grid-template-columns:1fr} }
 
+
+/* trip page: the Tripadvisor line under the title, as on the current site: green bubbles, the review count as a link, then a heart and "Recommended by" */
+.tp-rate{gap:8px 20px}
+.tp-ta{display:inline-flex;align-items:center;gap:10px}
+.tp-ta .tp-bub{width:68px;height:12px;flex:none}
+.tp-ta a{color:var(--t2ink);text-decoration:underline;text-underline-offset:3px}
+.tp-ta a:hover{color:var(--t2head)}
+.tp-rec{display:inline-flex;align-items:center;gap:8px}
+.tp-rec svg{width:24px;height:24px;flex:none}
+
+/* the Nepal flag is taller than wide: show all of it inside the flag box everywhere (the other flags are cropped to fill it), without the box outline */
+img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border-radius:0!important}
+
+/* Meet our team: the short text under the title is normal body text (rich text, cut at 250 characters with Read more) */
+.tm-lead{margin-top:16px;text-align:center}
+.tm-lead .tm-rich{font-size:17px;line-height:28px;color:var(--t2ink)}
+.tm-lead .tm-rich p{margin:0 0 12px}
+.tm-lead .tm-rich a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.tm-lead .tmp-rm{display:inline-block;margin-top:4px}
+@media (max-width:760px){.tm-lead{text-align:left}}
+
+/* booking form: a select that still shows its "Select..." choice is greyed like the placeholder of the text fields (the open list keeps normal text) */
+.hb-f select:has(option[value=""]:checked){color:var(--muted)}
+.hb-f select option{color:var(--ink)}

@@ -29,7 +29,7 @@ const present = (t: Trip): Record<string, boolean> => ({
   "tp-map": hasMapPart(t),
   "tp-videosec": hasVideo(t),
   "tp-faqs": t.faqs.length > 0,
-  "tp-good": t.good_to_know.items.length > 0 || !!t.good_to_know.intro,
+  "tp-good": t.good_to_know.items.length > 0,   // the section needs at least one topic
   "tp-reviews": t.reviews.length > 0,
 });
 
