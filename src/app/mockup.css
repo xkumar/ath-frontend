@@ -292,7 +292,7 @@ a{color:inherit}
 /* the peak sits at about 43% of the video width: when the frame is narrower than the video, shift the crop so the peak stays centred */
 @container (max-width: 1000px){ .hero-bg video{object-position:40% 50%} }
 .hero-shade{position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.34) 38%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.78) 100%)}
+  background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.16) 38%,rgba(0,0,0,.2) 62%,rgba(0,0,0,.6) 100%)}
 .hero-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   padding:clamp(40px,5cqi,64px) clamp(16px,2cqi,24px) clamp(24px,3cqi,32px)}
 .hero h1{--h1:clamp(32px,4.2cqi,44px);margin:0;font-weight:700;font-size:var(--h1);line-height:calc(var(--h1) + 8px);letter-spacing:-.02em;white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -2322,7 +2322,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* the peak sits at about 43% of the video width: when the frame is narrower than the video, shift the crop so the peak stays centred */
 @container (max-width: 1000px){ .hero-bg video{object-position:40% 50%} }
 .hero-shade{position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.34) 38%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.78) 100%)}
+  background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.16) 38%,rgba(0,0,0,.2) 62%,rgba(0,0,0,.6) 100%)}
 .hero-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   padding:clamp(40px,5cqi,64px) clamp(16px,2cqi,24px) clamp(24px,3cqi,32px)}
 .hero h1{--h1:clamp(32px,4.2cqi,44px);margin:0;font-weight:700;font-size:var(--h1);line-height:calc(var(--h1) + 8px);letter-spacing:-.02em;white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -4562,3 +4562,7 @@ img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border
 /* booking form: a select that still shows its "Select..." choice is greyed like the placeholder of the text fields (the open list keeps normal text) */
 .hb-f select:has(option[value=""]:checked){color:var(--muted)}
 .hb-f select option{color:var(--ink)}
+
+/* short itinerary: "Day 01" and its text start on the same line (the label was 14/20 and the text 15/24, so the label sat higher) */
+.tp-flat li{align-items:baseline}
+.tp-flat li span{font-size:15px;line-height:24px}

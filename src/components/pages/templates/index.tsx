@@ -10,6 +10,7 @@ import { FleetsTemplate } from "@/components/pages/templates/FleetsTemplate";
 import { NewsletterTemplate } from "@/components/pages/templates/NewsletterTemplate";
 import { ReviewsTemplate } from "@/components/pages/templates/ReviewsTemplate";
 import { ResponsibleTravelTemplate } from "@/components/pages/templates/ResponsibleTravelTemplate";
+import { ResponsibleProjectTemplate } from "@/components/pages/templates/ResponsibleProjectTemplate";
 import { PolicyTemplate } from "@/components/pages/templates/PolicyTemplate";
 import { LegalDocumentsTemplate } from "@/components/pages/templates/LegalDocumentsTemplate";
 import { AffiliationsTemplate } from "@/components/pages/templates/AffiliationsTemplate";
@@ -37,6 +38,7 @@ export const TEMPLATES: Record<string, ComponentType<{ page: CmsPage<any, any> }
   "legal-documents": LegalDocumentsTemplate,
   policy: PolicyTemplate,
   "responsible-travel": ResponsibleTravelTemplate,
+  "responsible-project": ResponsibleProjectTemplate,
   reviews: ReviewsTemplate,
   newsletter: NewsletterTemplate,
   "find-trips": FindTripsTemplate,

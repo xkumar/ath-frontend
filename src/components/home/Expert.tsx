@@ -50,7 +50,7 @@ export function Expert({ data }: { data: ExpertData }) {
               <h2 id="sx-h">{data.heading}</h2>
               {data.text ? <p>{data.text}</p> : null}
               {data.button_label ? (
-                <a className="sx-btn" href={data.button_url || "/contact-us/"} {...(/^https?:/i.test(data.button_url ?? "") ? { target: "_blank", rel: "noopener" } : {})}>
+                <a className="sx-btn" href={data.button_url || "/contact-us/"} target="_blank" rel="noopener noreferrer">
                   <Icon name="ui-calendar" />{" "}
                   {data.button_label}
                 </a>
