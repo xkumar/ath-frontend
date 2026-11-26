@@ -11,13 +11,13 @@ import type { Trip } from "@/lib/types";
 const ALL_TABS: [string, string][] = [
   ["tp-overview", "Overview"],
   ["tp-itinerary", "Itinerary"],
-  ["tp-departures", "Departures"],
+  ["tp-departures", "Availability"],
   ["tp-inclusions", "Inclusions"],
-  ["tp-packing", "Packing list"],
-  ["tp-map", "Map"],
+  ["tp-packing", "Packing List"],
+  ["tp-map", "Trip Map"],
   ["tp-videosec", "Video"],
   ["tp-faqs", "FAQs"],
-  ["tp-good", "Good to know"],
+  ["tp-good", "Good to Know"],
   ["tp-reviews", "Reviews"],
 ];
 
@@ -38,6 +38,8 @@ export function Subnav({ t }: { t: Trip }) {
   const have = present(t);
   const TABS = ALL_TABS.filter(([id]) => have[id] !== false);
   const [cur, setCur] = useState(0);
+  const [shown, setShown] = useState(false);   // the strip appears only once the page has been scrolled to the place where it sits
+  const navRef = useRef<HTMLElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
   // The tab of the section under the sticky header + tab strip is marked. The sections' positions are measured once (and again when the
@@ -57,6 +59,8 @@ export function Subnav({ t }: { t: Trip }) {
     };
     const update = () => {
       raf = 0;
+      const nav = navRef.current;
+      if (nav) setShown(nav.getBoundingClientRect().top <= (parseFloat(getComputedStyle(nav).top) || 0) + 0.5);   // the bar is stuck at its top: its own place has been reached
       if (lock.current) return;
       let c = 0;
       tops.forEach((t, i) => {
@@ -95,8 +99,9 @@ export function Subnav({ t }: { t: Trip }) {
   }, [cur]);
 
   return (
-    <nav className="tp-subnav" id="tp-subnav" aria-label="On this page">
-      <div ref={boxRef}>
+    <nav className="tp-subnav" id="tp-subnav" aria-label="On this page" ref={navRef} {...(shown ? { "data-shown": "" } : {})}>
+      <div className="tp-sn-bar">
+      <div className="tp-sn-in" ref={boxRef}>
         {TABS.map(([id, label], i) => (
           <GoLink
             key={id}
@@ -114,6 +119,7 @@ export function Subnav({ t }: { t: Trip }) {
             {label}
           </GoLink>
         ))}
+      </div>
       </div>
     </nav>
   );

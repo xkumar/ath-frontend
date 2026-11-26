@@ -7,8 +7,8 @@ export function headerOffset(): number {
   const sc = document.querySelector(".scroller");
   const v = sc ? parseFloat(getComputedStyle(sc).getPropertyValue("--hdr-h")) : NaN;
   const h = Number.isNaN(v) ? 88 : v;   // 0 on the trip page: its header slides away, the tab strip sits at the very top
-  const nav = document.getElementById("tp-subnav");
-  return h + (nav ? nav.offsetHeight : 57) + 8;
+  const strip = document.getElementById("tp-subnav")?.firstElementChild as HTMLElement | null;   // the nav itself takes no room (the strip hangs from it), and the strip keeps its height while hidden
+  return h + (strip ? strip.offsetHeight : 57) + 8;
 }
 
 export const prefersCalm = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

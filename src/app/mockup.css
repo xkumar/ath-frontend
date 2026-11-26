@@ -4566,3 +4566,23 @@ img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border
 /* short itinerary: "Day 01" and its text start on the same line (the label was 14/20 and the text 15/24, so the label sat higher) */
 .tp-flat li{align-items:baseline}
 .tp-flat li span{font-size:15px;line-height:24px}
+
+/* trip page: the tab strip is not shown at first. It sits (stuck, with no height of its own) at the top of the page body, as wide as the whole container,
+   and fades in once the page is scrolled to where it sits. The price card then rests below it. */
+.tp-body{margin-top:clamp(16px,2cqi,24px)}
+.tp-body>.tp-cols{margin-top:0}
+.tp-subnav{position:sticky;top:var(--hdr-h);z-index:31;height:0;margin:0;border:0;background:none}
+.tp-subnav>div{position:absolute;top:0;left:0;right:0;padding:8px 0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 8px 16px -12px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+.tp-subnav[data-shown]>div{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s,visibility 0s}
+.tp-side{top:calc(var(--hdr-h) + 57px + 16px)}
+@container (max-width: 1000px){ .tp-side{top:auto} }
+@media (prefers-reduced-motion: reduce){ .tp-subnav>div{transition:none} }
+
+/* the strip's background runs edge to edge of the screen; the tabs stay lined up with the content */
+.tp-subnav>.tp-sn-bar{display:block;overflow:visible;padding:0;gap:0;background:none;border:0;box-shadow:none}
+.tp-sn-bar::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50cqi);width:100cqi;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 8px 16px -12px rgba(0,0,0,.25)}
+.tp-sn-in{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0}
+.tp-sn-in::-webkit-scrollbar{display:none}
+
+/* the trip excerpt starts on the same line as the price card */
+.tp-main>#tp-overview{padding-top:0}

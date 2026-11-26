@@ -27,9 +27,10 @@ export function TripPage({ t, inquiry, privateForm }: { t: Trip; inquiry?: FormD
           <Crumbs t={t} />
           <Head t={t} />
           <Gallery t={t} />
+          <div className="tp-body">
+          <Subnav t={t} />
           <div className="tp-cols">
             <div className="tp-main">
-              <Subnav t={t} />
               <Overview t={t} />
               <ShortItinerary t={t} />
               <Itinerary t={t} />
@@ -44,6 +45,7 @@ export function TripPage({ t, inquiry, privateForm }: { t: Trip; inquiry?: FormD
               <VideoReviews t={t} />
             </div>
             <Side t={t} />
+          </div>
           </div>
           <Related t={t} />
         </div>
