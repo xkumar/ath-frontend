@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { byIso } from "@/components/forms/Combobox";
+import { siteImage } from "@/lib/media";
 import { fmt, LEGACY_STATUS } from "@/lib/tripHtml";
 import type { Trip } from "@/lib/types";
 import { HbPicker } from "./HbPicker";
@@ -309,7 +310,7 @@ function Form({ cfg, av, S, patch, setS, close, bodyRef, xRef, focusBad }: FormP
     <div className="hb-sc">
       <div className="hb-sh">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {cfg.img ? <img src={cfg.img} alt={cfg.name} /> : null}
+        {cfg.img ? <img src={siteImage(cfg.img, 640)} alt={cfg.name} /> : null}
         <div>
           <b>{cfg.name}</b>
           <span>

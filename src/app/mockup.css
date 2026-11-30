@@ -1671,7 +1671,7 @@ details[open]>summary>svg{transform:rotate(180deg)}
 .tp-pkb li .pkn{grid-column:1;grid-row:1}
 .tp-pkb li .pkq{grid-column:2;grid-row:1;white-space:nowrap;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--info) 10%,var(--card));color:var(--info);font-size:13px;line-height:24px;font-weight:600}
 .tp-pkb li .pkd{grid-column:1 / -1;grid-row:2}
-.tp-pkb li{padding-top:2px;padding-bottom:2px}
+.tp-pkb li{padding-top:2px;padding-bottom:2px;padding-right:16px}
 .tp-pkb li::before{top:9px}
 
 /* ===== mobile fixes ===== */
