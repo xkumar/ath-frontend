@@ -694,7 +694,8 @@ a{color:inherit}
 .eo-badge{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:14px;background:var(--gold);color:#141000;font:600 12px/16px var(--body)}
 .eo-badge svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .eo-head{padding:20px 24px 0}
-.eo-label{margin:0 0 4px;font:600 12px/16px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.eo-label{margin:0 0 6px;display:flex}
+.eo-label .cpill{height:24px;padding:0 8px;font-size:14px;line-height:16px}   /* the option's label is a pill like Group / Private: blue standard, green fly back, purple luxury */
 .eo-head h3{margin:0;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.01em}
 .eo-head h3 a{color:var(--t2head);text-decoration:none}
 .eo-head h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -706,10 +707,11 @@ a{color:inherit}
 .eo-price b{font-size:16px;line-height:24px;font-weight:700;color:var(--t2head)}
 .eo-best{margin:0;padding:16px 24px 20px;font-size:14px;line-height:24px;color:var(--t2ink)}
 .eo-best b{color:var(--t2head)}
-.eo-list li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:12px 24px;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--t2ink)}
+.eo-list li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:6px 24px;border:0;font-size:14px;line-height:24px;color:var(--t2ink)}
 .eo-list svg{width:24px;height:24px;display:block}
+.eo-list li:last-child{padding-bottom:16px}
 .eo-list li.off{color:var(--muted)}
-.eo-list li.off .eo-n{color:var(--muted);opacity:.6}
+.eo-list li.off .eo-n{color:var(--muted);opacity:1;border-radius:50%;background:color-mix(in srgb,var(--muted) 18%,transparent)}
 .eo-cta{padding:20px 24px 24px;border-top:1px solid var(--line)}
 .eo-btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:24px;background:var(--gold);color:#141000;font:600 14px/20px var(--body);text-decoration:none;transition:filter .15s}
 .eo-btn:hover{filter:brightness(1.07)}

@@ -8,6 +8,9 @@ import { useRail } from "./useRail";
 import { Icon } from "@/icons/Icon";
 
 
+/** The colour of an option's label pill, from the words of the label (the Group / Private pill colours): luxury is purple, fly back is green, anything else (standard) is blue. */
+const tone = (label: string) => (/lux|premium/i.test(label) ? "t-private" : /fly|heli/i.test(label) ? "t-both" : "t-group");
+
 /** A comparison of trip options: one card each, the rows line up across the cards on a wide screen and the cards swipe on a small one. */
 export function Comparison({ data }: { data: ComparisonData }) {
   const grid = useRef<HTMLDivElement>(null);
@@ -37,7 +40,9 @@ export function Comparison({ data }: { data: ComparisonData }) {
                 ) : null}
               </div>
               <div className="eo-head">
-                <p className="eo-label">{o.label}</p>
+                <p className="eo-label">
+                  <span className={`cpill ${tone(o.label)}`}>{o.label}</span>
+                </p>
                 <h3>
                   <Link href={o.trip.url} prefetch={false}>
                     {o.trip.title}
