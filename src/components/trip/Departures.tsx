@@ -131,10 +131,13 @@ export function Departures({ t, privateForm }: { t: Trip; privateForm?: FormDefi
       <ul className="tp-deps" id="tp-deps" aria-label="Departure dates" ref={list}>
         {keys.flatMap((k, mi) => {
           const list = byMonth.get(k)!;
-          // one month at a time, in the page itself (a long list inside a scrolling box traps the mouse wheel)
+          // one month at a time, in the page itself (a long list inside a scrolling box traps the mouse wheel).
+          // Only the chosen month is in the page: a trip can have hundreds of departures, and keeping all of them hidden
+          // made the page 12,000 elements big (slow to build, lay out and hydrate).
           const here = mi === month;
+          if (!here) return [];
           return [
-            <li className={`tp-dmh${here ? "" : " off"}`} id={`tp-m-${k}`} data-m={k} key={`h${k}`}>
+            <li className="tp-dmh" id={`tp-m-${k}`} data-m={k} key={`h${k}`}>
               <b>
                 {MONTHS[Number(k.slice(5)) - 1]} {k.slice(0, 4)}
               </b>
@@ -142,9 +145,9 @@ export function Departures({ t, privateForm }: { t: Trip; privateForm?: FormDefi
             </li>,
             ...list.map((d, di) => {
               const sold = d.status === "sold_out";
-              const shown = here && (more || di < FIRST);
+              if (!(more || di < FIRST)) return null;
               return (
-                <li className={`tp-dep${sold ? " is-sold" : ""}${shown ? "" : " off"}`} data-m={k} data-seats={d.seats_left ?? undefined} data-dep={d.id} key={d.id}>
+                <li className={`tp-dep${sold ? " is-sold" : ""}`} data-m={k} data-seats={d.seats_left ?? undefined} data-dep={d.id} key={d.id}>
                   <div className="tp-dd">
                     <b>{fmt(d.start)}</b>
                     <span>to {fmt(d.end)}</span>

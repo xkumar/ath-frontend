@@ -11,6 +11,7 @@ export function ScrollRow({
   children,
   head,
   intro,
+  group,
 }: {
   className: string;
   label: string;
@@ -18,6 +19,8 @@ export function ScrollRow({
   /** Title of the section. When given, the chevrons sit on the title's line instead of the sides of the row. */
   head?: { id: string; title: string; all?: { href: string; label: string } };
   intro?: React.ReactNode;
+  /** The items are buttons or links, not list items: the row is a labelled group (a list may only hold list items). */
+  group?: boolean;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const [end, setEnd] = useState({ prev: true, next: true });
@@ -52,7 +55,7 @@ export function ScrollRow({
   );
   const row = (
     <div className={head ? undefined : "tp-row"}>
-      <div className={className} role="list" tabIndex={0} aria-label={label} ref={track} onScroll={update}>
+      <div className={className} role={group ? "group" : "list"} tabIndex={0} aria-label={label} ref={track} onScroll={update}>
         {children}
       </div>
       {head ? null : (

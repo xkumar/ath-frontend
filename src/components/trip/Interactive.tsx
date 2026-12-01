@@ -252,7 +252,7 @@ export function VideoReviews({ t }: { t: Trip }) {
   if (!t.video_reviews.length) return null;
   return (
     <section className="tp-sec" id="tp-vreviews" aria-labelledby="tp-vr-h">
-      <ScrollRow className="tp-vrtrack" label="Video reviews" head={{ id: "tp-vr-h", title: "Video reviews", all: { href: "/video-reviews/", label: "View all video reviews" } }} intro={<p className="tp-ptxt">Hear it from travellers who have done this trek with Ace the Himalaya.</p>}>
+      <ScrollRow className="tp-vrtrack" group label="Video reviews" head={{ id: "tp-vr-h", title: "Video reviews", all: { href: "/video-reviews/", label: "View all video reviews" } }} intro={<p className="tp-ptxt">Hear it from travellers who have done this trek with Ace the Himalaya.</p>}>
         {t.video_reviews.map((v) => (
           <button type="button" className="tp-vrt" aria-label={`Play video review: ${v.title}`} key={v.code} onClick={() => viewer.open([{ kind: "video", code: v.code, title: v.title }])}>
             <span className="th">

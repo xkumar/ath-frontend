@@ -1080,9 +1080,9 @@ body{background:var(--page)}
 .tp-facts .fi{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft)}
 .tp-facts .fi svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tp-facts .f>div{min-width:0}
-.tp-facts dt{font-size:13px;line-height:20px;color:var(--muted)}
-.tp-facts dd{margin:0;font-size:16px;line-height:24px;font-weight:600;color:var(--t2head)}
-.tp-facts .diff dd{display:flex;flex-direction:column;gap:6px}
+.tp-facts .fk{font-size:13px;line-height:20px;color:var(--muted)}
+.tp-facts .fv{margin:0;font-size:16px;line-height:24px;font-weight:600;color:var(--t2head)}
+.tp-facts .diff .fv{display:flex;flex-direction:column;gap:6px}
 .tp-dashes{display:flex;gap:4px;width:112px;margin-top:4px}
 .tp-dashes i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .tp-dashes i.on{background:var(--c)}
@@ -1561,8 +1561,8 @@ details[open]>summary>svg{transform:rotate(180deg)}
 .t2-upd a,.fq-head a,.fq p a,.fq li a,.tp-form .chk a,.tp-good .fq a,.tp-db a,.tp-nc a,.tp-prose a,.tp-ptxt a,.tp-high li a,.tp-ig li a,.tp-pk li a{color:var(--link);text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-thickness .1s}
 .t2-upd a:hover,.fq-head a:hover,.fq p a:hover,.fq li a:hover,.tp-form .chk a:hover,.tp-good .fq a:hover,.tp-db a:hover,.tp-nc a:hover,.tp-prose a:hover,.tp-ptxt a:hover,.tp-high li a:hover,.tp-ig li a:hover,.tp-pk li a:hover{text-decoration-thickness:2px}
 
-/* content links: blue, underline only on hover or keyboard focus */
-.t2-upd a,.fq-head a,.fq p a,.fq li a,.tp-form .chk a,.tp-good .fq a,.tp-db a,.tp-nc a,.tp-prose a,.tp-ptxt a,.tp-high li a,.tp-ig li a,.tp-pk li a{text-decoration:none}
+/* content links: blue and always underlined (blue alone is only 2:1 against the text), thicker on hover or keyboard focus */
+.t2-upd a,.fq-head a,.fq p a,.fq li a,.tp-form .chk a,.tp-good .fq a,.tp-db a,.tp-nc a,.tp-prose a,.tp-ptxt a,.tp-high li a,.tp-ig li a,.tp-pk li a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
 .t2-upd a:hover,.fq-head a:hover,.fq p a:hover,.fq li a:hover,.tp-form .chk a:hover,.tp-good .fq a:hover,.tp-db a:hover,.tp-nc a:hover,.tp-prose a:hover,.tp-ptxt a:hover,.tp-high li a:hover,.tp-ig li a:hover,.tp-pk li a:hover,.t2-upd a:focus-visible,.fq-head a:focus-visible,.fq p a:focus-visible,.fq li a:focus-visible,.tp-form .chk a:focus-visible,.tp-good .fq a:focus-visible,.tp-db a:focus-visible,.tp-nc a:focus-visible,.tp-prose a:focus-visible,.tp-ptxt a:focus-visible,.tp-high li a:focus-visible,.tp-ig li a:focus-visible,.tp-pk li a:focus-visible{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:3px}
 
 /* FAQs: like the current site (every topic listed with its heading bar, one bordered list), with topic navigation kept */
@@ -1740,8 +1740,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* mobile type scale: reading text 16px, supporting text 14-15px, nothing under 12px */
 @container (max-width: 760px){
   .tp-lead{font-size:16px;line-height:26px}
-  .tp-facts dt{font-size:13px;line-height:18px}
-  .tp-facts dd{font-size:15px;line-height:22px}
+  .tp-facts .fk{font-size:13px;line-height:18px}
+  .tp-facts .fv{font-size:15px;line-height:22px}
   .tp-db p,.tp-qb p,.tp-qb ul,.tp-qb ol,.tp-good .fq p,.tp-good .fq ul,.tp-good .fq li,.tp-ig li,.tp-exl li{font-size:16px;line-height:26px}
   .tp-q>summary{font-size:16px}
   .tp-nc p,.tp-nb .tp-nc p,.tp-pknote li,.tp-pknote p{font-size:15px;line-height:24px}
@@ -2273,7 +2273,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @container (min-width: 761px){ .tp-facts .f:not(:nth-child(3n)) .tp-tip{left:0;right:auto} }
 
 /* trip facts: values are medium weight so they read as details, not headings */
-.tp-facts dd,.tp-facts dd b{font-weight:500}
+.tp-facts .fv,.tp-facts .fv b{font-weight:500}
 /* the info icon sits right after the last word of the value, even when the value wraps */
 .tp-facts .tp-dv{display:inline}
 .tp-facts .tp-dv .tp-i{display:inline-grid;place-items:center;vertical-align:-4px;margin-left:6px}
@@ -4588,3 +4588,28 @@ img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border
 
 /* the trip excerpt starts on the same line as the price card */
 .tp-main>#tp-overview{padding-top:0}
+
+/* performance: the sections below the first screen are not styled, laid out or painted until they come near the screen (content-visibility).
+   The sizes are the real heights of each section, so the page does not jump while they are skipped and the menu still lands in the right place;
+   once a section has been drawn, the browser remembers its real height (the word auto). */
+.tp-main>#tp-itinerary,.tp-main>#tp-departures,.tp-main>#tp-inclusions,.tp-main>#tp-packing,.tp-main>#tp-map,.tp-main>#tp-faqs,.tp-main>#tp-different,.tp-main>#tp-good,.tp-main>#tp-reviews,.tp-main>#tp-vreviews{content-visibility:auto}
+.tp-main>#tp-itinerary{contain-intrinsic-size:auto 1430px}
+.tp-main>#tp-departures{contain-intrinsic-size:auto 2000px}
+.tp-main>#tp-inclusions{contain-intrinsic-size:auto 1730px}
+.tp-main>#tp-packing{contain-intrinsic-size:auto 2560px}
+.tp-main>#tp-map{contain-intrinsic-size:auto 2800px}
+.tp-main>#tp-faqs{contain-intrinsic-size:auto 5800px}
+.tp-main>#tp-different{contain-intrinsic-size:auto 820px}
+.tp-main>#tp-good{contain-intrinsic-size:auto 2400px}
+.tp-main>#tp-reviews{contain-intrinsic-size:auto 420px}
+.tp-main>#tp-vreviews{contain-intrinsic-size:auto 400px}
+@media (max-width: 760px){
+  .tp-main>#tp-itinerary{contain-intrinsic-size:auto 2200px}
+  .tp-main>#tp-departures{contain-intrinsic-size:auto 3150px}
+  .tp-main>#tp-inclusions{contain-intrinsic-size:auto 2300px}
+  .tp-main>#tp-packing{contain-intrinsic-size:auto 3500px}
+  .tp-main>#tp-map{contain-intrinsic-size:auto 2100px}
+  .tp-main>#tp-faqs{contain-intrinsic-size:auto 7400px}
+  .tp-main>#tp-different{contain-intrinsic-size:auto 1370px}
+  .tp-main>#tp-good{contain-intrinsic-size:auto 2550px}
+}

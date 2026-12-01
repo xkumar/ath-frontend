@@ -73,15 +73,15 @@ function Facts({ t }: { t: Trip }) {
             <Icon name={FACT_ICON[i]} />
           </span>
           <div>
-            <dt>{label}</dt>
-            <dd>
+            <div className="fk">{label}</div>
+            <div className="fv">
               {value.split("\n").map((line, k) => (
                 <Fragment key={k}>
                   {k ? <br /> : null}
                   {line}
                 </Fragment>
               ))}
-            </dd>
+            </div>
           </div>
         </div>
       );
@@ -98,8 +98,8 @@ function Facts({ t }: { t: Trip }) {
           <Icon name={FACT_ICON[i]} />
         </span>
         <div>
-          <dt>{label}</dt>
-          <dd>
+          <div className="fk">{label}</div>
+          <div className="fv">
             <span className="tp-dv">
               {head ? <b>{head}</b> : null}
               <span className="tp-fnb">
@@ -129,7 +129,7 @@ function Facts({ t }: { t: Trip }) {
               <b>{label}</b>
               {tip}
             </span>
-          </dd>
+          </div>
         </div>
       </div>
     );
@@ -143,8 +143,8 @@ function Facts({ t }: { t: Trip }) {
           <Icon name={FACT_ICON[2]} />
         </span>
         <div>
-          <dt>Difficulty</dt>
-          <dd>
+          <div className="fk">Difficulty</div>
+          <div className="fv">
             <span className="tp-dashes" role="img" aria-label={`Difficulty ${d.level} out of 5`}>
               {DASH.map((c, i) => (
                 <i key={i} style={{ "--c": c } as CSSProperties} className={i < d.level ? "on" : undefined} />
@@ -178,14 +178,14 @@ function Facts({ t }: { t: Trip }) {
               </b>
               {d.note ?? ""}
             </span>
-          </dd>
+          </div>
         </div>
       </div>
     );
     const at = rows.findIndex((r) => r.i > 2);
     cells.splice(at < 0 ? cells.length : at, 0, diff);
   }
-  return <dl className="tp-facts">{cells}</dl>;
+  return <div className="tp-facts">{cells}</div>;
 }
 
 export function Overview({ t }: { t: Trip }) {
