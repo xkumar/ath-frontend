@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { SITE_URL } from "@/lib/siteUrl";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n';
 
 export type SitemapKind = { name: string; lastmod: string | null; count: number };
@@ -15,7 +15,7 @@ async function get<T>(path: string): Promise<T | null> {
   cacheLife("hours");
   cacheTag("sitemap");   // the admin clears this whenever something is saved (FrontendCache), so a new trip or post is listed at once
   try {
-    const res = await fetch(`${API}/api/sitemap${path}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/sitemap${path}`, { headers: apiHeaders() });
     return res.ok ? ((await res.json()).data as T) : null;
   } catch {
     return null;

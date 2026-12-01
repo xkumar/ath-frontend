@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { TripCard } from "@/lib/home";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 export type Img = { url: string; alt: string; width: number | null; height: number | null };
 export type TeamCard = { name: string; slug: string; designation: string | null; categories: string[]; photo: Img | null };
@@ -25,7 +25,7 @@ export async function getMember(slug: string): Promise<TeamMember | null> {
   cacheLife("minutes");
   cacheTag("team");
   try {
-    const res = await fetch(`${API}/api/team/${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/team/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : null;
   } catch {
     return null;
@@ -37,7 +37,7 @@ export async function getMemberSlugs(): Promise<string[]> {
   cacheLife("minutes");
   cacheTag("team");
   try {
-    const res = await fetch(`${API}/api/team`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/team`, { headers: apiHeaders() });
     return res.ok ? ((await res.json()).data as TeamCard[]).map((m) => m.slug) : [];
   } catch {
     return [];

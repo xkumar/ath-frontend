@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 /** A page made in Pages (admin): its own fields (`content`), its SEO, and the extra data its template needs (`data`). */
 export type CmsPage<C = Record<string, string | boolean | undefined>, D = unknown> = {
@@ -17,7 +17,7 @@ export async function getPage(slug: string): Promise<CmsPage | null> {
   cacheLife("minutes");
   cacheTag("pages", `page-${slug}`);   // the admin clears these when a page is saved (see /api/revalidate)
   try {
-    const res = await fetch(`${API}/api/pages/${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/pages/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
     return (await res.json()).data;
   } catch {
@@ -30,7 +30,7 @@ export async function getPageSlugs(): Promise<string[]> {
   cacheLife("minutes");
   cacheTag("pages");
   try {
-    const res = await fetch(`${API}/api/pages`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/pages`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];
   } catch {
     return [];

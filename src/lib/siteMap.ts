@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 type Link = { title: string; url: string };
 
@@ -17,7 +17,7 @@ export async function getSiteMap(): Promise<SiteMapData | null> {
   cacheLife("minutes");
   cacheTag("sitemap");   // the admin clears this whenever something is saved (see /api/revalidate), so a new trip or post is listed at once
   try {
-    const res = await fetch(`${API}/api/site-map`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/site-map`, { headers: apiHeaders() });
     return res.ok ? ((await res.json()).data as SiteMapData) : null;
   } catch {
     return null;

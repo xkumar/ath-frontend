@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { TripCard } from "@/lib/home";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 /** An activity's landing page (/trekking-in-nepal/), made from the activity in the admin (Trips & Places > Activities). */
 export type ActivityPage = {
@@ -25,7 +25,7 @@ export async function getActivity(slug: string): Promise<ActivityPage | null> {
   cacheLife("minutes");
   cacheTag("activities", `activity-${slug}`);   // the admin clears these when an activity is saved (see /api/revalidate)
   try {
-    const res = await fetch(`${API}/api/activities/${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/activities/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
     return (await res.json()).data;
   } catch {
@@ -38,7 +38,7 @@ export async function getActivitySlugs(): Promise<string[]> {
   cacheLife("minutes");
   cacheTag("activities");
   try {
-    const res = await fetch(`${API}/api/activities`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/activities`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];
   } catch {
     return [];

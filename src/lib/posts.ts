@@ -2,8 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { TripCard } from "@/lib/home";
 
 import { localHtml } from "@/lib/media";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 export type BlogPost = {
   title: string;
@@ -30,7 +30,7 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
   cacheLife("minutes");
   cacheTag("posts");
   try {
-    const res = await fetch(`${API}/api/posts/${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/posts/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
     const post = (await res.json()).data as BlogPost;
     return { ...post, body: localHtml(post.body) };
@@ -44,7 +44,7 @@ export async function getPostSlugs(): Promise<string[]> {
   cacheLife("minutes");
   cacheTag("posts");
   try {
-    const res = await fetch(`${API}/api/posts`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/posts`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];
   } catch {
     return [];

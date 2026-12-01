@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 export type MenuNode = { type: string; title: string; url: string | null; days: string | null; new_tab: boolean; children: MenuNode[] };
 export type Menus = Record<string, MenuNode[]>;
@@ -11,7 +11,7 @@ export async function getMenus(): Promise<Menus> {
   cacheLife("minutes");
   cacheTag("menus");   // the admin clears this when a menu is saved (see /api/revalidate)
   try {
-    const res = await fetch(`${API}/api/menus`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/menus`, { headers: apiHeaders() });
     if (!res.ok) return {};
     return (await res.json()).data as Menus;
   } catch {

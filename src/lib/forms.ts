@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 export type FormField = {
   id: string;
@@ -29,7 +29,7 @@ export async function getForm(slug: string): Promise<FormDefinition | null> {
   "use cache";
   cacheLife("minutes");
   try {
-    const res = await fetch(`${API}/api/forms/${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/forms/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
     const form = (await res.json()).data as FormDefinition;
     form.fields = Object.values(form.fields); // the admin stores a list; tolerate keyed objects

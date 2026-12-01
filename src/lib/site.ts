@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 type Img = { url: string; alt: string; width: number | null; height: number | null };
 export type SiteFooter = {
@@ -34,7 +34,7 @@ export async function getContacts(): Promise<{ experts: Expert[]; email: string 
   cacheLife("minutes");
   cacheTag("site");
   try {
-    const res = await fetch(`${API}/api/site`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/site`, { headers: apiHeaders() });
     if (!res.ok) return { experts: [], email: null, footer: null, offer: null, seo: null, logo: null, reviewLinks: {} };
     const d = (await res.json()).data;
     const reviewLinks = Object.fromEntries(Object.entries((d.reviews ?? {}) as Record<string, { url?: string | null }>).filter(([, v]) => v?.url).map(([k, v]) => [k, v.url as string]));

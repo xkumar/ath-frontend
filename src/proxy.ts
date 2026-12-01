@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { API, apiHeaders } from "@/lib/backend";
 
 /**
  * Redirects (Website > Redirects in the admin): runs before any page is rendered. The rules are fetched from the backend and kept
@@ -10,14 +11,13 @@ import type { NextRequest } from "next/server";
 type Rule = { from: string; to: string; status: number };
 type Rules = { at: number; exact: Map<string, Rule>; wild: { prefix: string; rule: Rule }[] };
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 const KEEP_MS = 20_000;
 let cache: Rules | null = null;
 let pending: Promise<Rules> | null = null;
 
 async function load(): Promise<Rules> {
   try {
-    const res = await fetch(`${API}/api/redirects`, { headers: { Accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(1500) });
+    const res = await fetch(`${API}/api/redirects`, { headers: apiHeaders(), cache: "no-store", signal: AbortSignal.timeout(1500) });
     if (!res.ok) throw new Error(String(res.status));
     const rows: Rule[] = (await res.json()).data ?? [];
     const exact = new Map<string, Rule>();
@@ -53,7 +53,7 @@ function countUse(from: string) {
   reported = Date.now();
   const hits = Object.fromEntries(used);
   used.clear();
-  fetch(`${API}/api/redirects/hits`, { method: "POST", headers: { "Content-Type": "application/json", "x-revalidate-secret": secret }, body: JSON.stringify({ hits }) }).catch(() => {});
+  fetch(`${API}/api/redirects/hits`, { method: "POST", headers: apiHeaders({ "Content-Type": "application/json", "x-revalidate-secret": secret }), body: JSON.stringify({ hits }) }).catch(() => {});
 }
 
 const GONE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>This page is gone</title></head><body style="font-family:Inter,Arial,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;line-height:1.6"><h1>This page is gone</h1><p>It has been removed and will not come back.</p><p><a href="/">Go to the home page</a></p></body></html>`;

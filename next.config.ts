@@ -17,23 +17,21 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     remotePatterns,
+    // backend photos are optimized from this site's /storage/ path, which adds the backend's login (src/lib/imageLoader.ts)
+    loaderFile: "./src/lib/imageLoader.ts",
     // 75 is the normal picture quality; 90 is for small portraits that must stay crisp (the contact page representatives)
     qualities: [75, 90],
     // the optimizer refuses addresses on this computer unless told otherwise; only relevant while developing
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
     formats: ["image/avif", "image/webp"],
   },
-  // pictures kept on the backend are also reachable through this site (/storage/...), so a visitor who can only reach the site (a shared or forwarded link) still sees them
+  // /storage/... and /api/... are passed on to the backend by src/app/storage/[...path]/route.ts and src/app/api/[...path]/route.ts,
+  // which add the backend's Basic Auth login (a rewrite cannot)
   async rewrites() {
-    const api = (process.env.API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
-    // /api/... also goes to the backend (the site's own /api/revalidate route is found first), so forms and bookings work for visitors who can only reach this site
     return {
       // the smaller sitemaps: /trip-sitemap.xml, /images-trips-sitemap.xml ... are served by src/app/sitemaps/[name]/route.ts (checked before the pages, so no page can take the address)
       beforeFiles: [{ source: "/:name([a-z-]+)-sitemap.xml", destination: "/sitemaps/:name" }],
-      afterFiles: [
-        { source: "/storage/:path*", destination: `${api}/storage/:path*` },
-        { source: "/api/:path*", destination: `${api}/api/:path*` },
-      ],
+      afterFiles: [],
       fallback: [],
     };
   },

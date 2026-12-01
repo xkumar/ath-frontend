@@ -1,8 +1,8 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { TripCard } from "@/lib/home";
 import type { BlogCardData } from "@/components/blog/BlogList";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 export type BlogCategory = {
   name: string;
@@ -21,7 +21,7 @@ export async function getCategory(slug: string): Promise<BlogCategory | null> {
   cacheLife("minutes");
   cacheTag("categories", `category-${slug}`);   // the admin clears these when a category is saved (see /api/revalidate)
   try {
-    const res = await fetch(`${API}/api/categories/${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/categories/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
     return (await res.json()).data;
   } catch {
@@ -34,7 +34,7 @@ export async function getCategorySlugs(): Promise<string[]> {
   cacheLife("minutes");
   cacheTag("categories");
   try {
-    const res = await fetch(`${API}/api/categories`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/categories`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];
   } catch {
     return [];

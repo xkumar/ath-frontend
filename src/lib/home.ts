@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { API, apiHeaders } from "@/lib/backend";
 
-const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 export type Hero = {
   title: string;
@@ -61,7 +61,7 @@ export async function getHome(): Promise<Home> {
   cacheTag("home");   // the admin clears this when a home page section is saved (see /api/revalidate)
   const empty: Home = { order: ["hero"], hero: DEFAULT_HERO, trip_tabs: null, testimonials: null, video_reviews: null, why_ace: null, about: null, destinations: null, activities: null, comparison: null, faq: null, expert: null, country_rails: null, blog: null };
   try {
-    const res = await fetch(`${API}/api/home`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/home`, { headers: apiHeaders() });
     if (!res.ok) return empty;
     const d = (await res.json()).data as Omit<Home, "hero"> & { hero: Hero | null };
     return { ...d, hero: d.hero ?? DEFAULT_HERO };
@@ -77,7 +77,7 @@ export async function getTripLinks(): Promise<TripLink[]> {
   "use cache";
   cacheLife("minutes");
   try {
-    const res = await fetch(`${API}/api/trips`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API}/api/trips`, { headers: apiHeaders() });
     if (!res.ok) return [];
     return (await res.json()).data as TripLink[];
   } catch {
