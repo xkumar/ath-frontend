@@ -35,7 +35,7 @@ export function VideoReviews({ data }: { data: VideoReviewsData }) {
             <div className="vcard" role="listitem" key={v.code}>
               <button className="vopen" type="button" aria-label={`Play video review: ${v.title}${v.trip ? `, ${v.trip}` : ""}`} onClick={() => viewer.open([{ kind: "video", code: v.code, title: `${v.title} - video review` }])}>
                 <span className="vthumb">
-                  <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt={v.title} width={600} height={338} sizes="(max-width: 700px) 85vw, 312px" unoptimized={!v.thumbnail} />
+                  <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt="" width={600} height={338} sizes="(max-width: 700px) 85vw, 312px" unoptimized={!v.thumbnail} />
                   <span className="vplay">
                     <Icon name="ui-play" />
                   </span>

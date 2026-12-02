@@ -256,7 +256,7 @@ export function VideoReviews({ t }: { t: Trip }) {
         {t.video_reviews.map((v) => (
           <button type="button" className="tp-vrt" aria-label={`Play video review: ${v.title}`} key={v.code} onClick={() => viewer.open([{ kind: "video", code: v.code, title: v.title }])}>
             <span className="th">
-              <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt={v.title} width={320} height={180} sizes="300px" unoptimized={!v.thumbnail} />
+              <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt="" width={320} height={180} sizes="300px" unoptimized={!v.thumbnail} />
               <span className="pl" aria-hidden="true">
                 <Icon name="ui-play" />
               </span>

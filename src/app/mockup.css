@@ -4623,3 +4623,8 @@ img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border
 /* short itinerary: "Day 05" stays on one line (the label column was too narrow on a phone, so the number dropped under "Day") */
 .tp-glance li span{white-space:nowrap}
 @container (max-width: 760px){ .tp-glance li{grid-template-columns:58px 1fr} }
+
+/* blog text: a link is always underlined (its blue is only 2:1 against the text, so colour alone does not set it apart); thicker on hover and focus.
+   Cards and buttons inside the text keep their own look. */
+.bs-body :is(p,li,td,th,blockquote,figcaption,h2,h3)>a:not(.card):not(.btn),.bs-body :is(p,li,td,th,blockquote,figcaption)>:is(strong,em,b,i)>a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
+.bs-body :is(p,li,td,th,blockquote,figcaption,h2,h3)>a:not(.card):not(.btn):is(:hover,:focus-visible),.bs-body :is(p,li,td,th,blockquote,figcaption)>:is(strong,em,b,i)>a:is(:hover,:focus-visible){text-decoration-thickness:2px}

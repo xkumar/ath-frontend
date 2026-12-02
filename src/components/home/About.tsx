@@ -91,7 +91,7 @@ export function About({ data }: { data: AboutData }) {
                     {data.video.code ? (
                       // the picture comes from YouTube; the sharp 16:9 one does not exist for every video, so fall back to the standard one
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={`https://i.ytimg.com/vi/${data.video.code}/maxresdefault.jpg`} alt={data.video.label} width={1280} height={720} onError={(e) => { const i = e.currentTarget; if (!i.src.includes("hqdefault")) i.src = `https://i.ytimg.com/vi/${data.video?.code}/hqdefault.jpg`; }} />
+                      <img src={`https://i.ytimg.com/vi/${data.video.code}/maxresdefault.jpg`} alt="" width={1280} height={720} onError={(e) => { const i = e.currentTarget; if (!i.src.includes("hqdefault")) i.src = `https://i.ytimg.com/vi/${data.video?.code}/hqdefault.jpg`; }} />
                     ) : null}
                     <span className="t2-play">
                       <Icon name="ui-play" />
