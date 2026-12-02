@@ -66,8 +66,9 @@ export function Itinerary({ t }: { t: Trip }) {
                     <Icon name={i === 0 ? "ui-map-pin" : "ui-flag-end"} />
                   </span>
                 ) : null}
-                <span className="tp-dn">Day {pad(d.day)}:</span>
-                <h3 className="tp-dt">{d.title}</h3>
+                <h3 className="tp-dt">
+                  <span className="tp-dn">Day {pad(d.day)}:</span> {d.title}
+                </h3>
                 <span className="tp-pm" aria-hidden="true" />
               </summary>
               <div className="tp-db">

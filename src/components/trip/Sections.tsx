@@ -192,9 +192,11 @@ export function Side({ t }: { t: Trip }) {
         )}
         {t.offer ? <OfferBlock o={t.offer} /> : null}
         {p.tiers.length > 1 ? <DiscountTable tiers={t.offer ? p.offer_tiers : p.tiers} /> : null}
-        <p className="tp-bnote" id="tp-bnote">
-          {t.price_note || (p.from === null ? "Contact us for a quote. We will reply with a price for your dates and group size." : `Group departures on fixed dates. Price is per person${p.group_pricing ? ", based on group size" : ""}.`)}
-        </p>
+        {t.price_note ? (
+          <p className="tp-bnote" id="tp-bnote">
+            {t.price_note}
+          </p>
+        ) : null}
         <GoLink id="tp-departures" className="tp-btn gold">
           Check availability
         </GoLink>

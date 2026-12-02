@@ -4593,6 +4593,8 @@ img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border
    The sizes are the real heights of each section, so the page does not jump while they are skipped and the menu still lands in the right place;
    once a section has been drawn, the browser remembers its real height (the word auto). */
 .tp-main>#tp-itinerary,.tp-main>#tp-departures,.tp-main>#tp-inclusions,.tp-main>#tp-packing,.tp-main>#tp-map,.tp-main>#tp-faqs,.tp-main>#tp-different,.tp-main>#tp-good,.tp-main>#tp-reviews,.tp-main>#tp-vreviews{content-visibility:auto}
+/* content-visibility also clips what sticks out of a section (the pin and the flag of the itinerary timeline, focus rings): a little room on both sides, taken back with the same margin, so nothing moves */
+.tp-main>#tp-itinerary,.tp-main>#tp-departures,.tp-main>#tp-inclusions,.tp-main>#tp-packing,.tp-main>#tp-map,.tp-main>#tp-faqs,.tp-main>#tp-different,.tp-main>#tp-good,.tp-main>#tp-reviews,.tp-main>#tp-vreviews{padding-inline:12px;margin-inline:-12px}
 .tp-main>#tp-itinerary{contain-intrinsic-size:auto 1430px}
 .tp-main>#tp-departures{contain-intrinsic-size:auto 2000px}
 .tp-main>#tp-inclusions{contain-intrinsic-size:auto 1730px}
@@ -4613,3 +4615,11 @@ img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border
   .tp-main>#tp-different{contain-intrinsic-size:auto 1370px}
   .tp-main>#tp-good{contain-intrinsic-size:auto 2550px}
 }
+
+/* the day label flows with the title, so a title that goes to the next line starts under "Day" (no indent); on a phone the label is on its own line */
+.tp-dt .tp-dn{display:inline;height:auto}
+@container (max-width: 760px){ .tp-dt .tp-dn{display:block} }
+
+/* short itinerary: "Day 05" stays on one line (the label column was too narrow on a phone, so the number dropped under "Day") */
+.tp-glance li span{white-space:nowrap}
+@container (max-width: 760px){ .tp-glance li{grid-template-columns:58px 1fr} }
