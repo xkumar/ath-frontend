@@ -15,12 +15,19 @@ import { Blog } from "@/components/home/Blog";
 import { ViewerProvider } from "@/components/ui/Viewer";
 import { bestSellerSlugs, getHome, getTripLinks } from "@/lib/home";
 import { pageMeta } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata = pageMeta({
-  title: "Ace the Himalaya | Trekking in Nepal, Bhutan and Tibet",
-  description: "Premier trekking company in Nepal. Local Himalayan experts since 2006. Guided treks, climbs, tours and mountain biking across Nepal, Bhutan and Tibet.",
-  path: "/",
-});
+/** The title and description of the home page: what is written in Site settings > Homepage: search engines, else the standard ones. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getHome();
+  return pageMeta({
+    title: seo?.title || "Ace the Himalaya | Trekking in Nepal, Bhutan and Tibet",
+    description: seo?.description || "Premier trekking company in Nepal. Local Himalayan experts since 2006. Guided treks, climbs, tours and mountain biking across Nepal, Bhutan and Tibet.",
+    path: "/",
+    image: seo?.image ?? null,
+    noindex: seo?.noindex,
+  });
+}
 
 /** The home page: the sections switched on in the admin (Website > Homepage Sections), in the order set there. */
 export default async function Home() {

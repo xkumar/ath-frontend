@@ -52,7 +52,8 @@ export type ExpertData = { heading: string; text: string | null; button_label: s
 export type CountryRail = { heading: string; text: string | null; trips: TripCard[] };
 export type BlogData = { heading: string; link_label: string; posts: { title: string; url: string; category: string | null; image: string | null }[] };
 export type NewsletterData = { heading: string; text: string | null; note: string | null };
-export type Home = { order: string[]; hero: Hero; trip_tabs: TripTabs | null; testimonials: Testimonials | null; video_reviews: VideoReviewsData | null; why_ace: WhyAceData | null; about: AboutData | null; destinations: DestinationsData | null; activities: ActivitiesData | null; comparison: ComparisonData | null; faq: FaqData | null; expert: ExpertData | null; country_rails: CountryRail[] | null; blog: BlogData | null };
+export type HomeSeo = { title: string | null; description: string | null; image: { url: string; alt: string; width: number | null; height: number | null } | null; noindex: boolean };
+export type Home = { seo?: HomeSeo; order: string[]; hero: Hero; trip_tabs: TripTabs | null; testimonials: Testimonials | null; video_reviews: VideoReviewsData | null; why_ace: WhyAceData | null; about: AboutData | null; destinations: DestinationsData | null; activities: ActivitiesData | null; comparison: ComparisonData | null; faq: FaqData | null; expert: ExpertData | null; country_rails: CountryRail[] | null; blog: BlogData | null };
 
 /** The home page sections as set in the admin (Website > Homepage Sections). */
 export async function getHome(): Promise<Home> {
