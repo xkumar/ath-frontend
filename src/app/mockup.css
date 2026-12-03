@@ -4628,3 +4628,6 @@ img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border
    Cards and buttons inside the text keep their own look. */
 .bs-body :is(p,li,td,th,blockquote,figcaption,h2,h3)>a:not(.card):not(.btn),.bs-body :is(p,li,td,th,blockquote,figcaption)>:is(strong,em,b,i)>a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
 .bs-body :is(p,li,td,th,blockquote,figcaption,h2,h3)>a:not(.card):not(.btn):is(:hover,:focus-visible),.bs-body :is(p,li,td,th,blockquote,figcaption)>:is(strong,em,b,i)>a:is(:hover,:focus-visible){text-decoration-thickness:2px}
+
+/* About us: the link under "Responsible travel" */
+.ab-give .ds-all{margin-top:24px}

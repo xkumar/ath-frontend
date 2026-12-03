@@ -19,7 +19,7 @@ type C = {
   vision_heading: string; vision_text?: string; mission_heading: string; mission_text?: string;
   values_kicker: string; values_heading: string; values?: Item[];
   voices_show?: boolean; voices_kicker: string; voices_heading: string; voices_text?: string; voices_link_label?: string; voices_link_url?: string;
-  give_kicker: string; give_heading: string; give_body?: string;
+  give_kicker: string; give_heading: string; give_body?: string; give_link_label?: string; give_link_url?: string;
   award_show?: boolean; award_kicker: string; award_heading: string; award_text?: string; award_link_label?: string; award_link_url?: string;
   people_kicker: string; people_heading: string; people_text?: string; people_button_label: string; people_button_url?: string; founder?: string;
   cta_show?: boolean; cta_title: string; cta_text: string; cta_primary_label: string; cta_primary_url: string; cta_secondary_label: string; cta_secondary_url: string;
@@ -179,6 +179,12 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                 <p className="bp-cat">{c.give_kicker}</p>
                 <h2 id="ab-gv-h">{c.give_heading}</h2>
                 <div className="ab-rich" dangerouslySetInnerHTML={{ __html: c.give_body }} />
+                {c.give_link_label ? (
+                  <Link className="ds-all" href={c.give_link_url || "/responsible-travel/"} prefetch={false}>
+                    {c.give_link_label}
+                    <Icon name="ui-arrow-right" />
+                  </Link>
+                ) : null}
               </div>
               {d.give_image ? <figure>{pic(d.give_image, "(max-width: 900px) 95vw, 520px")}</figure> : null}
             </section>
