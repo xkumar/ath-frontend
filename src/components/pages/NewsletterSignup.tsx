@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useRef, useState } from "react";
 import { Icon } from "@/icons/Icon";
 import type { FormDefinition } from "@/lib/forms";
@@ -149,7 +149,7 @@ export function NewsletterSignup({ form, cardTitle, cardSub, interestsLabel, not
               <>
                 {note}{" "}
                 {noteLinkLabel && noteLinkUrl ? (
-                  <Link href={noteLinkUrl} prefetch={false}>
+                  <Link href={noteLinkUrl}>
                     {noteLinkLabel}
                   </Link>
                 ) : null}

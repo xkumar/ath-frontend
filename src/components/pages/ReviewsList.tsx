@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { Icon } from "@/icons/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -143,7 +143,7 @@ export function ReviewsList({ reviews, sites, videoLabel, videoUrl }: { reviews:
           ))}
         </div>
         {videoLabel && videoUrl ? (
-          <Link className="ds-all" href={videoUrl} prefetch={false}>
+          <Link className="ds-all" href={videoUrl}>
             {videoLabel}
             <Icon name="ui-arrow-right" />
           </Link>

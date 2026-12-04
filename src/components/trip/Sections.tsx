@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { DiscountTable } from "@/components/trip/Interactive";
 import { ScrollRow } from "@/components/trip/ScrollRow";
 import { GoLink } from "@/components/ui/GoLink";
@@ -96,7 +96,7 @@ export function Reviews({ t }: { t: Trip }) {
     <section className="tp-sec" id="tp-reviews" aria-labelledby="tp-rv-h">
       <div className="tp-sh">
         <h2 id="tp-rv-h">Traveller reviews</h2>
-        <Link className="rv-all" href="/reviews/" prefetch={false}>
+        <Link className="rv-all" href="/reviews/">
           Read all reviews
           <Icon name="ui-arrow-right" />
         </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { TripCardView } from "@/components/home/TripCard";
 import type { TripCard } from "@/lib/home";
@@ -374,7 +374,7 @@ export function FindTrips({ data, heading, lead }: { data: FindData; heading: st
                 <button type="button" className="tp-btn gold" onClick={clear}>
                   Clear all filters
                 </button>
-                <Link className="tp-btn line" href="/contact-us/" prefetch={false}>
+                <Link className="tp-btn line" href="/contact-us/">
                   Plan my trip with an expert
                 </Link>
               </div>

@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
   },
   trailingSlash: true,
   cacheComponents: true,
+  // How long the data behind a page is kept (every "use cache" in src/lib uses this): after a minute the next visitor still gets the stored
+  // copy at once and a fresh one is made behind it; only after 7 days without a visit does anyone wait. Saving in the admin clears it at once.
+  cacheLife: { content: { stale: 300, revalidate: 60, expire: 60 * 60 * 24 * 7 } },
   partialPrefetching: true,
   turbopack: {
     rules: {

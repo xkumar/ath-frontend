@@ -22,8 +22,8 @@ export type TeamMember = TeamCard & {
 
 export async function getMember(slug: string): Promise<TeamMember | null> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("team");
+  cacheLife("content");
+  cacheTag("content", "team");
   try {
     const res = await fetch(`${API}/api/team/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : null;
@@ -34,8 +34,8 @@ export async function getMember(slug: string): Promise<TeamMember | null> {
 
 export async function getMemberSlugs(): Promise<string[]> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("team");
+  cacheLife("content");
+  cacheTag("content", "team");
   try {
     const res = await fetch(`${API}/api/team`, { headers: apiHeaders() });
     return res.ok ? ((await res.json()).data as TeamCard[]).map((m) => m.slug) : [];

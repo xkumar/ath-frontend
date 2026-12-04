@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { TripCardView } from "@/components/home/TripCard";
 import type { TripCard } from "@/lib/home";
@@ -44,7 +44,7 @@ export function OffersTemplate({ page }: { page: CmsPage<C, Data> }) {
         ) : (
           <section className="of-empty">
             <p>{c.empty_text}</p>
-            <Link className="tp-btn gold" href="/" prefetch={false}>
+            <Link className="tp-btn gold" href="/">
               Browse trips
             </Link>
           </section>

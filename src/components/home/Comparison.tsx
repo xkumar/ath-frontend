@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useRef, type CSSProperties } from "react";
 import type { ComparisonData } from "@/lib/home";
 import { useRail } from "./useRail";
@@ -44,7 +44,7 @@ export function Comparison({ data }: { data: ComparisonData }) {
                   <span className={`cpill ${tone(o.label)}`}>{o.label}</span>
                 </p>
                 <h3>
-                  <Link href={o.trip.url} prefetch={false}>
+                  <Link href={o.trip.url}>
                     {o.trip.title}
                   </Link>
                 </h3>
@@ -86,7 +86,7 @@ export function Comparison({ data }: { data: ComparisonData }) {
                 )}
               </ul>
               <div className="eo-cta">
-                <Link className="eo-btn" href={o.trip.url} prefetch={false}>
+                <Link className="eo-btn" href={o.trip.url}>
                   View trip
                 </Link>
               </div>

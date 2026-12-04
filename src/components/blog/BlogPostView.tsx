@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { PostProgress, PostToc, ShareMenu } from "@/components/blog/PostClient";
 import { TripCardView } from "@/components/home/TripCard";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
@@ -121,7 +121,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
           <section className="tp-sec bs-rel" aria-labelledby="bs-rel-h">
             <div className="tp-sh">
               <h2 id="bs-rel-h">Keep reading</h2>
-              <Link className="ds-all" href="/blog/" prefetch={false}>
+              <Link className="ds-all" href="/blog/">
                 View all articles
                 <Icon name="ui-arrow-right" />
               </Link>
@@ -129,7 +129,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
             <ul className="bl-grid2">
               {post.more.map((p) => (
                 <li key={p.url}>
-                  <Link className="bp" href={p.url} prefetch={false}>
+                  <Link className="bp" href={p.url}>
                     <span className="bp-m">{p.image ? <img src={siteImage(p.image, 750)} alt="" width={720} height={480} loading="lazy" decoding="async" /> : null}</span>
                     <span className="bp-b">
                       <b>{p.title}</b>

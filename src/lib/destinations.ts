@@ -21,8 +21,8 @@ export type DestinationPage = {
 
 export async function getDestination(slug: string): Promise<DestinationPage | null> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("destinations", `destination-${slug}`);   // the admin clears these when a destination is saved (see /api/revalidate)
+  cacheLife("content");
+  cacheTag("content", "destinations", `destination-${slug}`);   // the admin clears these when a destination is saved (see /api/revalidate)
   try {
     const res = await fetch(`${API}/api/destinations/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
@@ -34,8 +34,8 @@ export async function getDestination(slug: string): Promise<DestinationPage | nu
 
 export async function getDestinationSlugs(): Promise<string[]> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("destinations");
+  cacheLife("content");
+  cacheTag("content", "destinations");
   try {
     const res = await fetch(`${API}/api/destinations`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/icons/Icon";
 import { siteImage } from "@/lib/media";
@@ -100,7 +100,7 @@ export function BlogList({ heading, intro, categories, posts, emptyText, current
           </button>
           <div className="ac-chips" role="group" aria-label="Categories" ref={bar} onScroll={measure} style={{ "--fl": more.left ? "48px" : "0px", "--fr": more.right ? "48px" : "0px" } as React.CSSProperties}>
             {current ? (
-              <Link className="ac-chip" href="/blog/" prefetch={false}>
+              <Link className="ac-chip" href="/blog/">
                 All posts
               </Link>
             ) : (
@@ -110,11 +110,11 @@ export function BlogList({ heading, intro, categories, posts, emptyText, current
             )}
             {categories.map((c) =>
               c.url ? (
-                <Link className="ac-chip" href={c.url} prefetch={false} key={c.slug} aria-current={current === c.slug ? "page" : undefined}>
+                <Link className="ac-chip" href={c.url} key={c.slug} aria-current={current === c.slug ? "page" : undefined}>
                   {c.name}
                 </Link>
               ) : current ? (
-                <Link className="ac-chip" href={`/blog/?category=${c.slug}`} prefetch={false} key={c.slug}>
+                <Link className="ac-chip" href={`/blog/?category=${c.slug}`} key={c.slug}>
                   {c.name}
                 </Link>
               ) : (

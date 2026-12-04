@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { CoverHead } from "@/components/pages/CoverHead";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { BwcFaq } from "@/components/pages/BwcFaq";
@@ -68,7 +68,7 @@ export function BookWithConfidenceTemplate({ page }: { page: CmsPage<C, D> }) {
                     <h3>{r.title}</h3>
                     <p>{r.text}</p>
                     {r.link_label && r.link_url ? (
-                      <Link className="bw-l" href={r.link_url} prefetch={false}>
+                      <Link className="bw-l" href={r.link_url}>
                         {r.link_label}
                         <Icon name="ui-arrow-right" />
                       </Link>

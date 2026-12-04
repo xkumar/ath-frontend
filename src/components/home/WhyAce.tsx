@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import type { WhyAceData } from "@/lib/home";
 import { WHY_ICONS } from "./whyIcons";
 import { Icon } from "@/icons/Icon";
@@ -13,7 +13,7 @@ export function WhyAce({ data }: { data: WhyAceData }) {
           <h2 id="why-h">{data.heading}</h2>
           {data.intro ? <p>{data.intro}</p> : null}
           {data.link_label && data.link_url ? (
-            <Link className="why-link" href={data.link_url} prefetch={false}>
+            <Link className="why-link" href={data.link_url}>
               {data.link_label}
               <Icon name="ui-arrow-right" />
             </Link>

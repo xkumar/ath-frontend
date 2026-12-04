@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import type { NavItem } from "@/lib/menus";
 import { flagFor } from "@/lib/flags";
@@ -51,7 +51,7 @@ function A({ href, newTab, className, children, onClick }: { href: string | null
     );
   }
   return (
-    <Link href={url} className={className} prefetch={false} onClick={onClick}>
+    <Link href={url} className={className} onClick={onClick}>
       {children}
     </Link>
   );
@@ -449,13 +449,13 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
                 ),
               )}
             </div>
-            <Link className="lk" href="/blog/" prefetch={false} onClick={closeDrawer}>
+            <Link className="lk" href="/blog/" onClick={closeDrawer}>
               Blog
             </Link>
-            <Link className="lk" href="/reviews/" prefetch={false} onClick={closeDrawer}>
+            <Link className="lk" href="/reviews/" onClick={closeDrawer}>
               Customer Reviews
             </Link>
-            <Link className="lk" href="/contact-us/" prefetch={false} onClick={closeDrawer}>
+            <Link className="lk" href="/contact-us/" onClick={closeDrawer}>
               Contact Us
             </Link>
   {L ? (
@@ -528,7 +528,7 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
               {countdown}
             </span>
           </span>
-          <Link className="go" href={offer.url} prefetch={false} style={{ color: "inherit" }}>
+          <Link className="go" href={offer.url} style={{ color: "inherit" }}>
             See offers
           </Link>
           <button

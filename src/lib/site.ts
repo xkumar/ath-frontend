@@ -31,8 +31,8 @@ export type FooterData = SiteFooter & {
 /** The contacts and footer texts of Site settings: the Ace Experts in the order they are saved, the sales email, the newsletter text and the associated logos. Empty if the API is down. */
 export async function getContacts(): Promise<{ experts: Expert[]; email: string | null; footer: FooterData | null; offer: Offer | null; seo: SiteSeo | null; logo: { url: string } | null; reviewLinks: Record<string, string> }> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("site");
+  cacheLife("content");
+  cacheTag("content", "site");
   try {
     const res = await fetch(`${API}/api/site`, { headers: apiHeaders() });
     if (!res.ok) return { experts: [], email: null, footer: null, offer: null, seo: null, logo: null, reviewLinks: {} };

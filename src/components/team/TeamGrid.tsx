@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useState } from "react";
 import { Icon } from "@/icons/Icon";
 import type { TeamCard } from "@/lib/team";
@@ -23,7 +23,7 @@ export function TeamGrid({ members }: { members: TeamCard[] }) {
       <ul className="tm-grid">
         {list.map((m) => (
           <li className="tm-c" key={m.slug}>
-            <Link href={`/team/${m.slug}/`} prefetch={false}>
+            <Link href={`/team/${m.slug}/`}>
               <span className="tm-ph">
                 {m.photo ? (
                   <img src={siteImage(m.photo.url, 640)} alt={m.photo.alt || m.name} loading="lazy" width={400} height={500} />

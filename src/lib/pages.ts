@@ -14,8 +14,8 @@ export type CmsPage<C = Record<string, string | boolean | undefined>, D = unknow
 
 export async function getPage(slug: string): Promise<CmsPage | null> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("pages", `page-${slug}`);   // the admin clears these when a page is saved (see /api/revalidate)
+  cacheLife("content");
+  cacheTag("content", "pages", `page-${slug}`);   // the admin clears these when a page is saved (see /api/revalidate)
   try {
     const res = await fetch(`${API}/api/pages/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
@@ -27,8 +27,8 @@ export async function getPage(slug: string): Promise<CmsPage | null> {
 
 export async function getPageSlugs(): Promise<string[]> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("pages");
+  cacheLife("content");
+  cacheTag("content", "pages");
   try {
     const res = await fetch(`${API}/api/pages`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];

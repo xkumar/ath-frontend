@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import type { CSSProperties, ReactNode } from "react";
 import type { TripCard } from "@/lib/home";
 import { Icon } from "@/icons/Icon";
@@ -11,7 +11,7 @@ const usd = (n: number) => n.toLocaleString("en-US");
 export function TripCardView({ t, i, compact = false, meta }: { t: TripCard; i: number; compact?: boolean; meta?: ReactNode }) {
   const [label, icon] = TYPE[t.type] ?? TYPE.both;
   return (
-    <Link className="card" style={{ "--i": i } as CSSProperties} href={`/trip/${t.slug}/`} prefetch={false}>
+    <Link className="card" style={{ "--i": i } as CSSProperties} href={`/trip/${t.slug}/`}>
       <div className="media">
         {t.image ? <Image src={t.image} alt={t.title} width={720} height={480} sizes="(max-width: 700px) 85vw, 336px" /> : null}
         {t.offer ? (

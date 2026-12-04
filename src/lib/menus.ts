@@ -8,8 +8,8 @@ export type Menus = Record<string, MenuNode[]>;
 /** Menus managed in the admin (Website > Menus). Falls back to the mockup's static menus if the API is down. */
 export async function getMenus(): Promise<Menus> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("menus");   // the admin clears this when a menu is saved (see /api/revalidate)
+  cacheLife("content");
+  cacheTag("content", "menus");   // the admin clears this when a menu is saved (see /api/revalidate)
   try {
     const res = await fetch(`${API}/api/menus`, { headers: apiHeaders() });
     if (!res.ok) return {};

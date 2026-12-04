@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/icons/Icon";
 
 /**
- * The background video of the hero with its pause button. It also tells the hero how tall the offer bar is, so that
- * offer bar + header + hero fill exactly one screen.
+ * The background video of the hero with its pause button. The video is several MB, so it is only fetched once the rest of the page
+ * has loaded (the poster picture shows until then), and not at all for visitors who ask for reduced motion or data saving, unless
+ * they press play. It also tells the hero how tall the offer bar is, so that offer bar + header + hero fill exactly one screen.
  */
 export function HeroMedia({ video, videoMobile, poster }: { video: string; videoMobile: string | null; poster: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
+  const [load, setLoad] = useState(false);
 
   useEffect(() => {
     const v = ref.current;
@@ -17,13 +19,38 @@ export function HeroMedia({ video, videoMobile, poster }: { video: string; video
     const sync = () => setPaused(v.paused);
     v.addEventListener("play", sync);
     v.addEventListener("pause", sync);
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) v.pause();
-    sync();
     return () => {
       v.removeEventListener("play", sync);
       v.removeEventListener("pause", sync);
     };
   }, []);
+
+  useEffect(() => {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saveData || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      const still = window.setTimeout(() => setPaused(true)); // the button offers "play"
+      return () => window.clearTimeout(still);
+    }
+    let timer = 0;
+    const start = () => {
+      timer = window.setTimeout(() => setLoad(true), 200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  // the sources are in the page now: fetch them and play
+  useEffect(() => {
+    const v = ref.current;
+    if (!load || !v) return;
+    v.muted = true; // browsers only let a muted video start by itself
+    v.load();
+    v.play().catch(() => setPaused(true));
+  }, [load]);
 
   useEffect(() => {
     const sc = document.querySelector<HTMLElement>(".scroller");
@@ -47,9 +74,9 @@ export function HeroMedia({ video, videoMobile, poster }: { video: string; video
   return (
     <>
       <div className="hero-bg">
-        <video ref={ref} autoPlay muted loop playsInline preload="metadata" poster={poster} aria-hidden="true">
-          {videoMobile ? <source src={videoMobile} type="video/mp4" media="(max-width: 700px)" /> : null}
-          <source src={video} type="video/mp4" />
+        <video ref={ref} muted loop playsInline preload="none" poster={poster} aria-hidden="true">
+          {load && videoMobile ? <source src={videoMobile} type="video/mp4" media="(max-width: 700px)" /> : null}
+          {load ? <source src={video} type="video/mp4" /> : null}
         </video>
       </div>
       <div className="hero-shade" />
@@ -61,7 +88,8 @@ export function HeroMedia({ video, videoMobile, poster }: { video: string; video
         onClick={() => {
           const v = ref.current;
           if (!v) return;
-          if (v.paused) v.play().catch(() => {});
+          if (!load) setLoad(true);
+          else if (v.paused) v.play().catch(() => {});
           else v.pause();
         }}
       >

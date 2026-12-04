@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { ReviewSource, Testimonials } from "@/lib/home";
 import { useRail } from "./useRail";
@@ -84,7 +84,7 @@ export function Reviews({ data }: { data: Testimonials }) {
             <h2 id="rv-h">{data.heading}</h2>
             <p>
               {data.subheading ? `${data.subheading} ` : null}
-              <Link className="rv-all" href="/reviews/" prefetch={false}>
+              <Link className="rv-all" href="/reviews/">
                 Read all reviews
                 <Icon name="ui-arrow-right" />
               </Link>

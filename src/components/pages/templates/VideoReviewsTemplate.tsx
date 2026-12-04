@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { VideoReviewsGrid } from "@/components/VideoReviewsGrid";
 import { ViewerProvider } from "@/components/ui/Viewer";
@@ -27,10 +27,10 @@ export function VideoReviewsTemplate({ page }: { page: CmsPage<C, VideoReviewsPa
                 <p>{c.cta_text}</p>
               </div>
               <div>
-                <Link className="tp-btn gold" href={c.cta_primary_url} prefetch={false}>
+                <Link className="tp-btn gold" href={c.cta_primary_url}>
                   {c.cta_primary_label}
                 </Link>
-                <Link className="tp-btn line" href={c.cta_secondary_url} prefetch={false}>
+                <Link className="tp-btn line" href={c.cta_secondary_url}>
                   {c.cta_secondary_label}
                 </Link>
               </div>

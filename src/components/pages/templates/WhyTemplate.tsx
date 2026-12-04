@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import type { CSSProperties } from "react";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { AboutVideo } from "@/components/pages/AboutVideo";
@@ -113,10 +113,10 @@ export function WhyTemplate({ page }: { page: CmsPage<C, D> }) {
                 <p>{c.cta_text}</p>
               </div>
               <div>
-                <Link className="tp-btn gold" href={c.cta_primary_url} prefetch={false}>
+                <Link className="tp-btn gold" href={c.cta_primary_url}>
                   {c.cta_primary_label}
                 </Link>
-                <Link className="tp-btn line" href={c.cta_secondary_url} prefetch={false}>
+                <Link className="tp-btn line" href={c.cta_secondary_url}>
                   {c.cta_secondary_label}
                 </Link>
               </div>

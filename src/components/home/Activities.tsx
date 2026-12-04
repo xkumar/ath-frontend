@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { ActivitiesData } from "@/lib/home";
 import { useRail } from "./useRail";
@@ -56,7 +56,7 @@ export function Activities({ data }: { data: ActivitiesData }) {
         ) : null}
         <div className="track acs-track" tabIndex={0} aria-label="Activities" ref={track}>
           {shown.map((t) => (
-            <Link className="ac" href={t.url} key={t.url} prefetch={false}>
+            <Link className="ac" href={t.url} key={t.url}>
               <span className="ac-m">{t.image ? <Image src={t.image.url} alt={t.label} width={720} height={480} sizes="(max-width: 700px) 80vw, 272px" /> : null}</span>
               <span className="ac-b">
                 <b>{t.label}</b>

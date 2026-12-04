@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import type { BlogData } from "@/lib/home";
 import { Icon } from "@/icons/Icon";
 
@@ -12,13 +12,13 @@ export function Blog({ data }: { data: BlogData }) {
       <div className="bl-wrap">
         <div className="bl-head">
           <h2 id="bl-h">{data.heading}</h2>
-          <Link className="bl-all" href="/blog/" prefetch={false}>
+          <Link className="bl-all" href="/blog/">
             {data.link_label}
             <Icon name="ui-arrow-right" />
           </Link>
         </div>
         <div className="bl-grid">
-          <Link className="bl-feat" href={feat.url} prefetch={false}>
+          <Link className="bl-feat" href={feat.url}>
             {feat.image ? <Image src={feat.image} alt={feat.title} width={960} height={640} sizes="(max-width: 900px) 95vw, 700px" /> : null}
             <span className="bl-shade" />
             <span className="bl-cap">
@@ -30,7 +30,7 @@ export function Blog({ data }: { data: BlogData }) {
             <ul className="bl-list">
               {rest.map((p) => (
                 <li key={p.url}>
-                  <Link className="bl-row" href={p.url} prefetch={false}>
+                  <Link className="bl-row" href={p.url}>
                     <span className="bl-th">{p.image ? <Image src={p.image} alt={p.title} width={480} height={320} sizes="240px" /> : null}</span>
                     <span className="bl-tx">
                       {p.category ? <small>{p.category}</small> : null}

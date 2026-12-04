@@ -58,8 +58,8 @@ export type Home = { seo?: HomeSeo; order: string[]; hero: Hero; trip_tabs: Trip
 /** The home page sections as set in the admin (Website > Homepage Sections). */
 export async function getHome(): Promise<Home> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("home");   // the admin clears this when a home page section is saved (see /api/revalidate)
+  cacheLife("content");
+  cacheTag("content", "home");   // the admin clears this when a home page section is saved (see /api/revalidate)
   const empty: Home = { order: ["hero"], hero: DEFAULT_HERO, trip_tabs: null, testimonials: null, video_reviews: null, why_ace: null, about: null, destinations: null, activities: null, comparison: null, faq: null, expert: null, country_rails: null, blog: null };
   try {
     const res = await fetch(`${API}/api/home`, { headers: apiHeaders() });
@@ -76,7 +76,8 @@ export type TripLink = { slug: string; title: string; days: number; destination:
 /** Every published trip, for the search suggestions. */
 export async function getTripLinks(): Promise<TripLink[]> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("content");
+  cacheTag("content", "trips", "home");
   try {
     const res = await fetch(`${API}/api/trips`, { headers: apiHeaders() });
     if (!res.ok) return [];

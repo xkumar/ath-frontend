@@ -12,8 +12,8 @@ const site = () => SITE_URL.replace(/\/$/, "");
 
 async function get<T>(path: string): Promise<T | null> {
   "use cache";
-  cacheLife("hours");
-  cacheTag("sitemap");   // the admin clears this whenever something is saved (FrontendCache), so a new trip or post is listed at once
+  cacheLife("content");
+  cacheTag("content", "sitemap");   // the admin clears this whenever something is saved (FrontendCache), so a new trip or post is listed at once
   try {
     const res = await fetch(`${API}/api/sitemap${path}`, { headers: apiHeaders() });
     return res.ok ? ((await res.json()).data as T) : null;

@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { Associated } from "@/components/site/Associated";
 import { Newsletter } from "@/components/home/Newsletter";
 import type { FormDefinition } from "@/lib/forms";
@@ -28,7 +28,7 @@ function FooterLink({ node }: { node: Pick<MenuNode, "title" | "url" | "new_tab"
     );
   }
   return (
-    <Link href={url} prefetch={false}>
+    <Link href={url}>
       {node.title}
     </Link>
   );

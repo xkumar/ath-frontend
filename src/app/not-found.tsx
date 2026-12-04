@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { NotFoundLogger } from "@/components/NotFoundLogger";
 
 export const metadata = { title: "Page not found", robots: { index: false } };

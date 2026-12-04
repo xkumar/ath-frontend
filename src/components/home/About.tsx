@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useEffect, useRef, useState } from "react";
 import { useViewer, type ViewerItem } from "@/components/ui/Viewer";
 import type { AboutData } from "@/lib/home";
@@ -129,7 +129,7 @@ export function About({ data }: { data: AboutData }) {
                   <Icon name="ui-chevron-down" />
                 </button>
                 {data.link_label && data.link_url ? (
-                  <Link className="t2-link" href={data.link_url} prefetch={false}>
+                  <Link className="t2-link" href={data.link_url}>
                     {data.link_label}
                   </Link>
                 ) : null}

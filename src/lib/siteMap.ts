@@ -14,8 +14,8 @@ export type SiteMapData = {
 
 export async function getSiteMap(): Promise<SiteMapData | null> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("sitemap");   // the admin clears this whenever something is saved (see /api/revalidate), so a new trip or post is listed at once
+  cacheLife("content");
+  cacheTag("content", "sitemap");   // the admin clears this whenever something is saved (see /api/revalidate), so a new trip or post is listed at once
   try {
     const res = await fetch(`${API}/api/site-map`, { headers: apiHeaders() });
     return res.ok ? ((await res.json()).data as SiteMapData) : null;

@@ -22,8 +22,8 @@ export type ActivityPage = {
 
 export async function getActivity(slug: string): Promise<ActivityPage | null> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("activities", `activity-${slug}`);   // the admin clears these when an activity is saved (see /api/revalidate)
+  cacheLife("content");
+  cacheTag("content", "activities", `activity-${slug}`);   // the admin clears these when an activity is saved (see /api/revalidate)
   try {
     const res = await fetch(`${API}/api/activities/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
@@ -35,8 +35,8 @@ export async function getActivity(slug: string): Promise<ActivityPage | null> {
 
 export async function getActivitySlugs(): Promise<string[]> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("activities");
+  cacheLife("content");
+  cacheTag("content", "activities");
   try {
     const res = await fetch(`${API}/api/activities`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];

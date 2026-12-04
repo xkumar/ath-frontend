@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { AboutVideo } from "@/components/pages/AboutVideo";
 import { AwardSwiper } from "@/components/pages/AwardSwiper";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
@@ -74,8 +74,8 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
               <p className="ds-lead">{c.intro}</p>
               {c.tagline ? <p className="ab-for">{c.tagline}</p> : null}
               <div className="ab-hero-cta">
-                <Link className="tp-btn gold" href={c.hero_primary_url} prefetch={false}>{c.hero_primary_label}</Link>
-                <Link className="tp-btn line" href={c.hero_secondary_url} prefetch={false}>{c.hero_secondary_label}</Link>
+                <Link className="tp-btn gold" href={c.hero_primary_url}>{c.hero_primary_label}</Link>
+                <Link className="tp-btn line" href={c.hero_secondary_url}>{c.hero_secondary_label}</Link>
               </div>
             </div>
             {d.video ? <AboutVideo code={d.video.code} title="Ace the Himalaya: experience the difference" thumb={d.video.thumb} /> : null}
@@ -112,7 +112,7 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                 </blockquote>
               ) : null}
               {c.story_link_label && c.story_link_url ? (
-                <Link className="ds-all" href={c.story_link_url} prefetch={false}>
+                <Link className="ds-all" href={c.story_link_url}>
                   {c.story_link_label}
                   <Icon name="ui-arrow-right" />
                 </Link>
@@ -180,7 +180,7 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                 <h2 id="ab-gv-h">{c.give_heading}</h2>
                 <div className="ab-rich" dangerouslySetInnerHTML={{ __html: c.give_body }} />
                 {c.give_link_label ? (
-                  <Link className="ds-all" href={c.give_link_url || "/responsible-travel/"} prefetch={false}>
+                  <Link className="ds-all" href={c.give_link_url || "/responsible-travel/"}>
                     {c.give_link_label}
                     <Icon name="ui-arrow-right" />
                   </Link>
@@ -215,7 +215,7 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                 ))}
               </ul>
               {c.voices_link_label && c.voices_link_url ? (
-                <Link className="ds-all ab-rv-all" href={c.voices_link_url} prefetch={false}>
+                <Link className="ds-all ab-rv-all" href={c.voices_link_url}>
                   {c.voices_link_label}
                   <Icon name="ui-arrow-right" />
                 </Link>
@@ -230,7 +230,7 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                 <h2 id="ab-aw-h">{c.award_heading}</h2>
                 <p>{c.award_text}</p>
                 {c.award_link_label && c.award_link_url ? (
-                  <Link className="ds-all" href={c.award_link_url} prefetch={false}>
+                  <Link className="ds-all" href={c.award_link_url}>
                     {c.award_link_label}
                     <Icon name="ui-arrow-right" />
                   </Link>
@@ -248,7 +248,7 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                 <h2 id="ab-tm-h">{c.people_heading}</h2>
                 {c.people_text ? c.people_text.split(/\n\s*\n/).map((para, i) => <p key={i}>{para}</p>) : null}
                 {c.people_button_url ? (
-                  <Link className="tp-btn gold" href={c.people_button_url} prefetch={false}>
+                  <Link className="tp-btn gold" href={c.people_button_url}>
                     {c.people_button_label}
                   </Link>
                 ) : null}
@@ -263,8 +263,8 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                 <p>{c.cta_text}</p>
               </div>
               <div>
-                <Link className="tp-btn gold" href={c.cta_primary_url} prefetch={false}>{c.cta_primary_label}</Link>
-                <Link className="tp-btn line" href={c.cta_secondary_url} prefetch={false}>{c.cta_secondary_label}</Link>
+                <Link className="tp-btn gold" href={c.cta_primary_url}>{c.cta_primary_label}</Link>
+                <Link className="tp-btn line" href={c.cta_secondary_url}>{c.cta_secondary_label}</Link>
               </div>
             </section>
           ) : null}

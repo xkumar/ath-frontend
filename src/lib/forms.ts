@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { API, apiHeaders } from "@/lib/backend";
 
 
@@ -27,7 +27,8 @@ export type FormDefinition = {
 /** Form definition managed in the admin (Forms). Returns null if the form is off or the API is unreachable. */
 export async function getForm(slug: string): Promise<FormDefinition | null> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("content");
+  cacheTag("content", "forms");
   try {
     const res = await fetch(`${API}/api/forms/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;

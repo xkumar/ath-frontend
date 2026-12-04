@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import type { CSSProperties } from "react";
 import { Blog } from "@/components/home/Blog";
 import { TripCardView } from "@/components/home/TripCard";
@@ -68,7 +68,7 @@ export function DestinationView({ d }: { d: DestinationPage }) {
                 {a.intro ? <p>{a.intro}</p> : null}
               </div>
               <div className="ds-ar">
-                <Link className="ds-all" href={a.url} prefetch={false}>
+                <Link className="ds-all" href={a.url}>
                   {`View all ${a.count} ${a.count === 1 ? "trip" : "trips"}`}
                   <Icon name="ui-arrow-right" />
                 </Link>
@@ -86,7 +86,7 @@ export function DestinationView({ d }: { d: DestinationPage }) {
               intro={
                 <p className="tp-ptxt">
                   Full and frank reviews from travellers who have joined Ace the Himalaya before.{" "}
-                  <Link className="rv-all" href="/reviews/" prefetch={false}>
+                  <Link className="rv-all" href="/reviews/">
                     Read all our reviews
                     <Icon name="ui-arrow-right" />
                   </Link>

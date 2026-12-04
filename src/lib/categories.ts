@@ -18,8 +18,8 @@ export type BlogCategory = {
 /** A blog category page (/category/everest-base-camp-trek/); null when the category has no page (its address goes to the blog). */
 export async function getCategory(slug: string): Promise<BlogCategory | null> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("categories", `category-${slug}`);   // the admin clears these when a category is saved (see /api/revalidate)
+  cacheLife("content");
+  cacheTag("content", "categories", `category-${slug}`);   // the admin clears these when a category is saved (see /api/revalidate)
   try {
     const res = await fetch(`${API}/api/categories/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
@@ -31,8 +31,8 @@ export async function getCategory(slug: string): Promise<BlogCategory | null> {
 
 export async function getCategorySlugs(): Promise<string[]> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("categories");
+  cacheLife("content");
+  cacheTag("content", "categories");
   try {
     const res = await fetch(`${API}/api/categories`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];

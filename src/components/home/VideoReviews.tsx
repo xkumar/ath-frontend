@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useRef } from "react";
 import { useViewer } from "@/components/ui/Viewer";
 import type { VideoReviewsData } from "@/lib/home";
@@ -51,7 +51,7 @@ export function VideoReviews({ data }: { data: VideoReviewsData }) {
               </button>
             </div>
           ))}
-          <Link className="vcard vmore" role="listitem" href="/video-reviews/" prefetch={false}>
+          <Link className="vcard vmore" role="listitem" href="/video-reviews/">
             <span className="vmtxt">
               <b>View all video reviews</b>
               <span>Watch more travellers tell their story in their own words.</span>

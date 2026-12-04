@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import type { CmsPage } from "@/lib/pages";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -67,7 +67,7 @@ export function ResponsibleTravelTemplate({ page }: { page: CmsPage<C, D> }) {
                         {inner}
                       </a>
                     ) : (
-                      <Link href={k.url} prefetch={false}>
+                      <Link href={k.url}>
                         {inner}
                       </Link>
                     )

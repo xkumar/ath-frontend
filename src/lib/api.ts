@@ -6,8 +6,8 @@ import { API, apiHeaders } from "@/lib/backend";
 /** Returns null when the trip does not exist or is not published. */
 export async function getTrip(slug: string): Promise<Trip | null> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("trips", `trip-${slug}`);   // the admin clears these tags when a trip is saved (see /api/revalidate)
+  cacheLife("content");
+  cacheTag("content", "trips", `trip-${slug}`);   // the admin clears these tags when a trip is saved (see /api/revalidate)
 
   const res = await fetch(`${API}/api/trips/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
   if (res.status === 404) return null;

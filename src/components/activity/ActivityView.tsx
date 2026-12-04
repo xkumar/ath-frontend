@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { TripGrid } from "@/components/activity/TripGrid";
 import { ReadMore } from "@/components/destination/ReadMore";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
@@ -46,7 +46,7 @@ export function ActivityView({ a }: { a: ActivityPage }) {
             <ul className="ds-grid rg-grid" aria-label={a.regions.heading}>
               {a.regions.items.map((r) => (
                 <li key={r.slug}>
-                  <Link className="rg" href={r.url} prefetch={false}>
+                  <Link className="rg" href={r.url}>
                     <span className="rg-m">{r.image ? <Image src={r.image} alt={r.name} width={720} height={480} sizes="(max-width: 700px) 95vw, 400px" /> : null}</span>
                     <span className="rg-b">
                       <span className="rg-t">

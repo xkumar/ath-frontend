@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import type { DestinationsData } from "@/lib/home";
 import { Icon } from "@/icons/Icon";
 
@@ -15,7 +15,7 @@ export function Destinations({ data }: { data: DestinationsData }) {
         <ul className="dc-grid">
           {data.tiles.map((t) => (
             <li key={t.url}>
-              <Link className="dc" href={t.url} prefetch={false}>
+              <Link className="dc" href={t.url}>
                 {t.image ? <Image src={t.image.url} alt={t.name} width={960} height={640} sizes="(max-width: 800px) 95vw, 400px" /> : null}
                 <span className="dc-shade" />
                 <span className="dc-top">

@@ -15,3 +15,8 @@
 body:has(#frame.lock) #chatbase-bubble-button,
 body:has(#frame.lock) #chatbase-bubble-window,
 body:has(#frame.lock) #chatbase-message-bubbles { display: none !important; }
+
+/* The bar across the top while a clicked page is on its way (components/site/Link.tsx). It waits a moment, so quick pages show none. */
+.nav-bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 2147483000; background: #EFBF04; transform-origin: left; opacity: 0; pointer-events: none; animation: nav-bar 8s cubic-bezier(0.1, 0.7, 0.2, 1) 120ms forwards; }
+@keyframes nav-bar { from { opacity: 1; transform: scaleX(0.05); } to { opacity: 1; transform: scaleX(0.92); } }
+@media (prefers-reduced-motion: reduce) { .nav-bar { animation-duration: 1ms; } }

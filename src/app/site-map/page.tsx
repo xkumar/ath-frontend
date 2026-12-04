@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { pageMeta } from "@/lib/seo";
 import { getSiteMap } from "@/lib/siteMap";
@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const L = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <Link href={href} prefetch={false}>
+  <Link href={href}>
     {children}
   </Link>
 );

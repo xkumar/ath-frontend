@@ -27,8 +27,8 @@ export type BlogPost = {
 
 export async function getPost(slug: string): Promise<BlogPost | null> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("posts");
+  cacheLife("content");
+  cacheTag("content", "posts");
   try {
     const res = await fetch(`${API}/api/posts/${encodeURIComponent(slug)}`, { headers: apiHeaders() });
     if (!res.ok) return null;
@@ -41,8 +41,8 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
 
 export async function getPostSlugs(): Promise<string[]> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag("posts");
+  cacheLife("content");
+  cacheTag("content", "posts");
   try {
     const res = await fetch(`${API}/api/posts`, { headers: apiHeaders() });
     return res.ok ? (await res.json()).data : [];
