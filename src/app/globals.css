@@ -20,3 +20,19 @@ body:has(#frame.lock) #chatbase-message-bubbles { display: none !important; }
 .nav-bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 2147483000; background: #EFBF04; transform-origin: left; opacity: 0; pointer-events: none; animation: nav-bar 8s cubic-bezier(0.1, 0.7, 0.2, 1) 120ms forwards; }
 @keyframes nav-bar { from { opacity: 1; transform: scaleX(0.05); } to { opacity: 1; transform: scaleX(0.92); } }
 @media (prefers-reduced-motion: reduce) { .nav-bar { animation-duration: 1ms; } }
+
+/* The bar for logged-in admins and editors (components/site/AdminBar.tsx): bottom left, clear of the chat bubble. */
+.admin-bar { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 80; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: calc(100vw - 96px); padding: 6px; border-radius: 14px; background: #000; border: 1px solid rgba(239, 191, 4, 0.45); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); font: 600 13px/20px var(--body); color: #fff; }
+.admin-bar a, .admin-bar summary, .admin-bar button { display: flex; align-items: center; min-height: 32px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: #fff; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.admin-bar a:hover, .admin-bar summary:hover, .admin-bar button:hover { background: rgba(255, 255, 255, 0.14); }
+.admin-bar .ab-main, .admin-bar .ab-main:hover { background: #EFBF04; color: #000; }
+.admin-bar .ab-tag { padding: 0 8px; border-radius: 6px; border: 1px solid #EFBF04; color: #EFBF04; font-size: 11px; line-height: 18px; }
+.admin-bar summary { list-style: none; }
+.admin-bar summary::-webkit-details-marker { display: none; }
+.admin-bar details { position: relative; }
+.admin-bar details > div { position: absolute; left: 0; bottom: calc(100% + 12px); min-width: 160px; padding: 6px; border-radius: 12px; background: #000; border: 1px solid rgba(239, 191, 4, 0.45); }
+.admin-bar .ab-x { padding: 0 8px; }
+.admin-bar .ab-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 1000px) { html[data-trip-bar] .admin-bar { bottom: 76px; } }
+body:has(#frame.lock) .admin-bar { display: none; }
+@media print { .admin-bar { display: none; } }
