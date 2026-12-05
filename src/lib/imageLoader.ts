@@ -8,5 +8,5 @@ export default function imageLoader({ src, width, quality }: { src: string; widt
   const m = src.match(/^https?:\/\/[^/]+(?:\/[^?#]*?)?(\/storage\/.+)$/);
   const s = m ? m[1] : src;
   if (/\.svg(\?|$)/i.test(s)) return `${s}${s.includes("?") ? "&" : "?"}w=${width}`;   // the width is ignored; Next wants every loader address to carry one
-  return `/_next/image?url=${encodeURIComponent(s)}&w=${width}&q=${quality || 75}`;
+  return `/_next/image/?url=${encodeURIComponent(s)}&w=${width}&q=${quality || 75}`;
 }

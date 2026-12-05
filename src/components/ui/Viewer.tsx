@@ -7,6 +7,14 @@ import { siteImage } from "@/lib/media";
 export type ViewerItem = { kind: "photo"; url: string; cap?: string } | { kind: "video"; code: string; title?: string; start?: number };
 
 type Ctx = { open: (items: ViewerItem[], index?: number) => void };
+// The photo box is at most 1100px wide: each screen fetches a copy that fits it, not always the largest one.
+const WIDTHS = [828, 1200, 1920];
+const SIZES = "(max-width: 1100px) 100vw, 1100px";
+function photoSource(url: string) {
+  const src = siteImage(url, 1920);
+  return { src, srcSet: src.startsWith("/_next/image") ? WIDTHS.map((w) => `${siteImage(url, w)} ${w}w`).join(", ") : undefined };
+}
+
 const ViewerContext = createContext<Ctx>({ open: () => {} });
 export const useViewer = () => useContext(ViewerContext);
 
@@ -19,6 +27,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
   const ytRef = useRef<HTMLAnchorElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const touchX = useRef<number | null>(null);
+  const [shownUrl, setShownUrl] = useState<string | null>(null); // the photo that has arrived
 
   const open = useCallback((items: ViewerItem[], index = 0) => {
     if (!items.length) return;
@@ -63,6 +72,23 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
 
   const item = state ? state.items[state.index] : null;
   const many = !!state && state.items.length > 1;
+  const loading = item?.kind === "photo" && shownUrl !== item.url;
+
+  // once the photo on screen has arrived, fetch the two after it and the one before, so the arrows show them at once
+  useEffect(() => {
+    if (!state || loading) return;
+    for (const d of [1, 2, -1]) {
+      const next = state.items[(state.index + d + state.items.length) % state.items.length];
+      if (next.kind !== "photo") continue;
+      const { src, srcSet } = photoSource(next.url);
+      const img = new window.Image();
+      if (srcSet) {
+        img.sizes = SIZES;
+        img.srcset = srcSet;
+      }
+      img.src = src;
+    }
+  }, [state, loading]);
   const label = !state || !item ? "Photos" : item.kind === "video" ? `Video: ${item.title ?? ""}` : `Photo ${state.index + 1} of ${state.items.length}: ${item.cap ?? ""}`;
 
   return (
@@ -73,7 +99,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
           <Icon name="ui-close" />
         </button>
         <div
-          className={`lb-box${item?.kind === "photo" ? " photo" : ""}`}
+          className={`lb-box${item?.kind === "photo" ? " photo" : ""}${loading ? " loading" : ""}`}
           id="lbbox"
           onTouchStart={(e) => {
             touchX.current = e.touches[0].clientX;
@@ -95,9 +121,11 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
               referrerPolicy="strict-origin-when-cross-origin"
             />
           ) : item ? (
+            // a new element for each photo, so the previous one never stays under the new caption
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={siteImage(item.url, 1920)} alt={item.cap ?? ""} />
+            <img key={item.url} sizes={SIZES} {...photoSource(item.url)} alt={item.cap ?? ""} onLoad={() => setShownUrl(item.url)} onError={() => setShownUrl(item.url)} />
           ) : null}
+          {loading ? <span className="lb-spin" role="status" aria-label="Loading the photo" /> : null}
           {many ? (
             <>
               <button type="button" className="lb-nav prev" aria-label="Previous" onClick={() => go(-1)}>

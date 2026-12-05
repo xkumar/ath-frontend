@@ -11,7 +11,7 @@ export function siteImage(url: string | null | undefined, w = 1080): string {
   // svg files cannot be resized: they come straight through the site's /storage/ address (next.config.ts)
   if (/\.svg(\?|$)/i.test(url)) return m[1];
   // optimized from the site's own /storage/ path, which adds the backend's login (src/app/storage/[...path]/route.ts)
-  return `/_next/image?url=${encodeURIComponent(m[1])}&w=${w}&q=75`;
+  return `/_next/image/?url=${encodeURIComponent(m[1])}&w=${w}&q=75`;
 }
 
 /** An address of the backend's own files or API (…/storage/…, …/api/…) as a path on this site, so it opens for every visitor. Other addresses are returned unchanged. */

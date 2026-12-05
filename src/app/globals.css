@@ -36,3 +36,11 @@ body:has(#frame.lock) #chatbase-message-bubbles { display: none !important; }
 @media (max-width: 1000px) { html[data-trip-bar] .admin-bar { bottom: 76px; } }
 body:has(#frame.lock) .admin-bar { display: none; }
 @media print { .admin-bar { display: none; } }
+
+/* Photo pop-up (components/ui/Viewer.tsx): while a photo is on its way the box keeps its room and shows a turning ring, and the caption waits for the photo. */
+.lb-box.photo.loading { min-height: min(60vh, 56.25cqw); }
+.lb-box.photo.loading > img { position: absolute; opacity: 0; }
+.lb-box.photo.loading .lb-cap { visibility: hidden; }
+.lb-spin { width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.2); border-top-color: #EFBF04; animation: lb-spin 0.8s linear infinite; }
+@keyframes lb-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lb-spin { animation-duration: 2.4s; } }
