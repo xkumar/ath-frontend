@@ -171,6 +171,10 @@ export function Side({ t }: { t: Trip }) {
   return (
     <aside className="tp-side" aria-label="Booking">
       <div className="tp-book" id="tp-book">
+        <span className={`cpill tp-gp t-${t.group.enabled ? "both" : "private"}`}>
+          <Icon name={t.group.enabled ? "ui-group" : "ui-person"} />
+          {t.group.enabled ? "Group & Private" : "Private"}
+        </span>
         {p.from !== null ? (
           <div className="tp-price">
             <small>{p.group_pricing ? "From" : "Price"}</small>

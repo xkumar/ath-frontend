@@ -12,6 +12,7 @@ import { VideoReviews } from "@/components/home/VideoReviews";
 import { WhyAce } from "@/components/home/WhyAce";
 import { LazyImages } from "@/components/LazyImages";
 import { Blog } from "@/components/home/Blog";
+import { Community } from "@/components/home/Community";
 import { ViewerProvider } from "@/components/ui/Viewer";
 import { bestSellerSlugs, getHome, getTripLinks } from "@/lib/home";
 import { pageMeta } from "@/lib/seo";
@@ -59,6 +60,8 @@ export default async function Home() {
               return home.expert?.experts.length ? <Expert key={type} data={home.expert} /> : null;
             case "country_rails":
               return home.country_rails?.length ? <CountryRails key={type} rails={home.country_rails} /> : null;
+            case "community":
+              return home.community?.items.length ? <Community key={type} data={home.community} /> : null;
             case "blog":
               return home.blog?.posts.length ? <Blog key={type} data={home.blog} /> : null;
             case "video_reviews":

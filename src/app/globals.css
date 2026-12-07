@@ -51,3 +51,43 @@ body:has(#frame.lock) .admin-bar { display: none; }
 .trips .trips-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; position: sticky; top: -24px; background: var(--m0); padding: 0 0 12px; margin-bottom: 4px; z-index: 1; }
 .trips .trips-title { margin: 0; font: 700 18px/1.2 var(--display); letter-spacing: -0.01em; }
 .trips .trips-head a { font-weight: 600; font-size: 14px; color: var(--mink); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Home page: Community support (Sambhav Nepal), from the approved mockup docs/mockups/home.html (the port script no longer runs, so the section's CSS lives here; prefix cmn- because cs- is taken by the Responsible travel page) */
+.cmn{background:var(--chip);color:var(--ink);padding:clamp(28px,3.5cqi,48px) 0}
+.cmn-wrap{width:min(1160px,100%);margin:0 auto;padding:0 clamp(16px,3cqi,40px)}
+.cmn-head{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,26cqi,340px);gap:clamp(24px,3.5cqi,48px);align-items:stretch;margin-bottom:clamp(20px,2.4cqi,32px);padding-bottom:clamp(20px,2.4cqi,32px);border-bottom:1px solid var(--line)}
+.cmn-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.cmn-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 8px;font:600 12px/16px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cmn-eyebrow::before{content:"";width:24px;height:2px;background:var(--gold)}
+.cmn h2{margin:0;font-size:clamp(24px,2.5cqi,32px);line-height:clamp(30px,3cqi,38px);font-weight:700;letter-spacing:-.02em;color:var(--t2head);text-wrap:balance}
+.cmn-lede{margin:10px 0 0;max-width:72ch;font-size:15px;line-height:23px;color:var(--t2ink)}
+.cmn-lede p{margin:0}
+.cmn-lede a{color:var(--t2head);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.cmn-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cmn-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:20px;font:600 14px/20px var(--body);text-decoration:none;transition:filter .15s,box-shadow .15s}
+.cmn-btn.pri{background:var(--gold);color:#141000}
+.cmn-btn.pri:hover{filter:brightness(1.07)}
+.cmn-btn.sec{box-shadow:inset 0 0 0 1px var(--line);color:var(--t2head)}
+.cmn-btn.sec:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.cmn-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cmn-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-content:center;align-self:center;justify-self:stretch}
+.cmn-mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background:#1c1c1a;aspect-ratio:3/2}
+.cmn-mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cmn-mosaic figure:hover img{transform:scale(1.03)}
+.cmn-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2cqi,24px) clamp(24px,4cqi,56px)}
+.cmn-card{display:flex;align-items:center;align-self:start;gap:14px;min-height:40px;padding:0}
+.cmn-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F6D65A;color:#141000}
+.cmn-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.cmn-card p{margin:0;min-width:0;font-size:15px;line-height:22px;color:var(--t2ink)}
+.cmn-card p b,.cmn-card p strong{color:var(--t2head);font-weight:700}
+@container (max-width: 860px){ .cmn-head{grid-template-columns:1fr} .cmn-mosaic{order:-1;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;justify-self:stretch} }
+@container (max-width: 560px){ .cmn-mosaic{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@container (max-width: 560px){ .cmn-grid{grid-template-columns:1fr} .cmn-btn{flex:1 1 100%;justify-content:center} }
+
+/* The Group & Private chip sits at the top right of the price card (it used to be beside the trip title) */
+.tp-book{position:relative}
+.tp-book .tp-gp{position:absolute;top:20px;right:20px;height:28px;border-radius:14px;padding:0 12px 0 8px;gap:6px;font-size:12px;line-height:16px}
+.tp-book .tp-gp svg{width:16px;height:16px}
+/* Community support photos open in the pop-up (components/home/CommunityPhotos.tsx) */
+.cmn-mosaic figure>button{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:inherit}
+.cmn-mosaic figure>button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}

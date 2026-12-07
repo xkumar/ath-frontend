@@ -53,10 +53,6 @@ export function Head({ t }: { t: Trip }) {
             Travellers’ Choice · Best of the Best 2026
           </span>
         ) : null}
-        <span className={`cpill t-${t.group.enabled ? "both" : "private"}`}>
-          <Icon name={t.group.enabled ? "ui-group" : "ui-person"} />
-          {t.group.enabled ? "Group & Private" : "Private"}
-        </span>
       </div>
     </header>
   );
