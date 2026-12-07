@@ -32,8 +32,6 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#000000" };
 
-const HDR_AWAY = `try{var n=performance.getEntriesByType("navigation")[0];if(n&&(n.type==="reload"||n.type==="back_forward")&&sessionStorage.getItem("ath-away:"+location.pathname)==="1")document.documentElement.setAttribute("data-hdr-away","")}catch(e){}`;
-
 // `display: contents` keeps the header sticky and the layout identical to the mockup.
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -44,8 +42,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body>
-        {/* On a refresh or a back/forward visit the browser puts the page back where it was: if it was scrolled, the header starts hidden (set before the first paint), so it never flashes. See SiteHeader. */}
-        <script dangerouslySetInnerHTML={{ __html: HDR_AWAY }} />
         <IconProvider icons={icons}>
         <JsonLd data={siteGraph(contacts)} />
         <div className="frame" id="frame">

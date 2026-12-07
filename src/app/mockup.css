@@ -1048,7 +1048,6 @@ body{background:var(--page)}
 .tp-gal{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:8px;height:clamp(280px,34cqi,440px);border-radius:20px;overflow:hidden}
 .tp-gal a{position:relative;display:block;overflow:hidden;background:var(--chip)}
 .tp-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.tp-gal a:hover img{transform:scale(1.04)}
 .tp-gal .g0{grid-column:1 / span 2;grid-row:1 / span 2}
 .tp-all{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#141000;font:600 14px/20px var(--body);box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
 .tp-all svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -4504,13 +4503,11 @@ html,body,.frame{overflow-x:clip}
   .wt-bar span,.hb-ht span,.hb-lead,.hb-ft-sum small,.hb-sh span,.hb-sl li,.hb-tb li,.hb-row span,.hb-tiers,.hb-msg,.hb-f input,.hb-f select,.hb-f textarea,.hb-promo input,.hb-f em,.hb-cbb,.hb-cbp li[role=option],.hb-chk,.hb-tr-t,.hb-adt p,.hb-rv span,.hb-ts,.hb-bank,.hb-proc p,.hb-done p,.hb-proc p.hb-mock,.hb-next li,.hb-stat,.hb-bkh span,.hb-bkd dt,.hb-bk .hb-mock,.hb-d,.hb-leg,.hb-cbs input,.hb-f input,.hb-f select,.hb-f textarea,.hb-promo input,.hb-cbb,.tp-st.tp-sx,.tp-sx .sx-p,.tp-sx .sx-t,.inq-done p,.inq-ui .tp-form label,.inq-ui .tp-form .inq-f,.inq-l,.inq-ui .chk,.inq-ui .chk span,.inq-ui .inq-opt,.inq-cbb,.inq-cbs,.inq-cbp li,.tmp-chips li,.tmcontact small,.pay-sum,.pay-note,.fd-lead,.fd-ck,.fd-ck small,.fd-prs,.fd-search input,.fd-meta,.fd-empty p,.fd-hint{font-weight:450}
 }
 
-/* every page: the header slides away as soon as the page is scrolled (and comes back at the very top). While it is away, sticky bars sit at the very top (--hdr-h is 0); --hdr-full is the header's real height, for the home hero */
+/* every page: the header scrolls away with the page (it is not fixed). Sticky bars of a page therefore stick at the very top (--hdr-h is 0); --hdr-full is the header's real height, for the home hero */
+.hdr{position:relative}
 .scroller{--hdr-full:88px;--hdr-h:0px}
 @container (max-width: 800px){ .scroller{--hdr-full:72px} }
 .tp-subnav{z-index:31}
-.hdr{transition:transform .25s ease,visibility 0s linear 0s}
-html[data-hdr-away] .hdr{transform:translateY(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
-@media (prefers-reduced-motion:reduce){.hdr,html[data-hdr-away] .hdr{transition:none}}
 
 /* the country name above the activity tabs of the menu (Nepal, Bhutan, Tibet) is a link to the country page */
 .tabs h3 a.tabs-dest{color:inherit;text-decoration:none;display:inline-block;padding:4px 0;border-bottom:1px solid transparent}

@@ -180,39 +180,7 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
   }, [LOCS, offer]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  // the header slides away as soon as the page is scrolled (CSS: html[data-hdr-away]) and comes back at the very top, except while a menu
-  // or the location pop-up is open: they hang under the header, so it stays until they are closed.
-  // Whether this page is scrolled is also remembered for a refresh, so the header starts hidden then (see the script in layout.tsx).
-  const keepHeader = useRef(false);
-  const recheckHeader = useRef<() => void>(() => {});
-  useEffect(() => {
-    const root = document.documentElement;
-    const check = (first = false) => {
-      const scrolled = window.scrollY > 8;
-      const away = scrolled && !keepHeader.current;
-      if (first && !away && root.hasAttribute("data-hdr-away")) return;   // at hydration the browser may not have put the page back yet: keep the hidden header (and the remembered state) until it has
-      root.toggleAttribute("data-hdr-away", away);
-      try {
-        sessionStorage.setItem(`ath-away:${location.pathname}`, scrolled ? "1" : "0");
-      } catch {}
-    };
-    const onScroll = () => check();
-    recheckHeader.current = () => check();
-    check(true);
-    const settle = window.setTimeout(check, 1200);   // the page really is at the top: show the header
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(settle);
-      window.removeEventListener("scroll", onScroll);
-      root.removeAttribute("data-hdr-away");
-    };
-  }, []);
-  useEffect(() => {
-    keepHeader.current = !!openKey || pop;
-    recheckHeader.current();
-  }, [openKey, pop]);
-
-  // keep the open menu panel just under the header (before the browser paints, so it never shows for a frame at the old position)
+  // keep the open menu panel just under the header (before the browser paints, so it never shows for a frame at the old position); scrolling the page closes it
   useLayoutEffect(() => {
     if (!openKey) return;
     const place = () => {
@@ -220,10 +188,11 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
       if (r) setPanelPos({ top: r.bottom - 1, max: Math.max(240, window.innerHeight - r.bottom) });
     };
     place();
-    window.addEventListener("scroll", place, { passive: true });
+    const onScroll = () => setOpenKey(null);   // the header scrolls away with the page, so the menu under it closes
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", place);
     return () => {
-      window.removeEventListener("scroll", place);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", place);
     };
   }, [openKey]);
