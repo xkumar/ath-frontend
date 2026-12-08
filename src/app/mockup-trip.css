@@ -899,7 +899,7 @@
 .tp-sx .sx-p .fo{fill:var(--sx-fl);stroke:none}.tp-sx .sx-p .fi{fill:var(--sx-sf-bg);stroke:none}
 .tp-sx.x-available .sx-p{background:var(--sx-av-bg);color:var(--sx-av-fg)}.tp-sx.x-selling_fast .sx-p{background:var(--sx-sf-bg);color:var(--sx-sf-fg)}.tp-sx.x-limited .sx-p{background:var(--sx-li-bg);color:var(--sx-li-fg)}.tp-sx.x-sold_out .sx-p{background:var(--sx-so-bg);color:var(--sx-so-fg)}
 .tp-dep.is-sold .tp-dd b,.tp-dep.is-sold .tp-dd span,.tp-dep.is-sold .tp-dp b,.tp-dep.is-sold .tp-dp i,.tp-dep.is-sold .tp-dp small{color:var(--sx-muted)}.tp-dep.is-sold .tp-bk{background:var(--chip);color:var(--sx-muted);box-shadow:none;pointer-events:none;cursor:not-allowed}
-.tp-lead p{margin:0}.tp-lead p+p{margin-top:8px}.tp-lead a{color:#1D4ED8;text-decoration:underline}
+.tp-lead p{margin:0}.tp-lead p+p{margin-top:8px}
 .tp-pk2 .pi svg,.tp-pkd>summary .pi svg{width:26px;height:26px;display:block}
 .tp-mapimg{outline:1px solid var(--line);outline-offset:-1px}
 .tp-mapimg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -1039,3 +1039,8 @@ h3.tp-dt{margin:0}
 @container (max-width: 760px){ .tp-dt .tp-dn{display:block} }
 .tp-glance li span{white-space:nowrap}
 @container (max-width: 760px){ .tp-glance li{grid-template-columns:58px 1fr} }
+
+/* Links in the written content of a trip (overview, highlights, itinerary, FAQs, good to know and the rest) look the same everywhere:
+   the blue of the overview, underlined. .scroller is only there so this wins over the more general link styles. */
+.scroller .tp-lead a,.scroller .tp-prose a,.scroller .tp-high a,.scroller .tp-nc a,.scroller .tp-nfull a,.scroller .tp-dbd a,.scroller .tp-qb a,.scroller .tp-good .fq a,.scroller .tp-ptxt a,.scroller .tp-pknote a,.scroller .pkd a,.scroller .tp-ig a,.scroller .tp-exc a,.scroller .tp-dfb a{color:var(--link);text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
+.scroller .tp-lead a:hover,.scroller .tp-prose a:hover,.scroller .tp-high a:hover,.scroller .tp-nc a:hover,.scroller .tp-nfull a:hover,.scroller .tp-dbd a:hover,.scroller .tp-qb a:hover,.scroller .tp-good .fq a:hover,.scroller .tp-ptxt a:hover,.scroller .tp-pknote a:hover,.scroller .pkd a:hover,.scroller .tp-ig a:hover,.scroller .tp-exc a:hover,.scroller .tp-dfb a:hover{text-decoration-thickness:2px}
