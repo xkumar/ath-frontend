@@ -67,7 +67,7 @@ export function TeamMemberPage({ m }: { m: TeamMember }) {
           ))}
 
           {(m.reviews ?? []).length ? <TeamReviews reviews={m.reviews} first={first} /> : null}
-          {(m.video_reviews ?? []).length ? <TeamVideoReviews videos={m.video_reviews} /> : null}
+          {(m.video_reviews ?? []).length ? <TeamVideoReviews videos={m.video_reviews} name={m.name} /> : null}
 
           {m.certificates.length ? (
             <section className="tp-sec tms" aria-labelledby="tmcert-h">

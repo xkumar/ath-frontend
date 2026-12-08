@@ -7,6 +7,9 @@ import { useViewer, type ViewerItem } from "@/components/ui/Viewer";
 import type { AboutData } from "@/lib/home";
 import { Icon } from "@/icons/Icon";
 
+/** An empty 16:9 picture. */
+const BLANK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'/%3E";
+
 /** "Your Trusted Partner...": photos and a video beside a long text that is cut short with "Read more" (the whole text stays in the page). */
 export function About({ data }: { data: AboutData }) {
   const [open, setOpen] = useState(false);
@@ -16,6 +19,23 @@ export function About({ data }: { data: AboutData }) {
   const actions = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The video's picture comes from YouTube. loading="lazy" alone still fetches it with the page (browsers start a screen or two
+  // early), so its address is only filled in when the section is about to be seen; until then an empty picture of the same shape holds its place.
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = collage.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // two-column layout: the text is cut exactly where the photos end, so "Read more" sits on that line
   useEffect(() => {
@@ -91,7 +111,7 @@ export function About({ data }: { data: AboutData }) {
                     {data.video.code ? (
                       // the picture comes from YouTube; the sharp 16:9 one does not exist for every video, so fall back to the standard one
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={`https://i.ytimg.com/vi/${data.video.code}/maxresdefault.jpg`} alt="" width={1280} height={720} onError={(e) => { const i = e.currentTarget; if (!i.src.includes("hqdefault")) i.src = `https://i.ytimg.com/vi/${data.video?.code}/hqdefault.jpg`; }} />
+                      <img src={near ? `https://i.ytimg.com/vi/${data.video.code}/maxresdefault.jpg` : BLANK} alt="" width={1280} height={720} loading="lazy" decoding="async" onError={(e) => { const i = e.currentTarget; if (!i.src.startsWith("data:") && !i.src.includes("hqdefault")) i.src = `https://i.ytimg.com/vi/${data.video?.code}/hqdefault.jpg`; }} />
                     ) : null}
                     <span className="t2-play">
                       <Icon name="ui-play" />

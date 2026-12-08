@@ -97,10 +97,10 @@ export function TeamReviews({ reviews, first }: { reviews: TeamMember["reviews"]
 }
 
 /** Video reviews assigned to a guide; each opens in the viewer. */
-export function TeamVideoReviews({ videos }: { videos: TeamMember["video_reviews"] }) {
+export function TeamVideoReviews({ videos, name }: { videos: TeamMember["video_reviews"]; name: string }) {
   const { open } = useViewer();
   return (
-    <Rail id="tmvr-h" title="Video reviews" label="video reviews">
+    <Rail id="tmvr-h" title={`${name}\u2019s video reviews`} label="video reviews">
       {videos.map((v) => (
         <div className="tmvc" key={v.code}>
           <button type="button" className="vrb" aria-label={`Play video review: ${v.title}`} onClick={() => open([{ kind: "video", code: v.code, title: v.title }])}>
