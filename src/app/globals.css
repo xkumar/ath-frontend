@@ -45,8 +45,6 @@ body:has(#frame.lock) .admin-bar { display: none; }
 @keyframes lb-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lb-spin { animation-duration: 2.4s; } }
 
-/* Trip cards (home rails, destination and activity pages, Find trips, offers): a gentle photo zoom on hover */
-.card:hover .media img { transform: scale(1.03); }
 /* The activity title in the desktop and tablet menu ("Trekking in Nepal"): a plain paragraph (it was an h2 inside a header), 4px smaller than before (22px to 18px) */
 .trips .trips-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; position: sticky; top: -24px; background: var(--m0); padding: 0 0 12px; margin-bottom: 4px; z-index: 1; }
 .trips .trips-title { margin: 0; font: 700 18px/1.2 var(--display); letter-spacing: -0.01em; }

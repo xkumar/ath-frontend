@@ -7,6 +7,7 @@ import { TripPage as TripContent } from "@/components/TripPage";
 import { JsonLd } from "@/components/JsonLd";
 import { tripGraph } from "@/lib/schema";
 import { getContacts } from "@/lib/site";
+import "../../mockup-trip.css";
 
 // Trip pages are prebuilt for every published trip (below); a trip added later is built on its first visit.
 export const instant = false;

@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/icons/Icon";
 
@@ -10,6 +11,9 @@ import { Icon } from "@/icons/Icon";
  */
 export function HeroMedia({ video, videoMobile, poster }: { video: string; videoMobile: string | null; poster: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // The still picture is the first thing a visitor sees, so it is a real image under the video (resized and in a modern format),
+  // not the video's own "poster". On a phone it is cropped to a tall box, so it needs to be wider than the screen to stay sharp.
+  const { props: still } = getImageProps({ src: poster, alt: "", fill: true, sizes: "(max-width: 700px) 640px, 100vw", loading: "eager", fetchPriority: "high" });
   const [paused, setPaused] = useState(false);
   const [load, setLoad] = useState(false);
 
@@ -74,7 +78,9 @@ export function HeroMedia({ video, videoMobile, poster }: { video: string; video
   return (
     <>
       <div className="hero-bg">
-        <video ref={ref} muted loop playsInline preload="none" poster={poster} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- getImageProps gives the same attributes as next/image, alt included */}
+        <img {...still} />
+        <video ref={ref} muted loop playsInline preload="none" aria-hidden="true">
           {load && videoMobile ? <source src={videoMobile} type="video/mp4" media="(max-width: 700px)" /> : null}
           {load ? <source src={video} type="video/mp4" /> : null}
         </video>

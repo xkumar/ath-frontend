@@ -17,6 +17,7 @@ import { ViewerProvider } from "@/components/ui/Viewer";
 import { bestSellerSlugs, getHome, getTripLinks } from "@/lib/home";
 import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
+import "./mockup-home.css";
 
 /** The title and description of the home page: what is written in Site settings > Homepage: search engines, else the standard ones. */
 export async function generateMetadata(): Promise<Metadata> {

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { LazyImages } from "@/components/LazyImages";
 import { pageMeta } from "@/lib/seo";
 import ResultClient from "./ResultClient";
+import "../../mockup-pages.css";
 
 export const metadata: Metadata = pageMeta({ title: "Your payment", path: "/booking/result/", noindex: true, follow: false });
 

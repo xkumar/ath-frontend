@@ -4,6 +4,7 @@ import { PayForm } from "@/components/pay/PayForm";
 import { Icon } from "@/icons/Icon";
 import { pageMeta } from "@/lib/seo";
 import { getPayConfig } from "@/lib/pay";
+import "../mockup-pages.css";
 
 export const metadata: Metadata = pageMeta({ title: "Online Payment", description: "Make a secure card payment to Ace the Himalaya for your trip or services.", path: "/pay/", noindex: true });
 

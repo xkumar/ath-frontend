@@ -10,6 +10,7 @@ import { DestinationView } from "@/components/destination/DestinationView";
 import { getActivity, getActivitySlugs } from "@/lib/activities";
 import { ActivityView } from "@/components/activity/ActivityView";
 import { getRegion, getRegionSlugs } from "@/lib/regions";
+import "../mockup-pages.css";
 
 // Pages made in the admin (Pages): the template chosen there decides the layout. Built ahead for every published page.
 export const instant = false;

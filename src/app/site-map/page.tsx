@@ -3,6 +3,7 @@ import Link from "@/components/site/Link";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { pageMeta } from "@/lib/seo";
 import { getSiteMap } from "@/lib/siteMap";
+import "../mockup-pages.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Site Map",

@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { CategoryView } from "@/components/blog/CategoryView";
 import { getCategory, getCategorySlugs } from "@/lib/categories";
 import { pageMeta } from "@/lib/seo";
+import "../../mockup-pages.css";
 
 // /category/{slug}/ is a blog category page. A category without a page, and the old numbered pages (/category/{slug}/page/2/), go to the blog or to the category page.
 export const instant = false;

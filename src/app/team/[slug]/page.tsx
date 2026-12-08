@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { TeamMemberPage } from "@/components/team/TeamMemberPage";
 import { getMember, getMemberSlugs } from "@/lib/team";
 import { SITE_NAME, SITE_URL } from "@/lib/siteUrl";
+import "../../mockup-pages.css";
 
 export const instant = false;
 

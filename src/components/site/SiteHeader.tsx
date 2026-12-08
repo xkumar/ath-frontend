@@ -197,13 +197,17 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
     };
   }, [openKey]);
 
-  // the page behind the phone menu does not scroll while it is open
+  // The page behind the phone menu does not scroll while it is open. Locking it restyles the whole page, so it waits until the menu has
+  // finished sliding (the menu covers the screen by then): doing it at the same moment made the slide stutter on phones.
+  const drawerUsed = useRef(false);
   useEffect(() => {
-    document.getElementById("frame")?.classList.toggle("lock", drawer);
-    if (drawer) {
-      const id = setTimeout(() => document.getElementById("dclose")?.focus({ preventScroll: true }), 320);
-      return () => clearTimeout(id);
-    }
+    if (!drawer && !drawerUsed.current) return;
+    drawerUsed.current = true;
+    const id = setTimeout(() => {
+      document.getElementById("frame")?.classList.toggle("lock", drawer);
+      if (drawer) document.getElementById("dclose")?.focus({ preventScroll: true });
+    }, 320);
+    return () => clearTimeout(id);
   }, [drawer]);
 
   useEffect(() => {
@@ -385,9 +389,10 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
   // The phone menu holds every trip of the menus. It only changes when it is opened or used, so opening the desktop menu (or typing in the
   // search) does not draw it again: that made the menu slow to open on desktop and tablet.
   /* eslint-disable react-hooks/exhaustive-deps */
-  const phoneMenu = useMemo(
+  // What is inside it is kept apart from whether it is open, so opening and closing only moves it and does not draw its links again.
+  const phoneMenuBody = useMemo(
     () => (
-        <aside className={`drawer${drawer ? " open" : ""}`} id="drawer" ref={drawerRef} role="dialog" aria-modal="true" aria-label="Menu" onPointerDown={ripple}>
+        <>
           <div className="dbar">
             <Link className="logo" href="/" onClick={closeDrawer}>
               <Image src="/ace-logo-white.svg" alt="Ace the Himalaya" width={130} height={80} unoptimized />
@@ -487,11 +492,16 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
           </div>
             </>
           ) : null}
-        </aside>
+        </>
     ),
-    [drawer, openTop, sheet, loc, nav, LOCS, closeDrawer],
+    [openTop, sheet, loc, nav, LOCS, closeDrawer],
   );
   /* eslint-enable react-hooks/exhaustive-deps */
+  const phoneMenu = (
+    <aside className={`drawer${drawer ? " open" : ""}`} id="drawer" ref={drawerRef} role="dialog" aria-modal="true" aria-label="Menu" onPointerDown={ripple}>
+      {phoneMenuBody}
+    </aside>
+  );
 
   return (
     <>
@@ -617,9 +627,7 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
                   <A key={i} href={x.t[2]} newTab={x.t[3]} onClick={() => setSearchOpen(false)}>
                     <span>
                       {tt(x.t)}
-                      <small>
-                        {x.a ? `${x.c} · ${x.a}` : x.c}
-                      </small>
+                      <small>{x.c}</small>
                     </span>
                   </A>
                 ))
