@@ -1598,6 +1598,12 @@ main.pg{--ab-half:clamp(32px,4cqi,56px)}
 
 /* header: more room at the left and right edges, and the menu centred between the logo and the tools */
 .hdr{padding:0 clamp(20px,4cqi,72px)}
+@container (min-width: 1101px) and (max-width: 1399px){
+  .hdr{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+  .hdr .logo{justify-self:start}
+  .hdr .nav{margin-left:0;justify-self:center}
+  .hdr .tools{margin-left:0;justify-self:end}
+}
 @container (min-width: 1400px){
   .hdr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
   .hdr .logo{justify-self:start}
