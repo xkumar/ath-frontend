@@ -846,7 +846,7 @@ function Step4({ cfg, av, S, c, go, mob }: { cfg: Config; av: Record<string, Av>
       ) : null}
       <p className="hb-bank">
         <Ic n="bank" />
-        <span>Next, you pay {usd(c.now, true)} by card on Himalayan Bank&rsquo;s secure page. We never see your card details. Your trip is reserved only after the bank confirms the payment.</span>
+        <span>Next, you pay {usd(c.now, true)} by card on Himalayan Bank&rsquo;s secure page.</span>
       </p>
     </>
   );
