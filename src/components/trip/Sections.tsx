@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PdfButton } from "@/components/trip/PdfButton";
 import Link from "@/components/site/Link";
 import { DiscountTable } from "@/components/trip/Interactive";
 import { ScrollRow } from "@/components/trip/ScrollRow";
@@ -236,10 +237,7 @@ export function Side({ t }: { t: Trip }) {
         </div>
       ) : null}
       {t.show_pdf === false ? null : (
-        <a className="tp-btn line tp-pdf" href={`/api/trips/${t.slug}/pdf/`} download rel="nofollow">
-          <Icon name="ui-download" />
-          Download PDF
-        </a>
+        <PdfButton slug={t.slug} />
       )}
     </aside>
   );

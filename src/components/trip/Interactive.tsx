@@ -269,7 +269,7 @@ export function VideoReviews({ t }: { t: Trip }) {
   );
 }
 
-/** "You may also like": a row of trip cards with arrows and a progress bar. */
+/** "Other Similar Trips": a row of trip cards with arrows and a progress bar. */
 export function Related({ t }: { t: Trip }) {
   const track = useRef<HTMLDivElement>(null);
   const [state, setState] = useState({ prev: true, next: false, width: 100, left: 0 });
@@ -307,7 +307,7 @@ export function Related({ t }: { t: Trip }) {
   return (
     <section className="tp-rel" aria-labelledby="tp-rl-h" style={{ "--gap": "clamp(16px,2cqi,24px)" } as React.CSSProperties}>
       <div className="tp-sh">
-        <h2 id="tp-rl-h">You may also like</h2>
+        <h2 id="tp-rl-h">Other Similar Trips</h2>
         <div className="bo-ctl">
           <button className="rb" type="button" data-prev aria-label="Previous trips" disabled={state.prev} onClick={() => jump(-1)}>
             <Icon name="ui-chevron-down" />

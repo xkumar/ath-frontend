@@ -192,7 +192,7 @@ async function FooterLower({ f }: { f: FooterData }) {
         ) : null}
       </div>
       <div className="ft-bot">
-        <p>&copy; 2007 - {year} All rights reserved. Ace the Himalaya.</p>
+        <p>&copy; 2006 - {year} All rights reserved. Ace the Himalaya.</p>
         {f.co2.show && f.co2.logo ? (
           <a href={f.co2.url ?? "#"} target="_blank" rel="noopener">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -216,7 +216,7 @@ export function Footer({ menus, footer, newsletterForm }: { menus: Menus; footer
               <Image src="/ace-logo-white.svg" alt="Ace the Himalaya" width={130} height={80} unoptimized />
             </Link>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="ft-tag" src="/m/footer/logo-sub.svg" alt="Experience the Difference" width={220} height={19} loading="lazy" />
+            <img className="ft-tag" src="/m/footer/ace-the-himalaya-slogan.svg" alt="Experience the Difference" width={251} height={28} loading="lazy" />
           </div>
           <div className="ft-cols">
             {COLUMNS.map((c) => {

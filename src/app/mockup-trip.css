@@ -1107,3 +1107,7 @@ h3.tp-dt{margin:0}
 .tp-book .tp-por .tp-gp{position:static;margin:0}
 
 .hb-main .hb-sumM .hb-secure{display:block;margin:0;padding:0 20px 20px}
+.tp-pdf:disabled{cursor:progress;opacity:.8}
+.tp-pdf-spin{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:currentColor;animation:hbspin .8s linear infinite}
+.tp-pdf-err{margin:8px 0 0;font:500 13px/16px var(--body);color:#B3261E;text-align:center}
+@media (prefers-reduced-motion: reduce){ .tp-pdf-spin{animation-duration:2s} }

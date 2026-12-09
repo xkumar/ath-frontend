@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/siteUrl";
 
-/** What no crawler should read: the payment result pages and the data addresses behind the site. */
-const BLOCKED = ["/booking/", "/api/"];
+/** What no crawler should read: the payment result pages, the data addresses behind the site and the backend (admin) address. */
+const BLOCKED = ["/booking/", "/api/", "/backend"];
 
 /** Search and AI crawlers the current website names one by one and welcomes (a crawler with its own group ignores the "*" group, so it carries the blocked addresses too). */
 const WELCOME = [

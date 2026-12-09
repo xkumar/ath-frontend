@@ -379,7 +379,7 @@ a{color:inherit}
 .ft-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4cqi,64px);padding-bottom:clamp(32px,4cqi,48px)}
 .ft-brand img:first-child{display:block;height:64px;width:auto}
 .ft-brand a{display:inline-block}
-.ft-tag{display:block;margin-top:12px;width:176px;height:auto;opacity:.9}
+.ft-tag{display:block;margin-top:4px;width:200px;height:auto;opacity:.9}
 .ft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .ft-col h3{font-size:16px;line-height:24px;font-weight:600;color:#fff;margin-bottom:16px}
 .ft-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
