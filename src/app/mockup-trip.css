@@ -1041,7 +1041,6 @@ h3.tp-dt{margin:0}
   .tp-main>#tp-good{contain-intrinsic-size:auto 2550px}
 }
 .tp-dt .tp-dn{display:inline;height:auto}
-@container (max-width: 760px){ .tp-dt .tp-dn{display:block} }
 .tp-glance li span{white-space:nowrap}
 @container (max-width: 760px){ .tp-glance li{grid-template-columns:58px 1fr} }
 

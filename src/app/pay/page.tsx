@@ -27,7 +27,7 @@ export default async function PayPage() {
           <aside className="pay-note">
             <Icon name="ui-lock" />
             <p>
-              You will be taken to our bank&rsquo;s secure page to enter your card details. We never see or store your card number. The card processing fee is shown before you pay.
+              You will be taken to our bank&rsquo;s secure page to enter your card details. The card processing fee is shown before you pay.
             </p>
           </aside>
         </div>
