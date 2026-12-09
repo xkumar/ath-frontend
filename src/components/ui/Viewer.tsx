@@ -7,9 +7,9 @@ import { siteImage } from "@/lib/media";
 export type ViewerItem = { kind: "photo"; url: string; cap?: string } | { kind: "video"; code: string; title?: string; start?: number };
 
 type Ctx = { open: (items: ViewerItem[], index?: number) => void };
-// The photo box is at most 1100px wide: each screen fetches a copy that fits it, not always the largest one.
+// The photo fills the screen: each screen fetches a copy that fits it, not always the largest one.
 const WIDTHS = [828, 1200, 1920];
-const SIZES = "(max-width: 1100px) 100vw, 1100px";
+const SIZES = "100vw";
 function photoSource(url: string) {
   const src = siteImage(url, 1920);
   return { src, srcSet: src.startsWith("/_next/image") ? WIDTHS.map((w) => `${siteImage(url, w)} ${w}w`).join(", ") : undefined };

@@ -16,7 +16,8 @@ const nextConfig: NextConfig = {
   // lets a production build live next to the dev server's .next folder (used for speed tests)
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
-    remotePatterns,
+    // and the pictures of YouTube videos, which are resized like our own photos (the home page's video)
+    remotePatterns: [...remotePatterns, { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
     // backend photos are optimized from this site's /storage/ path, which adds the backend's login (src/lib/imageLoader.ts)
     loaderFile: "./src/lib/imageLoader.ts",
     // 75 is the normal picture quality; 90 is for small portraits that must stay crisp (the contact page representatives)

@@ -41,13 +41,14 @@ export type Trip = {
   overview: string | null;
   gallery: Img[];
   card_image: string | null;
-  rating: { show: boolean; count: number | null; url: string | null };
+  rating: { show: boolean; count: number | null; url: string | null; google_count?: number | null; google_url?: string | null };
   price: { currency: string; from: number | null; old_from: number | null; group_pricing: boolean; offer_tiers: { min_pax: number; max_pax: number | null; label?: string | null; price: number }[]; tiers: { min_pax: number; max_pax: number | null; label?: string | null; price: number }[] };
   booking: {
     provider: "wetravel" | "hbl" | null;
     wetravel_ref: string | null;
     deposit_percent: number;
     fee_percent: number;
+    min_participants?: number;
     sources: string[];
     addons: { id: number; name: string; description: string | null; price: number; unit: "per_person" | "per_booking" | "per_day"; max_qty: number | null }[];
   };

@@ -120,7 +120,7 @@ export function HeroSearch({ trips, popular, placeholder }: { trips: TripLink[];
       <div className="hac" id={listId} role="listbox" hidden={!open} ref={listRef} onMouseDown={(e) => e.preventDefault()}>
         {rows.length ? (
           <>
-            <h3>{term ? "Trips" : "Popular trips"}</h3>
+            <p className="hac-t">{term ? "Trips" : "Popular trips"}</p>
             <ul role="presentation">
               {rows.map((t, i) => (
                 <li role="presentation" key={t.slug}>

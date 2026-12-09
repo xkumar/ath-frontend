@@ -179,6 +179,11 @@ export function Departures({ t, privateForm }: { t: Trip; privateForm?: FormDefi
                   ) : (
                     t.booking.provider === null || (t.booking.provider === "wetravel" && !t.booking.wetravel_ref) ? (
                     <InquireLink className="tp-bk">Inquire</InquireLink>
+                    ) : t.booking.provider === "hbl" ? (
+                    // booked through our own checkout: a button, not a link, so there is no WeTravel address to preview or open in a new tab
+                    <button type="button" className="tp-bk" onClick={() => booking.open(d.id)}>
+                      Book now
+                    </button>
                     ) : (
                     <a
                       className="tp-bk"
@@ -189,9 +194,7 @@ export function Departures({ t, privateForm }: { t: Trip; privateForm?: FormDefi
                         // a new-tab click (cmd, ctrl, shift or middle button) keeps its normal behaviour
                         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
                         e.preventDefault();
-                        // trips booked through our own checkout open the HBL form, the others the WeTravel pop-up
-                        if (t.booking.provider === "hbl") booking.open(d.id);
-                        else wetravel.open(bookUrl(t.booking.wetravel_ref, d.start, d.end));
+                        wetravel.open(bookUrl(t.booking.wetravel_ref, d.start, d.end));
                       }}
                     >
                       Book now

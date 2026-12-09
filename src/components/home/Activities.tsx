@@ -58,12 +58,12 @@ export function Activities({ data }: { data: ActivitiesData }) {
           {shown.map((t) => (
             <Link className="ac" href={t.url} key={t.url}>
               <span className="ac-m">{t.image ? <Image src={t.image.url} alt={t.label} width={720} height={480} sizes="(max-width: 700px) 80vw, 272px" /> : null}</span>
-              <span className="ac-b">
-                <b>{t.label}</b>
+              <div className="ac-b">
+                <h3>{t.label}</h3>
                 <small>
                   {t.destination} &middot; {t.trips} {t.trips === 1 ? "trip" : "trips"}
                 </small>
-              </span>
+              </div>
             </Link>
           ))}
         </div>

@@ -20,29 +20,40 @@ export function Crumbs({ t }: { t: Trip }) {
 
 export function Head({ t }: { t: Trip }) {
   const r = t.rating;
-  const reviews = r.count ? `${r.count} reviews in TripAdvisor` : null;
+  const sources = [
+    { icon: "brand-tripadvisor", name: "Tripadvisor", count: r.count, url: r.url },
+    { icon: "brand-google", name: "Google", count: r.google_count, url: r.google_url },
+  ].filter((s) => s.count);
   return (
     <header className="tp-head">
       <div className="tp-title">
         <h1 className={t.display_title.length > 56 ? "tp-h1-s" : t.display_title.length > 44 ? "tp-h1-m" : undefined}>{t.display_title}</h1>
-        {r.show ? (
+        {r.show && sources.length ? (
           <p className="tp-rate">
-            {reviews ? (
-              <span className="tp-ta">
-                <Icon name="ui-ta-bubbles" className="tp-bub" />
-                {r.url ? (
-                  <a href={r.url} target="_blank" rel="noopener noreferrer">
-                    {reviews}
-                  </a>
-                ) : (
-                  <span>{reviews}</span>
-                )}
-              </span>
-            ) : null}
-            <span className="tp-rec">
-              <Icon name="ui-heart-badge" />
-              Recommended by 99% of travelers
-            </span>
+            {sources.map((s) => {
+              const text = `${Number(s.count).toLocaleString("en-US")} reviews on ${s.name}`;
+              return (
+                <span className="tp-ta" key={s.name}>
+                  <Icon name={s.icon} />
+                  {s.name === "Google" ? (
+                    <span className="tp-stars" role="img" aria-label="Rated 5 out of 5 stars">
+                      {[1, 2, 3, 4, 5].map((k) => (
+                        <Icon key={k} name="ui-star" />
+                      ))}
+                    </span>
+                  ) : (
+                    <Icon name="ui-ta-bubbles" className="tp-bub" role="img" aria-hidden={false} aria-label="Rated 5 out of 5 bubbles" />
+                  )}
+                  {s.url ? (
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                      {text}
+                    </a>
+                  ) : (
+                    <span>{text}</span>
+                  )}
+                </span>
+              );
+            })}
           </p>
         ) : null}
       </div>

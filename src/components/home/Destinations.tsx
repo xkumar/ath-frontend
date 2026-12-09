@@ -23,15 +23,15 @@ export function Destinations({ data }: { data: DestinationsData }) {
                     {t.trips} {t.trips === 1 ? "trip" : "trips"}
                   </span>
                 </span>
-                <span className="dc-bot">
-                  <span className="dc-txt">
-                    <b>{t.name}</b>
+                <div className="dc-bot">
+                  <div className="dc-txt">
+                    <h3>{t.name}</h3>
                     {t.activities.length ? <small>{t.activities.join(" · ")}</small> : null}
-                  </span>
+                  </div>
                   <span className="dc-go">
                     <Icon name="ui-arrow-right" />
                   </span>
-                </span>
+                </div>
               </Link>
             </li>
           ))}

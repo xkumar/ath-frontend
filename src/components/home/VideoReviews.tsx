@@ -33,22 +33,23 @@ export function VideoReviews({ data }: { data: VideoReviewsData }) {
         <div className="vtrack" id="vtrack" role="list" tabIndex={0} aria-label="Video reviews" ref={track}>
           {data.items.map((v) => (
             <div className="vcard" role="listitem" key={v.code}>
-              <button className="vopen" type="button" aria-label={`Play video review: ${v.title}${v.trip ? `, ${v.trip}` : ""}`} onClick={() => viewer.open([{ kind: "video", code: v.code, title: `${v.title} - video review` }])}>
+              <div className="vopen">
+                <button className="vhit" type="button" aria-label={`Play video review: ${v.title}${v.trip ? `, ${v.trip}` : ""}`} onClick={() => viewer.open([{ kind: "video", code: v.code, title: `${v.title} - video review` }])} />
                 <span className="vthumb">
                   <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt="" width={600} height={338} sizes="(max-width: 700px) 85vw, 312px" unoptimized={!v.thumbnail} />
                   <span className="vplay">
                     <Icon name="ui-play" />
                   </span>
                 </span>
-                <span className="vname" title={v.title}>
+                <h3 className="vname" title={v.title}>
                   {v.title}
-                </span>
+                </h3>
                 {v.trip ? (
                   <span className="vtrip" title={v.trip}>
                     {v.trip}
                   </span>
                 ) : null}
-              </button>
+              </div>
             </div>
           ))}
           <Link className="vcard vmore" role="listitem" href="/video-reviews/">

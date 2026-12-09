@@ -83,9 +83,9 @@
 .ac-m img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .ac:hover .ac-m img{transform:scale(1.03)}
 .ac-b{display:flex;flex-direction:column;gap:2px;padding:0 4px}
-.ac-b b{font-size:16px;line-height:24px;font-weight:600;color:var(--t2head);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ac-b h3{margin:0;font-family:inherit;letter-spacing:normal;font-size:16px;line-height:24px;font-weight:600;color:var(--t2head);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .ac-b small{font-size:14px;line-height:20px;color:var(--muted)}
-.ac:hover .ac-b b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.ac:hover .ac-b h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
 .ac:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media (prefers-reduced-motion: reduce){ .ac-m img{transition:none} .ac:hover .ac-m img{transform:none} }
 .bo{background:var(--chip);color:var(--ink);padding:clamp(24px,3cqi,48px) 0 clamp(48px,6cqi,96px);--gap:clamp(16px,2cqi,24px)}
@@ -152,7 +152,7 @@
 .hgo svg{width:24px;height:24px}
 .hac{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:6;background:#fff;color:#0D0D0D;border-radius:16px;overflow:auto;max-height:344px;
   box-shadow:0 24px 48px -16px rgba(0,0,0,.6);padding:8px}
-.hac h3{margin:0;padding:8px 16px;font:600 12px/16px var(--body);letter-spacing:.16em;text-transform:uppercase;color:#6B6B6B}
+.hac .hac-t{margin:0;padding:8px 16px;font:600 12px/16px var(--body);letter-spacing:.16em;text-transform:uppercase;color:#6B6B6B}
 .hac ul{list-style:none;margin:0;padding:0}
 .hac a{display:flex;align-items:baseline;gap:8px;padding:8px 16px;border-radius:8px;text-decoration:none;color:inherit;font-size:16px;line-height:24px}
 .hac a.on,.hac a:hover{background:#F5F5F5;box-shadow:inset 4px 0 0 var(--gold)}
@@ -257,8 +257,10 @@
 .vopen:hover .vplay{transform:scale(1.12)}
 .vopen{display:flex;flex-direction:column;gap:0;width:100%;padding:8px;text-align:left;color:inherit;border-radius:20px;cursor:pointer;transition:background .2s}
 .vopen:hover{background:rgba(255,255,255,.08)}
-.vopen:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.vname{display:block;min-width:0;max-width:100%;padding:0 8px;box-sizing:border-box;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vopen{position:relative}
+.vhit{position:absolute;inset:0;z-index:2;width:100%;padding:0;border:0;border-radius:20px;background:transparent;cursor:pointer}
+.vhit:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.vname{margin:0;font-family:inherit;letter-spacing:normal;display:block;min-width:0;max-width:100%;padding:0 8px;box-sizing:border-box;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vtrip{display:block;min-width:0;max-width:100%;padding:0 8px;box-sizing:border-box;font-size:14px;line-height:20px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vcard.vmore{justify-content:space-between;gap:24px;padding:24px;border-radius:16px;background:var(--gold);color:#141000;text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
 .vcard.vmore:hover{box-shadow:0 16px 32px -12px rgba(0,0,0,.6)}
@@ -307,7 +309,7 @@
 .dc-count{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:var(--gold);color:#141000;font:600 12px/16px var(--body)}
 .dc-bot{position:absolute;left:0;right:0;bottom:0;padding:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .dc-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
-.dc-txt b{font-size:clamp(28px,3cqi,36px);line-height:1.1;font-weight:700;letter-spacing:-.015em}
+.dc-txt h3{margin:0;font-family:inherit;font-size:clamp(28px,3cqi,36px);line-height:1.1;font-weight:700;letter-spacing:-.015em}
 .dc-txt small{font-size:14px;line-height:20px;color:rgba(255,255,255,.86)}
 .dc-go{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#141000;transition:background .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
 .dc-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

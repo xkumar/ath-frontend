@@ -58,7 +58,7 @@ export function HbPicker({ kind, value, invalid, onPick }: { kind: "country" | "
     const ul = list.current;
     if (sel && ul) ul.scrollTop = sel.offsetTop - ul.clientHeight / 2 + 16;
     // keep the list inside the visible part of the form
-    const body = document.getElementById("hb-body");
+    const body = document.getElementById("hb-body")?.closest(".hb-box");   // the whole pop-up is what scrolls
     const r = panel.current?.getBoundingClientRect();
     const br = body?.getBoundingClientRect();
     if (r && br && body && r.bottom > br.bottom) body.scrollTop += r.bottom - br.bottom + 16;

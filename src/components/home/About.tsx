@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "@/components/site/Link";
 import { useEffect, useRef, useState } from "react";
 import { useViewer, type ViewerItem } from "@/components/ui/Viewer";
@@ -85,6 +85,8 @@ export function About({ data }: { data: AboutData }) {
   };
 
   const [group, team] = data.photos;
+  // YouTube's sharp picture is 1280px wide (over 300 KB): it is resized to the width it is shown at
+  const still = data.video?.code ? getImageProps({ src: `https://i.ytimg.com/vi/${data.video.code}/maxresdefault.jpg`, alt: "", width: 1280, height: 720, sizes: "(max-width: 700px) 100vw, (max-width: 1000px) 722px, 443px" }).props : null;
   // the video and the two photos open in the site's lightbox (the video can be stepped to the photos and back)
   const viewer = useViewer();
   const items: ViewerItem[] = [
@@ -108,10 +110,10 @@ export function About({ data }: { data: AboutData }) {
               <div className="t2-collage" ref={collage}>
                 {data.video ? (
                   <a className="ct video" href={data.video.url} target="_blank" rel="noopener" aria-label={`Play the video: ${data.video.label}`} onClick={data.video.code ? (e) => show(e, "video") : undefined}>
-                    {data.video.code ? (
-                      // the picture comes from YouTube; the sharp 16:9 one does not exist for every video, so fall back to the standard one
+                    {data.video.code && still ? (
+                      // the sharp 16:9 picture does not exist for every video, so fall back to the standard one, straight from YouTube
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={near ? `https://i.ytimg.com/vi/${data.video.code}/maxresdefault.jpg` : BLANK} alt="" width={1280} height={720} loading="lazy" decoding="async" onError={(e) => { const i = e.currentTarget; if (!i.src.startsWith("data:") && !i.src.includes("hqdefault")) i.src = `https://i.ytimg.com/vi/${data.video?.code}/hqdefault.jpg`; }} />
+                      <img src={near ? still.src : BLANK} srcSet={near ? still.srcSet : undefined} sizes={still.sizes} alt="" width={1280} height={720} loading="lazy" decoding="async" onError={(e) => { const i = e.currentTarget; if (!i.src.startsWith("data:") && !i.src.includes("hqdefault")) { i.removeAttribute("srcset"); i.src = `https://i.ytimg.com/vi/${data.video?.code}/hqdefault.jpg`; } }} />
                     ) : null}
                     <span className="t2-play">
                       <Icon name="ui-play" />

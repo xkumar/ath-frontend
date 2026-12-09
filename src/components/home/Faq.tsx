@@ -15,7 +15,7 @@ export function Faq({ data }: { data: FaqData }) {
           {data.items.map((q) => (
             <details className="fq" key={q.question}>
               <summary>
-                <span>{q.question}</span>
+                <h3>{q.question}</h3>
                 <Icon name="ui-plus" />
               </summary>
               <div dangerouslySetInnerHTML={{ __html: q.answer }} />

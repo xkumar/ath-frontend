@@ -903,7 +903,7 @@ a.rvp:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 60%,var(--sur
 .nlp-sub{margin:4px 0 18px;font-size:15px;color:var(--muted)}
 .nlp-f{display:block;margin:0 0 14px}
 .nlp-f span{display:block;margin:0 0 6px;font:600 13px/18px var(--body);color:var(--t2head)}
-.nlp-f input{width:100%;height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);font:16px/24px var(--body);color:var(--ink);outline:none;transition:box-shadow .15s}
+.nlp-f input{width:100%;height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);font:16px/24px var(--body);color:var(--ink);outline:none;transition:box-shadow .15s}
 .nlp-f input:focus{box-shadow:inset 0 0 0 2px var(--ink)}
 .nlp-f input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px #B3261E}
 .nlp-int{border:0;margin:4px 0 18px;padding:0;min-width:0}

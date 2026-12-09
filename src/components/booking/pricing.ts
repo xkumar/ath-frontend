@@ -13,8 +13,9 @@ export const usd = (v: number, two = false) => {
 
 export function tripConfig(t: Trip) {
   const tiers: Tier[] = t.price.group_pricing ? t.price.tiers.map((x): Tier => [x.min_pax, x.max_pax ?? 99, x.price, x.label || undefined]) : [[1, 99, t.price.from ?? 0]];
+  const min = Math.max(1, t.booking.min_participants ?? 1);   // the fewest travelers a booking can be for (set per trip in the admin)
   const addons: Addon[] = t.booking.addons.map((a) => ({ id: String(a.id), name: a.name, description: a.description ?? "", price: a.price, perTraveler: a.unit !== "per_booking", max: a.max_qty || 99 }));
-  return { name: t.title, days: t.facts.duration_days, img: t.gallery[0]?.url ?? t.card_image ?? null, dep: t.booking.deposit_percent / 100, fee: t.booking.fee_percent / 100, sources: t.booking.sources, groupPricing: t.price.group_pricing, tiers, addons };
+  return { min, name: t.title, days: t.facts.duration_days, img: t.gallery[0]?.url ?? t.card_image ?? null, dep: t.booking.deposit_percent / 100, fee: t.booking.fee_percent / 100, sources: t.booking.sources, groupPricing: t.price.group_pricing, tiers, addons };
 }
 export type Config = ReturnType<typeof tripConfig>;
 

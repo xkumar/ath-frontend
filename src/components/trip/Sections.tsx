@@ -168,13 +168,16 @@ function OfferBlock({ o }: { o: NonNullable<Trip["offer"]> }) {
 
 export function Side({ t }: { t: Trip }) {
   const p = t.price;
+  const pill = (
+    <span className={`cpill tp-gp t-${t.group.enabled ? "both" : "private"}`}>
+      <Icon name={t.group.enabled ? "ui-group" : "ui-person"} />
+      {t.group.enabled ? "Group & Private" : "Private"}
+    </span>
+  );
   return (
     <aside className="tp-side" aria-label="Booking">
       <div className="tp-book" id="tp-book">
-        <span className={`cpill tp-gp t-${t.group.enabled ? "both" : "private"}`}>
-          <Icon name={t.group.enabled ? "ui-group" : "ui-person"} />
-          {t.group.enabled ? "Group & Private" : "Private"}
-        </span>
+        {p.from !== null ? pill : null}
         {p.from !== null ? (
           <div className="tp-price">
             <small>{p.group_pricing ? "From" : "Price"}</small>
@@ -190,8 +193,11 @@ export function Side({ t }: { t: Trip }) {
             </div>
           </div>
         ) : (
-          <div className="tp-price">
-            <b className="por">Price on request</b>
+          <div className="tp-por">
+            <div className="tp-price">
+              <b className="por">Price on request</b>
+            </div>
+            {pill}
           </div>
         )}
         {t.offer ? <OfferBlock o={t.offer} /> : null}

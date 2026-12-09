@@ -21,10 +21,10 @@ export function Blog({ data }: { data: BlogData }) {
           <Link className="bl-feat" href={feat.url}>
             {feat.image ? <Image src={feat.image} alt={feat.title} width={960} height={640} sizes="(max-width: 900px) 95vw, 700px" /> : null}
             <span className="bl-shade" />
-            <span className="bl-cap">
+            <div className="bl-cap">
               {feat.category ? <small>{feat.category}</small> : null}
-              <b>{feat.title}</b>
-            </span>
+              <h3>{feat.title}</h3>
+            </div>
           </Link>
           {rest.length ? (
             <ul className="bl-list">
@@ -32,10 +32,10 @@ export function Blog({ data }: { data: BlogData }) {
                 <li key={p.url}>
                   <Link className="bl-row" href={p.url}>
                     <span className="bl-th">{p.image ? <Image src={p.image} alt={p.title} width={480} height={320} sizes="240px" /> : null}</span>
-                    <span className="bl-tx">
+                    <div className="bl-tx">
                       {p.category ? <small>{p.category}</small> : null}
-                      <b>{p.title}</b>
-                    </span>
+                      <h3>{p.title}</h3>
+                    </div>
                   </Link>
                 </li>
               ))}

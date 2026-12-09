@@ -86,14 +86,40 @@ const blocker = (S: State, n: number) => {
 const dialString = (t: Traveler) => `${byIso(t.dial)?.[2] ?? ""} ${t.ph.trim()}`.trim();
 const FOCUSABLE = "button,input,select,textarea,a[href],summary";
 
+const CARDS: [icon: string, name: string][] = [["brand-pay-visa", "Visa"], ["brand-pay-mastercard", "Mastercard"], ["brand-pay-amex", "American Express"], ["brand-pay-unionpay", "UnionPay"]];
+
+/** The reassurance under the order summary: the payment is encrypted, and the cards that are accepted. */
+function SecurePay() {
+  return (
+    <div className="hb-secure">
+      <p>
+        <Icon name="ui-lock" />
+        <span>
+          This is a secure and SSL encrypted payment.
+          <br />
+          Your card details are safe!
+        </span>
+      </p>
+      <ul aria-label="Accepted cards">
+        {CARDS.map(([icon, name]) => (
+          <li key={icon}>
+            <Icon name={icon} role="img" aria-hidden={false} aria-label={name} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** The HBL booking pop-up: pick a date, enter travelers, choose add-ons, then go to the bank's payment page. */
 export function BookingProvider({ t, children }: { t: Trip; children: ReactNode }) {
   const cfg = useMemo(() => tripConfig(t), [t]);
   const av = useMemo(() => {
     const m: Record<string, Av> = {};
-    for (const d of t.departures) m[d.start] = { st: LEGACY_STATUS[d.status] ?? "open", start: fmt(d.start), end: fmt(d.end), seats: d.seats_left, id: d.id, price: d.custom ? d.price : null };
+    // a date with fewer places left than the trip's minimum cannot be booked, so it shows as sold out
+    for (const d of t.departures) m[d.start] = { st: d.seats_left !== null && d.seats_left < cfg.min ? "full" : (LEGACY_STATUS[d.status] ?? "open"), start: fmt(d.start), end: fmt(d.end), seats: d.seats_left, id: d.id, price: d.custom ? d.price : null };
     return m;
-  }, [t.departures]);
+  }, [t.departures, cfg.min]);
   const dates = useMemo(() => Object.keys(av).sort(), [av]);
 
   const [S, setS] = useState<State | null>(null);
@@ -111,10 +137,10 @@ export function BookingProvider({ t, children }: { t: Trip; children: ReactNode 
       const dt = new Date(`${first}T00:00:00Z`);
       return {
         step: 1,
-        pax: 1,
+        pax: cfg.min,
         date: a && a.st !== "full" ? k : "",
         month: { y: dt.getUTCFullYear(), m: dt.getUTCMonth() },
-        trav: [blankTraveler()],
+        trav: Array.from({ length: cfg.min }, blankTraveler),
         src: "",
         notes: "",
         addons: {},
@@ -129,7 +155,7 @@ export function BookingProvider({ t, children }: { t: Trip; children: ReactNode 
         payErr: "",
       };
     },
-    [av, dates],
+    [av, dates, cfg.min],
   );
 
   const open = useCallback(
@@ -176,7 +202,7 @@ export function BookingProvider({ t, children }: { t: Trip; children: ReactNode 
 
   const step = S?.step;
   useEffect(() => {
-    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+    bodyRef.current?.closest(".hb-box")?.scrollTo({ top: 0, behavior: "instant" });   // a new step starts at the top of the pop-up
   }, [step, S?.mode]);
 
   const patch = (p: Partial<State>) => setS((s) => (s ? { ...s, ...p } : s));
@@ -203,7 +229,7 @@ function Form({ cfg, av, S, patch, setS, close, bodyRef, xRef, focusBad }: FormP
   const setPax = (n: number) =>
     setS((s) => {
       if (!s) return s;
-      const pax = Math.max(1, Math.min(cap, n));
+      const pax = Math.max(cfg.min, Math.min(cap, n));
       const trav = s.trav.slice(0, pax);
       while (trav.length < pax) trav.push(blankTraveler());
       const addons = { ...s.addons };
@@ -358,13 +384,16 @@ function Form({ cfg, av, S, patch, setS, close, bodyRef, xRef, focusBad }: FormP
     </div>
   );
   const mob = (
-    <details className="hb-sumM">
-      <summary>
-        Order summary<b>{usd(c.total)}</b>
-        <Ic n="chev" />
-      </summary>
-      {summary}
-    </details>
+    <>
+      <details className="hb-sumM">
+        <summary>
+          Order summary<b>{usd(c.total)}</b>
+          <Ic n="chev" />
+        </summary>
+        {summary}
+      </details>
+      <SecurePay />
+    </>
   );
 
   return (
@@ -450,15 +479,16 @@ function Form({ cfg, av, S, patch, setS, close, bodyRef, xRef, focusBad }: FormP
       </div>
       <aside className="hb-side" id="hb-side" aria-label="Order summary">
         {summary}
+        <SecurePay />
       </aside>
     </div>
   );
 }
 
-function Counter({ q, max, big, label, onChange }: { q: number; max: number; big?: boolean; label: string; onChange: (n: number) => void }) {
+function Counter({ q, min = 0, max, big, label, onChange }: { q: number; min?: number; max: number; big?: boolean; label: string; onChange: (n: number) => void }) {
   return (
     <div className={`hb-ctr${big ? " lg" : ""}`} role="group" aria-label={label}>
-      <button type="button" aria-label="Fewer" disabled={q <= 0 || (big && q <= 1)} onClick={() => onChange(q - 1)}>
+      <button type="button" aria-label="Fewer" disabled={q <= min} onClick={() => onChange(q - 1)}>
         <Ic n="minus" />
       </button>
       <output aria-live="polite">{q}</output>
@@ -542,9 +572,9 @@ function Step1({ cfg, av, S, c, e, cap, patch, setPax, mob }: { cfg: Config; av:
       <div className="hb-card hb-row">
         <div>
           <b>Travelers</b>
-          <span>How many people are booking</span>
+          <span>{cfg.min > 1 ? `At least ${cfg.min} travelers for this trip` : "How many people are booking"}</span>
         </div>
-        <Counter q={S.pax} max={cap} big label="Number of travelers" onChange={setPax} />
+        <Counter q={S.pax} min={cfg.min} max={cap} big label="Number of travelers" onChange={setPax} />
       </div>
       {cfg.groupPricing && !sel?.price ? (
         <div className={`hb-acc${S.accOpen ? " open" : ""}`}>
@@ -562,7 +592,7 @@ function Step1({ cfg, av, S, c, e, cap, patch, setPax, mob }: { cfg: Config; av:
                   </tr>
                 </thead>
                 <tbody>
-                  {cfg.tiers.map((t, i) => {
+                  {cfg.tiers.filter((t) => t[1] >= cfg.min).map((t, i) => {
                     const on = t === c.tier;
                     return (
                       <tr className={on ? "on" : undefined} key={i}>
@@ -713,19 +743,14 @@ function Step2({ S, e, setTrav, patch, mob, sources }: { sources: string[]; S: S
         </div>
       </section>
       <label className={`hb-chk${e.agree ? " bad" : ""}`}>
-        <input type="checkbox" checked={S.agree} onChange={(ev) => patch({ agree: ev.target.checked })} />
+        <input type="checkbox" checked={S.agree} aria-invalid={!!e.agree} onChange={(ev) => patch({ agree: ev.target.checked })} />
         <span>
           I agree to Ace the Himalaya&rsquo;s{" "}
-          <a href="/terms/" target="_blank" rel="noopener">
+          <a href="/terms-and-conditions/" target="_blank" rel="noopener">
             terms and conditions
           </a>
           .
-          {e.agree ? (
-            <>
-              <br />
-              <b>{e.agree}</b>
-            </>
-          ) : null}
+          {e.agree ? <em>{e.agree}</em> : null}
         </span>
       </label>
     </>
