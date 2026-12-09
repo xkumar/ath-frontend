@@ -1186,7 +1186,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .inq-ui .chk { display:flex;align-items:center;gap:10px;font:500 15px/24px var(--body) }
 .inq-ui .chk input { width:20px;height:20px;flex:none }
 .inq-hp { position:absolute !important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden }
-.inq-ts { min-height:65px }
+.inq-ts { min-height:0 }
 .inq-err { margin:0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--err) 12%,var(--surface));color:var(--err);font:600 14px/20px var(--body) }
 .inq-err[hidden] { display:none }
 .inq-ui #inq-submit[disabled] { opacity:.6;cursor:wait }

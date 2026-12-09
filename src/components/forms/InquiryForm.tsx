@@ -110,6 +110,7 @@ export const InquiryForm = forwardRef<InquiryFormHandle, { form: FormDefinition;
       }
       tsId.current = api.render(tsBox.current, {
         sitekey: siteKey,
+        appearance: "interaction-only", // the check runs unseen; the box shows only if Cloudflare needs the visitor to tick it
         callback: (t: string) => {
           tsToken.current = t;
           setFormError("");

@@ -28,7 +28,7 @@ export function PayForm({ config }: { config: PayConfig }) {
     if (!key) return;
     loadTurnstile(() => {
       if (!tsBox.current || tsId.current) return;
-      tsId.current = turnstile()!.render(tsBox.current, { sitekey: key, callback: (t: string) => (tsToken.current = t), "expired-callback": () => (tsToken.current = "") });
+      tsId.current = turnstile()!.render(tsBox.current, { sitekey: key, appearance: "interaction-only", callback: (t: string) => (tsToken.current = t), "expired-callback": () => (tsToken.current = "") });
     });
   }, [config.turnstile_site_key]);
 
