@@ -128,7 +128,7 @@
 .sx-ct a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
 @container (max-width: 1200px){ .sx-card{padding:32px 40px} .sx-av{width:82px;height:82px;margin:0 -12px} .sx-av.c{width:127px;height:127px;margin:0 -12px} .sx-strip{height:144px} }
 @container (max-width: 900px){ .sx-row{flex-direction:column;gap:24px} .sx-col-text{width:100%} .sx-col-pro{flex:none;width:100%} }
-@container (max-width: 567px){ .sx-card{padding:20px;border-radius:12px;box-shadow:none;border:1px solid var(--line)} .sx-card::before{width:100%;top:auto;height:60%;mask-position:right bottom;-webkit-mask-position:right bottom} .sx-av{width:57px;height:57px;margin:0 -14px;border-width:3px} .sx-av.c{width:82px;height:82px;border-width:5px;margin:0 -14px} .sx-strip{height:100px} }
+@container (max-width: 567px){ .sx-card{padding:20px;border-radius:12px;box-shadow:none;border:1px solid var(--line)} .sx-card::before{width:100%;top:auto;height:60%;mask-position:right bottom;-webkit-mask-position:right bottom} .sx-av{width:50px;height:50px;margin:0 2px;border-width:3px} .sx-av.c{width:78px;height:78px;border-width:5px;margin:0 2px} .sx-strip{height:100px} }
 .hero-bg{position:absolute;inset:0;overflow:hidden;z-index:-2}
 .hero-bg video,.hero-bg img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-bg video{position:relative}

@@ -391,8 +391,8 @@ function Form({ cfg, av, S, patch, setS, close, bodyRef, xRef, focusBad }: FormP
           <Ic n="chev" />
         </summary>
         {summary}
+        <SecurePay />
       </details>
-      <SecurePay />
     </>
   );
 
@@ -470,7 +470,7 @@ function Form({ cfg, av, S, patch, setS, close, bodyRef, xRef, focusBad }: FormP
               ) : (
                 <button type="button" className="hb-go" onClick={pay}>
                   <Ic n="lock" />
-                  Pay {usd(c.now, true)}
+                  Pay<span className="hb-amt"> {usd(c.now, true)}</span>
                 </button>
               )}
             </>
