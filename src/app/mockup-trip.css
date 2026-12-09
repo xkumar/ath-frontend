@@ -8,7 +8,7 @@
 .tp-dfi{display:flex;gap:16px;padding:20px 0}
 .tp-dfi+.tp-dfi{border-top:1px solid var(--line)}
 .tp-dfic{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.tp-dfic img{max-width:28px;max-height:28px;display:block}
+.tp-dfic img{max-width:34px;max-height:34px;display:block}
 .tp-dft{min-width:0;flex:1}
 .tp-dft h3{margin:0 0 8px;font:600 16px/24px var(--body);color:var(--t2head)}
 .tp-dfb p{margin:0 0 12px;font-size:15px;line-height:24px;color:var(--t2ink)}
