@@ -775,11 +775,11 @@ function Step3({ cfg, S, patch, mob }: { cfg: Config; S: State; patch: (p: Parti
               <b>{a.name}</b>
               <p>{a.description}</p>
               <small>
-                {usd(a.price)} {a.perTraveler ? "per traveler" : "per booking"}
+                {usd(a.price)} each
                 {q ? (
                   <>
                     {" "}
-                    &middot; <em>{usd(addonAmount(a, q, S.pax))} total</em>
+                    &middot; <em>{usd(addonAmount(a, q))} total</em>
                   </>
                 ) : null}
               </small>

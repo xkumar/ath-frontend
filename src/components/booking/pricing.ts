@@ -22,7 +22,8 @@ export type Config = ReturnType<typeof tripConfig>;
 export const tierFor = (c: Config, pax: number): Tier => c.tiers.find((t) => pax >= t[0] && pax <= t[1]) ?? c.tiers[c.tiers.length - 1];
 /** The most of an extra that can be added: the limit set for it in the admin, never tied to the number of travelers. */
 export const maxAddon = (a: Addon) => a.max;
-export const addonAmount = (a: Addon, q: number, pax: number) => (a.perTraveler ? a.price * pax * q : a.price * q);
+/** An add-on costs its price times the quantity chosen, whatever the number of travelers. */
+export const addonAmount = (a: Addon, q: number) => a.price * q;
 
 /** What the traveler sees. The server prices the booking again and is the only source of truth. */
 export function calc(c: Config, pax: number, chosen: Record<string, number>, promo: Promo | null, fixed: number | null = null) {
@@ -34,7 +35,7 @@ export function calc(c: Config, pax: number, chosen: Record<string, number>, pro
   for (const a of c.addons) {
     const q = chosen[a.id] || 0;
     if (!q) continue;
-    const amt = addonAmount(a, q, pax);
+    const amt = addonAmount(a, q);
     addT += amt;
     lines.push({ t: `${a.name} x ${q}`, amt });
   }
