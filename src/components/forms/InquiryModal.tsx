@@ -84,7 +84,7 @@ export function InquiryProvider({ form, tripTitle, tripSlug, children }: { form?
               header={
                 <>
                   <p className="inq-eyebrow">Make an inquiry for</p>
-                  <h2 id="inq-h">{tripTitle}</h2>
+                  <p id="inq-h" className="inq-title">{tripTitle}</p>
                 </>
               }
             />

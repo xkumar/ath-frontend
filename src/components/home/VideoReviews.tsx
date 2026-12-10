@@ -41,9 +41,9 @@ export function VideoReviews({ data }: { data: VideoReviewsData }) {
                     <Icon name="ui-play" />
                   </span>
                 </span>
-                <h3 className="vname" title={v.title}>
+                <p className="vname" title={v.title}>
                   {v.title}
-                </h3>
+                </p>
                 {v.trip ? (
                   <span className="vtrip" title={v.trip}>
                     {v.trip}

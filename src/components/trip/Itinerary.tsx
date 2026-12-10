@@ -52,11 +52,13 @@ export function Itinerary({ t }: { t: Trip }) {
       <div className="tp-days" id="tp-days">
         {t.itinerary.map((d, i) => {
           const end = i === 0 || i === n - 1;
-          const tiles = d.photos.length + (d.video ? 1 : 0);
-          // the photos and the day's video share one slider
+          const videos = d.videos ?? [];
+          const tiles = d.photos.length + videos.length;
+          const videoTitle = (k: number) => videos[k].title || `Day ${d.day} video${videos.length > 1 ? ` ${k + 1}` : ""}`;
+          // the photos and the day's videos share one slider
           const items: ViewerItem[] = [
             ...d.photos.map((p): ViewerItem => ({ kind: "photo", url: p.url, cap: p.caption || p.alt || d.title })),
-            ...(d.video ? [{ kind: "video", code: d.video.code, title: d.video.title || `Day ${d.day} video` } as ViewerItem] : []),
+            ...videos.map((v, k): ViewerItem => ({ kind: "video", code: v.code, title: videoTitle(k) })),
           ];
           return (
             <details className={`tp-day${end ? " ends" : ""}`} key={d.day} open={days.open[i]} onToggle={(e) => days.set(i, (e.currentTarget as HTMLDetailsElement).open)}>
@@ -74,21 +76,21 @@ export function Itinerary({ t }: { t: Trip }) {
               <div className="tp-db">
                 <div className="tp-dbd" dangerouslySetInnerHTML={{ __html: rich(d.body) }} />
                 {tiles ? (
-                  <div className={`tp-gal3 t${Math.min(4, Math.max(2, tiles))}${d.video ? " hasv" : ""}${tiles > 4 ? " scrolls" : ""}`}>
+                  <div className={`tp-gal3 t${Math.min(4, Math.max(2, tiles))}${videos.length ? " hasv" : ""}${tiles > 4 ? " scrolls" : ""}`}>
                     {d.photos.map((p, k) => (
                       <button type="button" className="tp-gi" key={p.url} onClick={() => viewer.open(items, k)}>
                         <Image src={p.url} alt={p.alt || d.title} title={p.title ?? undefined} width={p.width ?? 960} height={p.height ?? 720} sizes="(max-width: 760px) 80vw, 300px" />
                       </button>
                     ))}
-                    {d.video ? (
-                      <button type="button" className="tp-vtile" aria-label={`Play video: ${d.video.title || `Day ${d.day} video`}`} onClick={() => viewer.open(items, items.length - 1)}>
-                        <Image src={`https://i.ytimg.com/vi/${d.video.code}/hqdefault.jpg`} alt={d.video.title || `Day ${d.day} video`} width={480} height={360} unoptimized />
+                    {videos.map((v, k) => (
+                      <button type="button" className="tp-vtile" key={`${v.code}-${k}`} aria-label={`Play video: ${videoTitle(k)}`} onClick={() => viewer.open(items, d.photos.length + k)}>
+                        <Image src={`https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt={videoTitle(k)} width={480} height={360} unoptimized />
                         <span className="pl">
                           <Icon name="ui-play" />
                         </span>
                         <span className="vt">Video</span>
                       </button>
-                    ) : null}
+                    ))}
                   </div>
                 ) : null}
                 <DayStats s={d.stats} />

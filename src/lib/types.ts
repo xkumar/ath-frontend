@@ -54,7 +54,7 @@ export type Trip = {
   };
   group: { enabled: boolean; note: string | null };
   departures: Departure[];
-  itinerary: { day: number; title: string; summary: string | null; body: string | null; video: { code: string; title: string | null } | null; stats: { altitudes: { place: string; m: number; ft: number }[]; activities: { type: string; label: string; icon: string; value: string }[]; distance: string | null; driving_distance: string | null; overnight: string | null; meals: string | null }; photos: Img[] }[];
+  itinerary: { day: number; title: string; summary: string | null; body: string | null; videos?: { code: string; title: string | null }[]; stats: { altitudes: { place: string; m: number; ft: number }[]; activities: { type: string; label: string; icon: string; value: string }[]; distance: string | null; driving_distance: string | null; overnight: string | null; meals: string | null }; photos: Img[] }[];
   itinerary_notes: { key: string; title: string; style: "warn" | "info"; icon: "info" | "plane" | "heli"; full: boolean; html: string }[];
   inclusions: { title: string | null; groups: { name: string; icon: string; html: string }[]; excludes: { title: string | null; html: string | null } };
   packing: { intro: string | null; note: string | null; groups: { name: string; icon: string; icon_picture: boolean; note: string | null; items: { text: string; quantity: string | null; description: string | null }[] }[] };

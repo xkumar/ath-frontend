@@ -21,7 +21,7 @@ export function Gallery({ t }: { t: Trip }) {
       seen.add(p.url);
       items.push({ kind: "photo", url: p.url, cap: p.caption || p.alt ? `Day ${d.day} · ${p.caption || p.alt}` : day });   // the photo's own caption, else the day's title
     }
-    if (d.video) items.push({ kind: "video", code: d.video.code, title: `${day}${d.video.title ? ` · ${d.video.title}` : ""}` });
+    for (const v of d.videos ?? []) items.push({ kind: "video", code: v.code, title: `${day}${v.title ? ` · ${v.title}` : ""}` });
   }
   const seeAll = (extra = "") => <button className={`tp-all${extra}`} type="button" onClick={() => viewer.open(items, 0)} ><Icon name="ui-gallery" />See all photos</button>;
 

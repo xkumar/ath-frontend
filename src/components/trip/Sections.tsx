@@ -209,10 +209,10 @@ export function Side({ t }: { t: Trip }) {
           </p>
         ) : null}
         <GoLink id="tp-departures" className="tp-btn gold">
-          Check availability
+          See Availability
         </GoLink>
         <InquireLink className="tp-btn line">
-          Inquire now
+          Inquire Now
         </InquireLink>
         {t.trust_signals.length ? (
           <ul className="tp-trust">

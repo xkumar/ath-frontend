@@ -1167,7 +1167,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .inq-x:hover { filter:brightness(.95) }
 .inq-x svg { width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round }
 .inq-eyebrow { margin:0 56px 4px 0;font:500 14px/20px var(--body);color:var(--t2head) }
-.inq-box h2 { margin:0 56px 24px 0;font:700 24px/32px var(--display);letter-spacing:-.01em }
+.inq-box h2, .inq-box .inq-title { margin:0 56px 24px 0;font:700 24px/32px var(--display);letter-spacing:-.01em }
 .inq-ui .tp-form { gap:16px }
 .inq-f { position:relative }
 .inq-l { font:600 14px/20px var(--body);color:var(--t2head) }
