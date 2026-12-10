@@ -18,7 +18,7 @@ function Subtitle({ text }: { text: string }) {
 export function Hero({ hero, trips, popular }: { hero: HeroData; trips: TripLink[]; popular: string[] }) {
   return (
     <section className="hero" aria-label="Welcome">
-      <HeroMedia video={hero.video ?? "/m/hero/hero-banner.mp4"} videoMobile={hero.video_mobile} poster={hero.poster ?? "/m/hero/hero-poster.jpg"} />
+      <HeroMedia video={hero.video ?? "/m/hero/hero-banner.mp4"} videoMobile={hero.video_mobile} poster={hero.poster ?? "/m/hero/hero-poster.jpg"} alt={hero.title} />
       <div className="hero-body">
         <h1>{hero.title}</h1>
         {hero.subtitle ? <Subtitle text={hero.subtitle} /> : null}

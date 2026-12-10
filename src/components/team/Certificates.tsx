@@ -17,7 +17,7 @@ export function Certificates({ items }: { items: TeamMember["certificates"] }) {
           <>
             {c.image ? (
               <span className="cth">
-                <img src={siteImage(c.image.url, 384)} alt="" loading="lazy" width={168} height={120} />
+                <img src={siteImage(c.image.url, 384)} alt={c.title} loading="lazy" width={168} height={120} />
               </span>
             ) : null}
             <span className="ctx">

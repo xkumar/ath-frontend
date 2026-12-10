@@ -22,7 +22,7 @@ export async function generateMetadata(props: PageProps<"/trip/[slug]">): Promis
   const { slug } = await props.params;
   const trip = await getTrip(slug);
   if (!trip) return { title: "Trip not found", robots: { index: false } };
-  return pageMeta({ title: trip.seo?.title ?? trip.display_title, description: trip.seo?.description ?? trip.lead, path: `/trip/${trip.slug}/`, image: trip.gallery[0] });
+  return pageMeta({ title: trip.seo?.title || trip.display_title, description: trip.seo?.description ?? trip.lead, path: `/trip/${trip.slug}/`, image: trip.gallery[0] });
 }
 
 export default function TripPage(props: PageProps<"/trip/[slug]">) {

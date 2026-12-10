@@ -25,7 +25,7 @@ const CLOCK = (
 function PostCard({ p, big = false }: { p: BlogCardData; big?: boolean }) {
   return (
     <a className={`bp${big ? " big" : ""}`} href={p.url}>
-      <span className="bp-m">{p.image ? <img src={siteImage(p.image.url, big ? 1080 : 750)} alt="" width={720} height={480} loading={big ? "eager" : "lazy"} decoding="async" /> : null}</span>
+      <span className="bp-m">{p.image ? <img src={siteImage(p.image.url, big ? 1080 : 750)} alt={p.title} width={720} height={480} loading={big ? "eager" : "lazy"} decoding="async" /> : null}</span>
       <span className="bp-b">
         {p.category ? <span className="bp-cat">{p.category.name}</span> : null}
         <b>{p.title}</b>

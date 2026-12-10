@@ -175,7 +175,7 @@ export function TeamGallery({ photos }: { photos: Img[] }) {
           open(photos.map((x) => ({ kind: "photo" as const, url: x.url, cap: x.alt })), i);
         }}
       >
-        <img src={siteImage(p.url, 1080)} alt={last ? "" : p.alt} loading="lazy" width={p.width ?? undefined} height={p.height ?? undefined} />
+        <img src={siteImage(p.url, 1080)} alt={p.alt || `Photo ${i + 1}`} loading="lazy" width={p.width ?? undefined} height={p.height ?? undefined} />
         {last ? <span className="tmg-more" aria-hidden="true">+{rest}</span> : null}
       </a>
     );

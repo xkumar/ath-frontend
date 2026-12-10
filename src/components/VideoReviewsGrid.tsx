@@ -37,7 +37,7 @@ export function VideoReviewsGrid({ data }: { data: VideoReviewsPageData }) {
           <li className="vrc" key={v.code}>
             <button type="button" className="vrb" onClick={() => viewer.open([{ kind: "video", code: v.code, title: `Video review: ${v.title}` }])}>
               <span className="vrt">
-                <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt="" width={600} height={338} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" unoptimized={!v.thumbnail} />
+                <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt={v.title} width={600} height={338} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" unoptimized={!v.thumbnail} />
                 <span className="ab-play">
                   <Icon name="ui-play" />
                 </span>

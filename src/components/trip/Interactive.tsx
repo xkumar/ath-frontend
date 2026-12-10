@@ -121,7 +121,7 @@ export function Packing({ t }: { t: Trip }) {
             <details className="tp-pkd" key={g.name} open={list.open[i]} onToggle={(e) => list.set(i, (e.currentTarget as HTMLDetailsElement).open)}>
               <summary>
                 <span className="pi">
-                  {g.icon_picture ? <Image src={`/api/icons/${g.icon}.svg`} alt="" width={28} height={28} unoptimized /> : <Icon name={g.icon} />}
+                  {g.icon_picture ? <Image src={`/api/icons/${g.icon}.svg`} alt={g.name} width={28} height={28} unoptimized /> : <Icon name={g.icon} />}
                 </span>
                 <h3>{g.name}</h3>
                 <span className="tp-pm" aria-hidden="true" />
@@ -256,7 +256,7 @@ export function VideoReviews({ t }: { t: Trip }) {
         {t.video_reviews.map((v) => (
           <button type="button" className="tp-vrt" aria-label={`Play video review: ${v.title}`} key={v.code} onClick={() => viewer.open([{ kind: "video", code: v.code, title: v.title }])}>
             <span className="th">
-              <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt="" width={320} height={180} sizes="300px" unoptimized={!v.thumbnail} />
+              <Image src={v.thumbnail ?? `https://i.ytimg.com/vi/${v.code}/hqdefault.jpg`} alt={v.title} width={320} height={180} sizes="300px" unoptimized={!v.thumbnail} />
               <span className="pl" aria-hidden="true">
                 <Icon name="ui-play" />
               </span>

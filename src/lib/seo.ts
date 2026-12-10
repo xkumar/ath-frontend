@@ -7,16 +7,13 @@ export const DEFAULT_SHARE_IMAGE = "/m/hero/hero-poster.jpg";
 
 type Img = { url: string; alt?: string | null; width?: number | null; height?: number | null };
 
-/** "Everest Base Camp Trek" becomes "Everest Base Camp Trek | Ace the Himalaya"; a title that already names the site stays as it is. */
-export const fullTitle = (t: string) => (t.toLowerCase().includes(SITE_NAME.toLowerCase()) ? t : `${t} | ${SITE_NAME}`);
-
 /**
  * The tags every public page needs, in one place: title, description, canonical address,
  * robots, and the Open Graph and Twitter cards used for link previews.
  * `path` is the page's own address with leading and trailing slash (`/trip/abc/`).
  */
 export function pageMeta(o: { title: string; description?: string | null; path: string; image?: Img | null; type?: "website" | "article" | "profile"; noindex?: boolean; follow?: boolean }): Metadata {
-  const title = fullTitle(o.title);
+  const title = o.title; // exactly as written in the SEO title field: nothing is added to it
   const description = o.description?.trim() || undefined;
   const img = o.image?.url ? o.image : { url: DEFAULT_SHARE_IMAGE, alt: SITE_NAME, width: 1920, height: 1080 };
   const images = [{ url: sitePath(img.url), alt: img.alt || o.title, width: img.width ?? undefined, height: img.height ?? undefined }];

@@ -113,7 +113,7 @@ export function About({ data }: { data: AboutData }) {
                     {data.video.code && still ? (
                       // the sharp 16:9 picture does not exist for every video, so fall back to the standard one, straight from YouTube
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={near ? still.src : BLANK} srcSet={near ? still.srcSet : undefined} sizes={still.sizes} alt="" width={1280} height={720} loading="lazy" decoding="async" onError={(e) => { const i = e.currentTarget; if (!i.src.startsWith("data:") && !i.src.includes("hqdefault")) { i.removeAttribute("srcset"); i.src = `https://i.ytimg.com/vi/${data.video?.code}/hqdefault.jpg`; } }} />
+                      <img src={near ? still.src : BLANK} srcSet={near ? still.srcSet : undefined} sizes={still.sizes} alt={data.video.label} width={1280} height={720} loading="lazy" decoding="async" onError={(e) => { const i = e.currentTarget; if (!i.src.startsWith("data:") && !i.src.includes("hqdefault")) { i.removeAttribute("srcset"); i.src = `https://i.ytimg.com/vi/${data.video?.code}/hqdefault.jpg`; } }} />
                     ) : null}
                     <span className="t2-play">
                       <Icon name="ui-play" />

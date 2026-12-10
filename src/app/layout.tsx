@@ -22,7 +22,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "sw
 /** Link previews (Open Graph, canonical) are built from SITE_URL: set NEXT_PUBLIC_SITE_URL to the real domain in production, or to a tunnel address to test shared previews while developing. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Ace the Himalaya | Trekking in Nepal", template: "%s | Ace the Himalaya" },
+  title: "Ace the Himalaya | Trekking in Nepal", // pages set their own title, used exactly as written (no site name is added)
   description: "Premier trekking company in Nepal. Local Himalayan experts since 2006.",
   applicationName: "Ace the Himalaya",
   openGraph: { type: "website", siteName: "Ace the Himalaya", locale: "en_US" },

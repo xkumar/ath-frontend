@@ -37,7 +37,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
             <div className="bs-by">
               {a ? (
                 <p className="bs-who">
-                  {a.photo ? <img src={siteImage(a.photo, 128)} alt="" width={48} height={48} loading="eager" decoding="async" /> : null}
+                  {a.photo ? <img src={siteImage(a.photo, 128)} alt={a.name} width={48} height={48} loading="eager" decoding="async" /> : null}
                   <b>{a.name}</b>
                 </p>
               ) : null}
@@ -130,7 +130,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
               {post.more.map((p) => (
                 <li key={p.url}>
                   <Link className="bp" href={p.url}>
-                    <span className="bp-m">{p.image ? <img src={siteImage(p.image, 750)} alt="" width={720} height={480} loading="lazy" decoding="async" /> : null}</span>
+                    <span className="bp-m">{p.image ? <img src={siteImage(p.image, 750)} alt={p.title} width={720} height={480} loading="lazy" decoding="async" /> : null}</span>
                     <span className="bp-b">
                       <b>{p.title}</b>
                     </span>

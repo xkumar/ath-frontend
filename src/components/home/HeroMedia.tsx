@@ -9,11 +9,11 @@ import { Icon } from "@/icons/Icon";
  * has loaded (the poster picture shows until then), and not at all for visitors who ask for reduced motion or data saving, unless
  * they press play. It also tells the hero how tall the offer bar is, so that offer bar + header + hero fill exactly one screen.
  */
-export function HeroMedia({ video, videoMobile, poster }: { video: string; videoMobile: string | null; poster: string }) {
+export function HeroMedia({ video, videoMobile, poster, alt }: { video: string; videoMobile: string | null; poster: string; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   // The still picture is the first thing a visitor sees, so it is a real image under the video (resized and in a modern format),
   // not the video's own "poster". On a phone it is cropped to a tall box, so it needs to be wider than the screen to stay sharp.
-  const { props: still } = getImageProps({ src: poster, alt: "", fill: true, sizes: "(max-width: 700px) 640px, 100vw", loading: "eager", fetchPriority: "high" });
+  const { props: still } = getImageProps({ src: poster, alt, fill: true, sizes: "(max-width: 700px) 640px, 100vw", loading: "eager", fetchPriority: "high" });
   const [paused, setPaused] = useState(false);
   const [load, setLoad] = useState(false);
 
