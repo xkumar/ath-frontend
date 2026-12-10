@@ -14,7 +14,7 @@ export function CommunityPhotos({ photos }: { photos: Photo[] }) {
       {photos.map((p, i) => (
         <figure key={p.url}>
           <button type="button" aria-label={`Open photo ${i + 1} of ${photos.length}${p.alt ? `: ${p.alt}` : ""}`} onClick={() => viewer.open(items, i)}>
-            <Image src={p.url} alt="" fill sizes="(max-width: 560px) 45vw, (max-width: 860px) 24vw, 170px" loading={i < 2 ? "eager" : "lazy"} />
+            <Image src={p.url} alt={p.alt} fill sizes="(max-width: 560px) 45vw, (max-width: 860px) 24vw, 170px" loading={i < 2 ? "eager" : "lazy"} />
           </button>
         </figure>
       ))}
