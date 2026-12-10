@@ -22,7 +22,7 @@ export type SiteSeo = {
 };
 /** The seasonal offer running now (Offers & Pricing > Seasonal offers): the top bar text, its end time for the countdown, and where "See offers" goes. */
 export type Offer = { id: number; text: string; ends_at: string; url: string };
-export type Expert = { name: string; country: string | null; country_code: string; phone: string; tel: string; whatsapp_url: string | null; photo?: { url: string } | null };
+export type Expert = { name: string; country: string | null; country_code: string; phone: string; tel: string; whatsapp_url: string | null; photo?: { url: string } | null; show_in_header?: boolean };
 export type FooterData = SiteFooter & {
   newsletter: { heading: string; text: string | null; note: string | null };
   ask_ai?: { show: boolean; prompt: string; bots: string[] };

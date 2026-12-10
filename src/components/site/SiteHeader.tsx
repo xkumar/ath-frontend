@@ -15,9 +15,9 @@ type TripRow = [string, string | null, string | null, boolean];
 
 type Loc = { n: string; who: string; tel: string; meth: string; href: string; flag: string; tel_raw: string };
 
-/** The contacts of the header come from Site settings > Ace Experts. */
+/** The contacts of the header come from Site settings > Ace Experts (those with "Show contact on header" on). */
 const toLocs = (experts: Expert[]): Loc[] =>
-  experts.map((e) => ({
+  experts.filter((e) => e.show_in_header !== false).map((e) => ({
     n: e.country ?? e.name,
     who: e.name,
     tel: e.phone,
