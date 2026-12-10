@@ -205,7 +205,7 @@ export function Faqs({ t }: { t: Trip }) {
               return (
                 <details className="tp-q" key={k} open={list.open[idx]} onToggle={(e) => list.set(idx, (e.currentTarget as HTMLDetailsElement).open)}>
                   <summary>
-                    <h4>{item.question}</h4>
+                    <h3>{item.question}</h3>
                     <span className="tp-pm" aria-hidden="true" />
                   </summary>
                   <div className="tp-qb" dangerouslySetInnerHTML={html(item.answer)} />
