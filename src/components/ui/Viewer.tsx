@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Icon } from "@/icons/Icon";
 import { siteImage } from "@/lib/media";
 
@@ -17,6 +17,18 @@ function photoSource(url: string) {
 
 const ViewerContext = createContext<Ctx>({ open: () => {} });
 export const useViewer = () => useContext(ViewerContext);
+
+/** Was the click on the dark space around the photo? The picture element fills the screen and the photo is centred inside it. */
+function besidePhoto(e: MouseEvent<HTMLDivElement>) {
+  const t = e.target as HTMLElement;
+  if (t === e.currentTarget) return true;
+  if (!(t instanceof HTMLImageElement) || !t.naturalWidth) return false;
+  const r = t.getBoundingClientRect();
+  const scale = Math.min(r.width / t.naturalWidth, r.height / t.naturalHeight);
+  const dx = Math.abs(e.clientX - (r.left + r.width / 2));
+  const dy = Math.abs(e.clientY - (r.top + r.height / 2));
+  return dx > (t.naturalWidth * scale) / 2 || dy > (t.naturalHeight * scale) / 2;
+}
 
 const Arrow = ({ dir }: { dir: "l" | "r" }) => <Icon name={dir === "l" ? "ui-chevron-left" : "ui-chevron-right"} />;
 
@@ -101,6 +113,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
         <div
           className={`lb-box${item?.kind === "photo" ? " photo" : ""}${loading ? " loading" : ""}`}
           id="lbbox"
+          onClick={(e) => item?.kind === "photo" && besidePhoto(e) && close()}
           onTouchStart={(e) => {
             touchX.current = e.touches[0].clientX;
           }}

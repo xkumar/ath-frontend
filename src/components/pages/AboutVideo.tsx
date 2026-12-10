@@ -9,7 +9,7 @@ export function AboutVideo({ code, title, thumb }: { code: string; title: string
   const viewer = useViewer();
   return (
     <button type="button" className="ab-vid" aria-label={`Play video: ${title}`} onClick={() => viewer.open([{ kind: "video", code, title }])}>
-      {thumb ? <Image src={thumb.url} alt={thumb.alt || title} width={thumb.width || 960} height={thumb.height || 540} sizes="(max-width: 900px) 95vw, 640px" priority /> : <img src={`https://i.ytimg.com/vi/${code}/maxresdefault.jpg`} alt={title} onError={(e) => { const i = e.currentTarget; if (!i.dataset.fb) { i.dataset.fb = "1"; i.src = `https://i.ytimg.com/vi/${code}/hqdefault.jpg`; } }} />}
+      {thumb ? <Image src={thumb.url} alt={thumb.alt || title} width={thumb.width || 960} height={thumb.height || 540} sizes="(max-width: 900px) 95vw, 640px" quality={90} priority /> : <img src={`https://i.ytimg.com/vi/${code}/maxresdefault.jpg`} alt={title} onError={(e) => { const i = e.currentTarget; if (!i.dataset.fb) { i.dataset.fb = "1"; i.src = `https://i.ytimg.com/vi/${code}/hqdefault.jpg`; } }} />}
       <span className="ab-play">
         <Icon name="ui-play" />
       </span>

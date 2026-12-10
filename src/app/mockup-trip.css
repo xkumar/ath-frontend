@@ -1110,3 +1110,14 @@ h3.tp-dt{margin:0}
 .tp-pdf-spin{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:currentColor;animation:hbspin .8s linear infinite}
 .tp-pdf-err{margin:8px 0 0;font:500 13px/16px var(--body);color:#B3261E;text-align:center}
 @media (prefers-reduced-motion: reduce){ .tp-pdf-spin{animation-duration:2s} }
+/* Trip page, dark mode: the Sambhav Nepal logo is all white, and the grey lines of the packing list icons turn white (a picture icon, drawn in black, turns white too) */
+:root[data-theme="dark"] .tp-dfic img[alt*="Sambhav" i]{filter:brightness(0) invert(1)}
+:root[data-theme="dark"] .tp-pkd>summary .pi [fill="#6F6F6F" i]{fill:#fff}
+:root[data-theme="dark"] .tp-pkd>summary .pi [stroke="#6F6F6F" i]{stroke:#fff}
+:root[data-theme="dark"] .tp-pkd>summary .pi img{filter:brightness(0) invert(1)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .tp-dfic img[alt*="Sambhav" i]{filter:brightness(0) invert(1)}
+  :root:not([data-theme="light"]) .tp-pkd>summary .pi [fill="#6F6F6F" i]{fill:#fff}
+  :root:not([data-theme="light"]) .tp-pkd>summary .pi [stroke="#6F6F6F" i]{stroke:#fff}
+  :root:not([data-theme="light"]) .tp-pkd>summary .pi img{filter:brightness(0) invert(1)}
+}

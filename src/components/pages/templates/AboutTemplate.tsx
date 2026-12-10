@@ -34,7 +34,9 @@ const Colour = ({ name }: { name: string }) => (
     <Icon name={`about-${name}`} />
   </span>
 );
-const pic = (m: Img, sizes: string, alt = "") => (m ? <Image src={m.url} alt={alt || m.alt} width={m.width || 1200} height={m.height || 800} sizes={sizes} /> : null);
+// Each photo fills a box of another shape and is cropped to it, so "sizes" is the width the whole photo is drawn at, not the width of the box:
+// asking for the box width would fetch a copy that is too small and gets stretched.
+const pic = (m: Img, sizes: string, alt = "") => (m ? <Image src={m.url} alt={alt || m.alt} width={m.width || 1200} height={m.height || 800} sizes={sizes} quality={90} /> : null);
 
 function Reason({ w, i }: { w: Item & { icon?: string | null }; i: number }) {
   // the illustration chosen on the home page, else one in turn
@@ -100,7 +102,7 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
 
           {c.story_heading || c.story_body || c.story_quote || d.story_image ? (
           <section className="ab-sec ab-story" aria-labelledby="ab-st-h">
-            {d.story_image ? <figure>{pic(d.story_image, "(max-width: 900px) 90vw, 440px")}</figure> : null}
+            {d.story_image ? <figure>{pic(d.story_image, "(max-width: 900px) 160vw, 760px")}</figure> : null}
             <div>
               {c.story_kicker ? <p className="bp-cat">{c.story_kicker}</p> : null}
               {c.story_heading ? <h2 id="ab-st-h">{c.story_heading}</h2> : null}
@@ -242,7 +244,7 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
 
           {c.people_text ? (
             <section className="ab-sec ab-team" aria-labelledby="ab-tm-h">
-              {d.people_image ? pic(d.people_image, "(max-width: 900px) 95vw, 560px") : null}
+              {d.people_image ? pic(d.people_image, "(max-width: 900px) 190vw, 1170px") : null}
               <div>
                 <p className="bp-cat">{c.people_kicker}</p>
                 <h2 id="ab-tm-h">{c.people_heading}</h2>
