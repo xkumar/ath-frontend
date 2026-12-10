@@ -365,6 +365,7 @@ a.ac-chip{text-decoration:none}
 .tm-rich ul{list-style:none;padding-left:0}
 /* 8px from the visible end of the tick to the text: the tick shape ends about 17px into its 20px box */
 .tm-rich ul li{position:relative;margin:0;padding-left:25px}
+.tm-rich ul li p{margin:0 0 8px}.tm-rich ul li p:last-child{margin-bottom:8px}.tm-rich ul li:last-child p:last-child{margin-bottom:0}
 .tm-rich ul li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;background:#1A8F4E;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .tm-rich a{color:var(--link);text-decoration:underline}
 .tm-rich strong{color:var(--t2head);font-weight:600}
