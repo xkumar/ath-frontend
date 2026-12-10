@@ -204,6 +204,36 @@ async function FooterLower({ f }: { f: FooterData }) {
   );
 }
 
+// Gemini has no link that fills in a question, so it uses Google's AI Mode (which runs on Gemini)
+const ASK_AI = [
+  { key: "chatgpt", name: "ChatGPT", icon: "brand-ai-chatgpt", url: "https://chatgpt.com/?q=" },
+  { key: "gemini", name: "Gemini", icon: "brand-ai-gemini", url: "https://www.google.com/search?udm=50&q=" },
+  { key: "claude", name: "Claude", icon: "brand-ai-claude", url: "https://claude.ai/new?q=" },
+  { key: "perplexity", name: "Perplexity", icon: "brand-ai-perplexity", url: "https://www.perplexity.ai/search?q=" },
+  // copilot.microsoft.com no longer fills in a question from a link, so this uses Bing's Copilot Search
+  { key: "copilot", name: "Microsoft Copilot", icon: "brand-ai-copilot", url: "https://www.bing.com/copilotsearch?q=" },
+  { key: "grok", name: "Grok", icon: "brand-ai-grok", url: "https://grok.com/?q=" },
+];
+
+function AskAi({ bots, prompt }: { bots: string[]; prompt: string }) {
+  const shown = ASK_AI.filter((ai) => bots.includes(ai.key));
+  if (!shown.length) return null;
+  return (
+    <div className="ft-ai">
+      <p>Ask AI about us</p>
+      <ul>
+        {shown.map((ai) => (
+          <li key={ai.key}>
+            <a href={ai.url + encodeURIComponent(prompt)} target="_blank" rel="noopener noreferrer nofollow" aria-label={`Ask ${ai.name} about Ace the Himalaya`} title={ai.name}>
+              <Icon name={ai.icon} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Footer({ menus, footer, newsletterForm }: { menus: Menus; footer: FooterData | null; newsletterForm: FormDefinition | null }) {
   return (
     <footer className="ft" id="footer">
@@ -217,6 +247,7 @@ export function Footer({ menus, footer, newsletterForm }: { menus: Menus; footer
             </Link>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="ft-tag" src="/m/footer/ace-the-himalaya-slogan.svg" alt="Experience the Difference" width={251} height={28} loading="lazy" />
+            {footer?.ask_ai?.show ? <AskAi bots={footer.ask_ai.bots} prompt={footer.ask_ai.prompt} /> : null}
           </div>
           <div className="ft-cols">
             {COLUMNS.map((c) => {

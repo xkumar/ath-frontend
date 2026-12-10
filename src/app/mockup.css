@@ -380,6 +380,14 @@ a{color:inherit}
 .ft-brand img:first-child{display:block;height:64px;width:auto}
 .ft-brand a{display:inline-block}
 .ft-tag{display:block;margin-top:4px;width:200px;height:auto;opacity:.9}
+.ft-ai{margin-top:24px}
+.ft-ai p{margin:0 0 12px;font-weight:600;color:#fff}
+.ft-ai ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ft-ai a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;transition:background .15s,color .15s}
+.ft-ai a:hover{background:rgba(255,255,255,.16)}
+.ft-ai svg{width:22px;height:22px}
+/* six in one row inside the narrow brand column on wide screens */
+@container (min-width: 901px){ .ft-ai ul{gap:6px} .ft-ai a{width:36px;height:36px;border-radius:10px} .ft-ai svg{width:20px;height:20px} }
 .ft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .ft-col h3{font-size:16px;line-height:24px;font-weight:600;color:#fff;margin-bottom:16px}
 .ft-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
