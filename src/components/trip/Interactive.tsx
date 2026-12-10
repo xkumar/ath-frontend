@@ -181,7 +181,7 @@ export function Faqs({ t }: { t: Trip }) {
   return (
     <section className="tp-sec" id="tp-faqs" aria-labelledby="tp-fq-h">
       <div className="tp-sh">
-        <h2 id="tp-fq-h">FAQs for {t.title}</h2>
+        <h2 id="tp-fq-h">{t.faqs_title || `FAQs for ${t.title}`}</h2>
         <button className="tp-ea" id="tp-fea" type="button" aria-pressed={list.all} onClick={list.toggleAll}>
           {list.all ? "Collapse all" : "Expand all"}
         </button>

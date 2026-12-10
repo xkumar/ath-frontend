@@ -66,7 +66,7 @@ export type Trip = {
   video_reviews: { title: string; code: string; thumbnail: string | null }[];
   different: { title: string; items: { icon: { url: string; alt: string } | null; title: string; html: string }[] };
   private_note: string | null;
-  departures_title: string | null;
+  departures_title: string | null; faqs_title?: string | null;
   price_note: string | null;
   offer: { title: string; discount: string | null; code: string | null; description: string | null; ends_at: string } | null;
   contact: { name: string; phone: string; tel: string; whatsapp_url: string | null } | null;

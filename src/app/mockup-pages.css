@@ -1131,3 +1131,9 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
 .bs-body :is(p,li,td,th,blockquote,figcaption,h2,h3)>a:not(.card):not(.btn),.bs-body :is(p,li,td,th,blockquote,figcaption)>:is(strong,em,b,i)>a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
 .bs-body :is(p,li,td,th,blockquote,figcaption,h2,h3)>a:not(.card):not(.btn):is(:hover,:focus-visible),.bs-body :is(p,li,td,th,blockquote,figcaption)>:is(strong,em,b,i)>a:is(:hover,:focus-visible){text-decoration-thickness:2px}
 .ab-give .ds-all{margin-top:24px}
+/* standard page with a picture and no intro: the text starts under the title and wraps around the picture */
+.pg-flow{display:flow-root;padding-top:8px}
+.pg-flow>.ds-img{float:right;width:calc(50% - 20px);margin:0 0 24px clamp(24px,4cqi,56px)}
+.pg-flow>h1{margin:8px 0 16px}
+.pg-flow>.pg-body{max-width:none}
+@container (max-width: 900px){ .pg-flow>.ds-img{float:none;width:100%;margin:0 0 20px} }
