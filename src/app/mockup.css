@@ -1759,3 +1759,11 @@ img[src$="np.svg"]{object-fit:contain!important;box-shadow:none!important;border
 /* home FAQ questions are headings, with the look of the summary line around them */
 .fqs .fq summary>h3{margin:0;font:inherit;letter-spacing:normal;color:inherit}
 
+/* photos on a laptop or desktop: the page shows faintly behind, and the photo keeps clear of the top, bottom and the arrows (the counter and caption sit in those gaps) */
+@container (min-width: 1001px){
+  .lb:has(.lb-box.photo){padding:64px 0;background:rgba(10,10,9,.92)}
+  .lb-box.photo{height:calc(100dvh - 128px)}
+  .lb-box.photo>img{width:calc(100% - 160px);height:100%}
+  .lb-box.photo .lb-count{top:-40px;bottom:auto}
+  .lb-box.photo .lb-cap{left:80px;right:80px;bottom:-42px;width:auto;transform:none;padding:0;background:none;text-align:center}
+}
