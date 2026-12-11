@@ -213,26 +213,29 @@
 .t2-trust{margin-top:clamp(24px,3cqi,32px)}
 .cred-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .cred-row li+li{border-left:1px solid var(--line)}
-.ci{position:relative;display:flex;align-items:center;gap:16px;height:100%;padding:16px 20px;text-decoration:none;color:inherit;transition:background .2s}
+.ci{position:relative;display:flex;align-items:flex-start;gap:16px;height:100%;padding:16px 12px 16px 20px;text-decoration:none;color:inherit;transition:background .2s}
 .ci:hover{background:var(--chip)}
 .cimg{flex:none;width:56px;height:56px;display:grid;place-items:center}
 .cimg img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
 .ctext{display:flex;flex-direction:column;min-width:0}
 .ctext b{font-size:15px;line-height:20px;font-weight:700;color:var(--t2head)}
 .ctext span{font-size:14px;line-height:20px;color:var(--t2ink)}
-.ci>svg{flex:none;width:20px;height:20px;margin-left:auto;fill:none;stroke:var(--t2head);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+/* the arrow that shows on hover sits in the corner, so the text can use the whole width */
+.ci>svg{position:absolute;top:8px;right:8px;width:14px;height:14px;fill:none;stroke:var(--t2head);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
 .ci:hover>svg,.ci:focus-visible>svg{opacity:1;transform:none}
 .ci:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 @container (max-width: 1000px){
-  .ci{gap:12px;padding:16px}
+  .ci{gap:12px;padding:16px 10px 16px 16px}
   .cimg{width:48px;height:48px}
   .ci>svg{display:none}
 }
+/* phones: the cards sit one under the other, with their text */
 @container (max-width: 700px){
-  .ci{flex-direction:column;justify-content:flex-start;text-align:center;gap:8px;padding:12px 4px}
-  .cimg{width:40px;height:40px}
+  .cred-row{grid-template-columns:1fr}
+  .cred-row li+li{border-left:0;border-top:1px solid var(--line)}
+  .ci{gap:12px;padding:16px 12px 16px 16px}
+  .cimg{width:48px;height:48px}
   .ctext b{font-size:15px;line-height:20px}
-  .ctext span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .ci>svg{display:none}
 }
 @media (prefers-reduced-motion: reduce){ .ci,.ci>svg{transition:none} }
