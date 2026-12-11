@@ -967,6 +967,8 @@ a.rvp:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 60%,var(--sur
 .ds-faq h2{margin:0 0 24px!important}
 .ds-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4cqi,56px);align-items:center;padding:8px 0 clamp(24px,3cqi,40px)}
 .ds-txt h1{margin:0 0 12px}
+/* with a "Read more" text the picture stays at the top: opening the text must not move it down */
+.ds-hero:has(.ds-more){align-items:start}
 .ds-more{margin-top:16px;font-size:16px;line-height:26px;color:var(--t2ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ds-more p{margin:0 0 12px}
 .ds-more.open{display:block}
@@ -1147,8 +1149,9 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
 .ds-rich ol{list-style:decimal}
 .ds-rich li p{margin:0}
 .ds-rich>:last-child{margin-bottom:0}
-.ds-rich a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .ds-faq .ds-rich ul,.ds-faq .ds-rich ol,.dg-t ul,.dg-t ol{font-size:15px;line-height:24px;color:var(--t2ink)}
 @container (max-width: 640px){ .dg-i summary{padding:14px} .dg-i h3{font-size:16px;line-height:24px} .dg-t{padding:0 14px 16px} }
 .ac-content .ds-rich ul,.ac-content .ds-rich ol{font-size:16px;line-height:26px;color:var(--t2ink)}
-.dg-i h3 a,.ac-content h3 a,.ds-faq summary a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* links in destination and activity texts look like the trip page's: link colour, underlined only on hover */
+.scroller .ds-lead a,.scroller .ds-more a,.scroller .ds-rich a,.scroller .dg-i h3 a,.scroller .ac-content h3 a,.scroller .ds-faq summary a{color:var(--link);text-decoration:none;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
+.scroller .ds-lead a:hover,.scroller .ds-more a:hover,.scroller .ds-rich a:hover,.scroller .dg-i h3 a:hover,.scroller .ac-content h3 a:hover,.scroller .ds-faq summary a:hover{text-decoration:underline}

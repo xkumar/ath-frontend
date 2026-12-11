@@ -1247,8 +1247,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* ---- the form inside the Private trip tab ---- */
 .inq-inline { margin-top:8px;max-width:760px }
-.inq-inline .inq-done { padding:32px 0;align-items:flex-start;text-align:left }
-.inq-inline .inq-done h2 { font:700 24px/32px var(--display);margin:0 }
+/* the thank-you looks like the one on the contact page: a thin border around it, everything centred */
+.inq-inline .inq-done { padding:clamp(40px,6cqi,56px) clamp(20px,3cqi,32px);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface) }
 @container (max-width: 640px) { .inq-inline .tp-form { grid-template-columns:minmax(0,1fr) } .inq-inline .tp-form .inq-f,.inq-inline .tp-form .wide { grid-column:1 / -1 } }
 
 /* placeholders: lighter than typed text and labels, still above 4.5:1 */
@@ -1527,7 +1527,6 @@ main.pg{--ab-half:clamp(32px,4cqi,56px)}
 
 /* the thank-you title of a form is plain text, not a heading: same look as the old h2 */
 .inq-done .inq-dt{margin:0;font:700 24px/32px var(--display);letter-spacing:-.01em;color:inherit;max-width:none}
-.inq-inline .inq-done .inq-dt{color:var(--t2head)}
 
 /* long trip names get a smaller title so they do not take over the top of the page (normal names keep the full size) */
 
