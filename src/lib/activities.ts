@@ -15,8 +15,8 @@ export type ActivityPage = {
   hero: { url: string; alt: string; width: number | null; height: number | null } | null;
   regions: { heading: string; intro: string | null; items: { name: string; slug: string; url: string; intro: string | null; image: string | null; count: number }[] };
   trips: { heading: string; count: number; items: TripCard[] };
-  content: { heading: string; items: { title: string; text: string }[] };
-  faqs: { question: string; answer: string }[];
+  content: { heading: string; items: { title: string; title_html: string; text: string }[] };
+  faqs: { question: string; question_html: string; answer: string }[];
   seo: { title?: string; description?: string; noindex?: boolean };
 };
 

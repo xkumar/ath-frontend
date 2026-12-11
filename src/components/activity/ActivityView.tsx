@@ -83,8 +83,8 @@ export function ActivityView({ a }: { a: ActivityPage }) {
             <div className="ac-cols">
               {a.content.items.map((c) => (
                 <div key={c.title}>
-                  <h3>{c.title}</h3>
-                  <p>{c.text}</p>
+                  <h3 dangerouslySetInnerHTML={{ __html: c.title_html }} />
+                  <div className="ds-rich" dangerouslySetInnerHTML={{ __html: c.text }} />
                 </div>
               ))}
             </div>
@@ -98,10 +98,10 @@ export function ActivityView({ a }: { a: ActivityPage }) {
               {a.faqs.map((f) => (
                 <details className="fq" key={f.question}>
                   <summary>
-                    <span>{f.question}</span>
+                    <span dangerouslySetInnerHTML={{ __html: f.question_html }} />
                     <Icon name="ui-plus" />
                   </summary>
-                  <p>{f.answer}</p>
+                  <div className="ds-rich" dangerouslySetInnerHTML={{ __html: f.answer }} />
                 </details>
               ))}
             </div>

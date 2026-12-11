@@ -39,7 +39,7 @@ export function DestinationView({ d }: { d: DestinationPage }) {
           <div className="ds-txt">
             <h1>{`${d.name} Tours and Travel Packages`}</h1>
             {d.lead ? <p className="ds-lead">{d.lead}</p> : null}
-            <ReadMore paragraphs={d.body} />
+            <ReadMore html={d.body} />
           </div>
           {d.hero ? (
             <div className="ds-img">
@@ -128,14 +128,14 @@ export function DestinationView({ d }: { d: DestinationPage }) {
         {d.guide.items.length ? (
           <section className="tp-sec ds-guide" aria-labelledby="dg-h">
             <h2 id="dg-h">{`${d.name} travel guide`}</h2>
-            {d.guide.intro ? <p className="ds-gl">{d.guide.intro}</p> : null}
+            {d.guide.intro ? <div className="ds-gl ds-rich" dangerouslySetInnerHTML={{ __html: d.guide.intro }} /> : null}
             <ol className="dg-list">
               {d.guide.items.map((g) => (
                 <li className="dg-i" key={g.title}>
                   <span className="dg-ic">{g.icon ? <Icon name={g.icon} /> : null}</span>
                   <div>
-                    <h3>{g.title}</h3>
-                    <p>{g.text}</p>
+                    <h3 dangerouslySetInnerHTML={{ __html: g.title_html }} />
+                    <div className="dg-t ds-rich" dangerouslySetInnerHTML={{ __html: g.text }} />
                   </div>
                 </li>
               ))}
@@ -150,10 +150,10 @@ export function DestinationView({ d }: { d: DestinationPage }) {
               {d.faqs.map((f) => (
                 <details className="fq" key={f.question}>
                   <summary>
-                    <span>{f.question}</span>
+                    <span dangerouslySetInnerHTML={{ __html: f.question_html }} />
                     <Icon name="ui-plus" />
                   </summary>
-                  <p>{f.answer}</p>
+                  <div className="ds-rich" dangerouslySetInnerHTML={{ __html: f.answer }} />
                 </details>
               ))}
             </div>
