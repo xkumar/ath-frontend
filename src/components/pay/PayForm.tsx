@@ -139,7 +139,7 @@ export function PayForm({ config }: { config: PayConfig }) {
             Payment amount (USD)<i aria-hidden="true"> *</i>
           </span>
           <span className="pay-amt">
-            <b aria-hidden="true">$</b>
+            <b aria-hidden="true">USD</b>
             <input type="number" name="amount" inputMode="decimal" min={minAmount} max={maxAmount} step="0.01" placeholder="0.00" aria-required="true" aria-invalid={bad("amount")} value={v.amount} onChange={(e) => set("amount", e.target.value)} />
           </span>
           {fe("amount")}

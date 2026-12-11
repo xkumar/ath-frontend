@@ -567,8 +567,9 @@ a.ac-chip{text-decoration:none}
 .pay-wrap{max-width:640px;padding-bottom:clamp(32px,5cqi,64px)}
 .pay-form .tp-form{padding:clamp(18px,3cqi,28px);border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .pay-amt{position:relative;display:block}
-.pay-amt b{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:600 16px/1 var(--body);color:var(--muted)}
-.pay-amt input{padding-left:32px!important}
+.pay-amt b{position:absolute;left:1px;top:1px;bottom:1px;display:flex;align-items:center;padding:0 12px;border-radius:7px 0 0 7px;background:var(--chip);font:600 16px/1 var(--body);color:var(--muted);pointer-events:none}
+.pay-amt:focus-within b{left:2px;top:2px;bottom:2px;border-radius:6px 0 0 6px}   /* the border is thicker while typing */
+.pay-amt input{padding-left:72px!important}
 .pay-sum div{display:flex;justify-content:space-between;gap:12px}
 .pay-sum dt{color:var(--muted)}
 .pay-sum dd{margin:0;font-weight:600}
@@ -581,7 +582,7 @@ a.ac-chip{text-decoration:none}
 .pay-amt input{width:100%;box-sizing:border-box}
 .pay-form .tp-btn svg,.pay-note svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pay-note svg{stroke:var(--ok)}
-.pay-amt input{height:48px;padding:0 14px 0 32px;border:0;border-radius:12px;color:var(--ink);font:500 16px/24px var(--body);outline:0;-moz-appearance:textfield}
+.pay-amt input{height:48px;padding:0 14px 0 72px;border:0;border-radius:12px;color:var(--ink);font:500 16px/24px var(--body);outline:0;-moz-appearance:textfield}
 .pay-amt input::-webkit-outer-spin-button,.pay-amt input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .wr-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4cqi,56px);align-items:center;padding:8px 0 clamp(24px,3cqi,40px)}
 .wr-hero h1{margin:0 0 14px;font-size:clamp(36px,4.6cqi,60px);line-height:1.06;letter-spacing:-.03em}
