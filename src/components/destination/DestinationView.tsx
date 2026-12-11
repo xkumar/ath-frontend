@@ -129,17 +129,17 @@ export function DestinationView({ d }: { d: DestinationPage }) {
           <section className="tp-sec ds-guide" aria-labelledby="dg-h">
             <h2 id="dg-h">{`${d.name} travel guide`}</h2>
             {d.guide.intro ? <div className="ds-gl ds-rich" dangerouslySetInnerHTML={{ __html: d.guide.intro }} /> : null}
-            <ol className="dg-list">
+            <div className="dg-list">
               {d.guide.items.map((g) => (
-                <li className="dg-i" key={g.title}>
-                  <span className="dg-ic">{g.icon ? <Icon name={g.icon} /> : null}</span>
-                  <div>
+                <details className="dg-i" key={g.title}>
+                  <summary>
+                    <span className="dg-ic">{g.icon ? <Icon name={g.icon} /> : null}</span>
                     <h3 dangerouslySetInnerHTML={{ __html: g.title_html }} />
-                    <div className="dg-t ds-rich" dangerouslySetInnerHTML={{ __html: g.text }} />
-                  </div>
-                </li>
+                  </summary>
+                  <div className="dg-t ds-rich" dangerouslySetInnerHTML={{ __html: g.text }} />
+                </details>
               ))}
-            </ol>
+            </div>
           </section>
         ) : null}
 

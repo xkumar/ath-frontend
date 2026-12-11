@@ -947,13 +947,17 @@ a.rvp:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 60%,var(--sur
 @container (max-width: 1000px){ .ds-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @container (max-width: 640px){ .ds-grid{grid-template-columns:1fr} }
 .ds-gl{margin:-4px 0 20px;color:var(--muted);font-size:16px;line-height:24px}
-.dg-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.dg-i{display:flex;gap:14px;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.dg-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--t2head)}
+/* travel guide: one topic per row, opened by clicking it */
+.dg-list{display:flex;flex-direction:column;gap:clamp(12px,1.8cqi,24px)}
+.dg-i{border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--chip) 50%,var(--card))}
+.dg-i summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:8px}
+.dg-i summary::-webkit-details-marker{display:none}
+.dg-i summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dg-ic{flex:none;width:24px;height:24px;display:grid;place-items:center;color:var(--t2head)}
 .dg-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.dg-i h3{margin:2px 0 6px;font:600 16px/24px var(--body);color:var(--t2head)}
-.dg-i p{margin:0;font-size:15px;line-height:24px;color:var(--t2ink)}
-.ds-faq{max-width:860px}
+.dg-i h3{margin:0;font:600 18px/28px var(--body);color:var(--t2head)}
+.dg-t{padding:0 20px 20px 54px;font-size:16px;line-height:24px;color:var(--t2ink)}
+.ds-guide,.ds-faq{max-width:860px}
 .tp-sec.ds-feat,.tp-sec.ds-rvs{padding-top:clamp(20px,2.4cqi,32px)}
 .ds-act .ds-ah{margin-bottom:24px}
 .ds-ah h2,.ds-rvs .tp-sh h2,.ds-guide h2{margin:0 0 4px!important}
@@ -961,9 +965,6 @@ a.rvp:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 60%,var(--sur
 .ds-rvs .tp-ptxt{margin:0 0 24px}
 .ds-guide .ds-gl{margin:0 0 24px}
 .ds-faq h2{margin:0 0 24px!important}
-.dg-list{gap:clamp(16px,2cqi,24px)}
-@container (max-width: 1000px){ .dg-list{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@container (max-width: 640px){ .dg-list{grid-template-columns:1fr} }
 .ds-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4cqi,56px);align-items:center;padding:8px 0 clamp(24px,3cqi,40px)}
 .ds-txt h1{margin:0 0 12px}
 .ds-more{margin-top:16px;font-size:16px;line-height:26px;color:var(--t2ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1148,6 +1149,6 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
 .ds-rich>:last-child{margin-bottom:0}
 .ds-rich a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .ds-faq .ds-rich ul,.ds-faq .ds-rich ol,.dg-t ul,.dg-t ol{font-size:15px;line-height:24px;color:var(--t2ink)}
-.dg-i>div{min-width:0}
+@container (max-width: 640px){ .dg-i summary{padding:14px} .dg-i h3{font-size:16px;line-height:24px} .dg-t{padding:0 14px 16px} }
 .ac-content .ds-rich ul,.ac-content .ds-rich ol{font-size:16px;line-height:26px;color:var(--t2ink)}
 .dg-i h3 a,.ac-content h3 a,.ds-faq summary a{color:inherit;text-decoration:underline;text-underline-offset:3px}
