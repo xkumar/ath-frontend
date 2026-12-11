@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "@/components/site/Link";
 import { TripGrid } from "@/components/activity/TripGrid";
 import { ReadMore } from "@/components/destination/ReadMore";
+import { inlineHtml } from "@/lib/inlineHtml";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import type { ActivityPage } from "@/lib/activities";
@@ -83,7 +84,7 @@ export function ActivityView({ a }: { a: ActivityPage }) {
             <div className="ac-cols">
               {a.content.items.map((c) => (
                 <div key={c.title}>
-                  <h3 dangerouslySetInnerHTML={{ __html: c.title_html }} />
+                  <h3 dangerouslySetInnerHTML={inlineHtml(c.title_html, c.title)} />
                   <div className="ds-rich" dangerouslySetInnerHTML={{ __html: c.text }} />
                 </div>
               ))}
@@ -98,7 +99,7 @@ export function ActivityView({ a }: { a: ActivityPage }) {
               {a.faqs.map((f) => (
                 <details className="fq" key={f.question}>
                   <summary>
-                    <span dangerouslySetInnerHTML={{ __html: f.question_html }} />
+                    <span dangerouslySetInnerHTML={inlineHtml(f.question_html, f.question)} />
                     <Icon name="ui-plus" />
                   </summary>
                   <div className="ds-rich" dangerouslySetInnerHTML={{ __html: f.answer }} />

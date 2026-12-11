@@ -6,6 +6,7 @@ import { TripCardView } from "@/components/home/TripCard";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { ScrollRow } from "@/components/trip/ScrollRow";
 import { ReadMore } from "@/components/destination/ReadMore";
+import { inlineHtml } from "@/lib/inlineHtml";
 import { JsonLd } from "@/components/JsonLd";
 import type { TripCard } from "@/lib/home";
 import type { DestinationPage } from "@/lib/destinations";
@@ -134,7 +135,7 @@ export function DestinationView({ d }: { d: DestinationPage }) {
                 <details className="dg-i" key={g.title}>
                   <summary>
                     <span className="dg-ic">{g.icon ? <Icon name={g.icon} /> : null}</span>
-                    <h3 dangerouslySetInnerHTML={{ __html: g.title_html }} />
+                    <h3 dangerouslySetInnerHTML={inlineHtml(g.title_html, g.title)} />
                   </summary>
                   <div className="dg-t ds-rich" dangerouslySetInnerHTML={{ __html: g.text }} />
                 </details>
@@ -150,7 +151,7 @@ export function DestinationView({ d }: { d: DestinationPage }) {
               {d.faqs.map((f) => (
                 <details className="fq" key={f.question}>
                   <summary>
-                    <span dangerouslySetInnerHTML={{ __html: f.question_html }} />
+                    <span dangerouslySetInnerHTML={inlineHtml(f.question_html, f.question)} />
                     <Icon name="ui-plus" />
                   </summary>
                   <div className="ds-rich" dangerouslySetInnerHTML={{ __html: f.answer }} />
