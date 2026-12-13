@@ -1537,7 +1537,13 @@ main.pg{--ab-half:clamp(32px,4cqi,56px)}
 .trust{display:flex;justify-content:center;gap:clamp(16px,3.5cqi,56px)}
 .trust li{flex:0 1 auto}
 @container (max-width: 800px){
-  .trust{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:0 clamp(16px,6cqi,40px)}
+  .trust{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:0 max(32px,min(100cqi - 300px,max(64px,12cqi)))}
+  .trust li{padding-inline:0}
+}
+/* desktop only: the trust bar's icons are 8px bigger than on tablets and phones, and sit 8px closer to their text */
+@container (min-width: 801px){
+  .trust .ti{width:calc(clamp(28px,2.6cqi,32px) + 8px);height:calc(clamp(28px,2.6cqi,32px) + 8px)}
+  .trust li{gap:max(4px,calc(clamp(8px,1.2cqi,16px) - 8px))}
 }
 
 /* about text: written in the admin editor (plain headings, lists and links), styled like the mockup */
