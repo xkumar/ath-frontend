@@ -1155,3 +1155,16 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
 /* links in destination and activity texts look like the trip page's: link colour, underlined only on hover */
 .scroller .ds-lead a,.scroller .ds-more a,.scroller .ds-rich a,.scroller .dg-i h3 a,.scroller .ac-content h3 a,.scroller .ds-faq summary a{color:var(--link);text-decoration:none;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
 .scroller .ds-lead a:hover,.scroller .ds-more a:hover,.scroller .ds-rich a:hover,.scroller .dg-i h3 a:hover,.scroller .ac-content h3 a:hover,.scroller .ds-faq summary a:hover{text-decoration:underline}
+
+/* payment result page: one fixed-height frame for the skeleton and every answer, so the page does not shift */
+.rs-wrap{max-width:560px;margin:0 auto;padding:64px 16px}
+.rs-card{background:var(--chip,#f4f4f2);border-radius:20px;padding:32px;text-align:center;min-height:320px;display:flex;flex-direction:column;align-items:center}
+.rs-h{font:700 24px/32px var(--body);margin:0 0 12px}
+.rs-p{margin:0 0 20px}
+.rs-amt{margin:0 0 20px;font:600 15px/24px var(--body)}
+.rs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+.rs-sk{display:block;border-radius:8px;background:linear-gradient(100deg,var(--line) 30%,var(--chip-h,#E6E3D8) 50%,var(--line) 70%) 0 0/220% 100%;animation:ath-skel 1.5s ease-in-out infinite}
+.rs-sk-t{width:60%;height:32px;margin-bottom:16px}
+.rs-sk-p{width:100%;height:20px;margin-bottom:10px}
+.rs-sk-p2{width:75%;margin-bottom:28px}
+.rs-sk-b{width:200px;max-width:100%;height:48px;border-radius:999px}

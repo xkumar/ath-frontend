@@ -75,5 +75,5 @@ export type Trip = {
   why_book: { title: string; points: string[]; note: string | null } | null;
   related: import("@/lib/home").TripCard[];
   show_pdf?: boolean;
-  seo: { title?: string; description?: string; review_count?: number | string | null; rating_value?: number | string | null } | null;
+  seo: { title?: string; description?: string; noindex?: boolean; review_count?: number | string | null; rating_value?: number | string | null } | null;
 };

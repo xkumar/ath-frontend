@@ -3,6 +3,7 @@
 import Link from "@/components/site/Link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ResultShell, ResultSkeleton } from "./ResultShell";
 
 type Result = {
   payment: "initiated" | "authorised" | "captured" | "failed" | "refunded";
@@ -77,25 +78,24 @@ export default function ResultClient() {
     body = "The bank has not confirmed your payment yet. If you were charged, you will get a receipt by email as soon as it arrives. You do not need to pay again.";
   }
 
+  // the first answer has not come yet: grey bars in the same frame, so the card does not change size when it arrives
+  if (ref && !lost && !r) return <ResultSkeleton />;
+
   return (
-    <main className="tp" id="top">
-      <div className="tp-wrap" style={{ maxWidth: 560, margin: "0 auto", padding: "64px 16px" }}>
-        <div style={{ background: "var(--chip, #f4f4f2)", borderRadius: 20, padding: 32, textAlign: "center" }} role="status" aria-live="polite">
-          <h1 style={{ font: "700 24px/32px var(--body, Inter, sans-serif)", margin: "0 0 12px" }}>{title}</h1>
-          <p className="tp-ptxt" style={{ margin: "0 0 20px" }}>{body}</p>
-          {r?.payment === "captured" && (
-            <p style={{ margin: "0 0 20px", font: "600 15px/24px var(--body, Inter, sans-serif)" }}>
-              {custom ? "Payment" : "Deposit"} &middot; {usd(r.paid_cents)} paid
-            </p>
-          )}
-          {tone !== "wait" && (
-            <Link className="tp-btn gold" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48 }} href={custom && tone === "bad" ? "/pay/" : tripHref}>
-              {custom ? (tone === "ok" ? "Back to the home page" : "Try again") : "Back to the trip"}
-            </Link>
-          )}
-        </div>
-      </div>
-    </main>
+    <ResultShell>
+      <h1 className="rs-h">{title}</h1>
+      <p className="tp-ptxt rs-p">{body}</p>
+      {r?.payment === "captured" && (
+        <p className="rs-amt">
+          {custom ? "Payment" : "Deposit"} &middot; {usd(r.paid_cents)} paid
+        </p>
+      )}
+      {tone !== "wait" && (
+        <Link className="tp-btn gold rs-btn" href={custom && tone === "bad" ? "/pay/" : tripHref}>
+          {custom ? (tone === "ok" ? "Back to the home page" : "Try again") : "Back to the trip"}
+        </Link>
+      )}
+    </ResultShell>
   );
 }
 

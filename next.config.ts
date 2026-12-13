@@ -40,6 +40,21 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true }];
   },
+  // basic protection on every answer: no guessing of file types, no framing by other sites, and no more of the address than needed is passed on
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
+  poweredByHeader: false,
   trailingSlash: true,
   cacheComponents: true,
   // How long the data behind a page is kept (every "use cache" in src/lib uses this): after a minute the next visitor still gets the stored
