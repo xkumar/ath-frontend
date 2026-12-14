@@ -1262,6 +1262,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .inq-ui .tp-form input[type=date]::-webkit-calendar-picker-indicator { width:24px;height:24px;padding:4px;margin-right:-4px;cursor:pointer;border-radius:8px }
 .inq-ui .tp-form input[type=date]::-webkit-calendar-picker-indicator:hover { background:var(--line) }
 
+/* phones and tablets draw their own arrow or calendar mark on a date field, at odd heights: ours replaces it, placed like the one of the dropdowns */
+@media (pointer: coarse) {
+  .inq-ui .tp-form input[type=date] { appearance:none;-webkit-appearance:none;display:block;min-width:0;line-height:44px;padding:0 44px 0 14px;text-align:left;
+    background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 18px }
+  .inq-ui .tp-form input[type=date]::-webkit-date-and-time-value { margin:0;min-height:44px;line-height:44px;text-align:left }
+  /* the browser's own mark is kept, unseen, over ours, so a tap on the chevron still opens the calendar */
+  .inq-ui .tp-form input[type=date]::-webkit-calendar-picker-indicator { opacity:0;margin-right:-34px;width:32px;height:32px }
+}
+
 /* header location list: the email is a link */
 .pop footer a { color:inherit;text-decoration:underline;text-underline-offset:3px }
 .pop footer a:hover { color:var(--mink) }
