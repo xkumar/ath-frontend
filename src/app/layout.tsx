@@ -11,6 +11,7 @@ import { IconProvider } from "@/icons/Icon";
 import { getIcons } from "@/lib/icons";
 import { getContacts } from "@/lib/site";
 import { ChatWidget } from "@/components/ChatWidget";
+import { GoogleTag } from "@/components/GoogleTag";
 import { JsonLd } from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: `window.__API=${JSON.stringify(process.env.NEXT_PUBLIC_API_DIRECT === "1" ? (process.env.NEXT_PUBLIC_API_URL ?? "") : "")}` }} />
         </IconProvider>
         <ChatWidget />
+        <GoogleTag id={contacts.gtmId} />
         {/* the address of a page not built ahead is only known in the browser, hence the Suspense */}
         <Suspense fallback={null}>
           <AdminBar />

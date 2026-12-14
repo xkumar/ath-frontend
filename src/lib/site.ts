@@ -30,7 +30,7 @@ export type FooterData = SiteFooter & {
 };
 
 /** The contacts and footer texts of Site settings: the Ace Experts in the order they are saved, the sales email, the newsletter text and the associated logos. Empty if the API is down. */
-export async function getContacts(): Promise<{ experts: Expert[]; email: string | null; footer: FooterData | null; offer: Offer | null; seo: SiteSeo | null; logo: { url: string } | null; reviewLinks: Record<string, string> }> {
+export async function getContacts(): Promise<{ experts: Expert[]; email: string | null; footer: FooterData | null; offer: Offer | null; seo: SiteSeo | null; logo: { url: string } | null; reviewLinks: Record<string, string>; gtmId?: string | null }> {
   "use cache";
   cacheLife("content");
   cacheTag("content", "site");
@@ -39,7 +39,7 @@ export async function getContacts(): Promise<{ experts: Expert[]; email: string 
     if (!res.ok) return { experts: [], email: null, footer: null, offer: null, seo: null, logo: null, reviewLinks: {} };
     const d = (await res.json()).data;
     const reviewLinks = Object.fromEntries(Object.entries((d.reviews ?? {}) as Record<string, { url?: string | null }>).filter(([, v]) => v?.url).map(([k, v]) => [k, v.url as string]));
-    return { seo: (d.seo as SiteSeo | null) ?? null, logo: d.logo ? { url: d.logo.url as string } : null, reviewLinks, offer: (d.offer as Offer | null) ?? null, experts: (d.experts as Expert[]).filter((e) => e.phone), email: d.head_office?.email || null, footer: d.footer ? ({ ...d.footer, experts: d.experts, head_office: d.head_office, sos: d.sos, recommended: d.recommended, social: d.social, award: d.award, co2: d.co2 } as FooterData) : null };
+    return { gtmId: (d.gtm_id as string | null) ?? null, seo: (d.seo as SiteSeo | null) ?? null, logo: d.logo ? { url: d.logo.url as string } : null, reviewLinks, offer: (d.offer as Offer | null) ?? null, experts: (d.experts as Expert[]).filter((e) => e.phone), email: d.head_office?.email || null, footer: d.footer ? ({ ...d.footer, experts: d.experts, head_office: d.head_office, sos: d.sos, recommended: d.recommended, social: d.social, award: d.award, co2: d.co2 } as FooterData) : null };
   } catch {
     return { experts: [], email: null, footer: null, offer: null, seo: null, logo: null, reviewLinks: {} };
   }
