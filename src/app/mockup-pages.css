@@ -377,6 +377,7 @@ a.ac-chip{text-decoration:none}
 .ab-sec h2{font-size:clamp(26px,2.8cqi,36px);line-height:1.2;letter-spacing:-.02em;margin:6px 0 12px}
 .ab-sh{max-width:720px;margin-bottom:clamp(24px,3cqi,40px)}
 .ab-sh p:not(.bp-cat){margin:0;font-size:17px;line-height:28px;color:var(--t2ink)}
+.ab-sh .ds-all{margin-top:16px}
 .ab-ci{display:block;width:56px;height:56px;flex:none}
 .ab-ci svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(20,16,0,.12))}
 
@@ -1159,7 +1160,7 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
 /* payment result page: one fixed-height frame for the skeleton and every answer, so the page does not shift */
 .rs-wrap{max-width:560px;margin:0 auto;padding:64px 16px}
 .rs-card{background:var(--chip,#f4f4f2);border-radius:20px;padding:32px;text-align:center;min-height:320px;display:flex;flex-direction:column;align-items:center}
-.rs-h{font:700 24px/32px var(--body);margin:0 0 12px}
+.rs-card .rs-h{font:700 24px/32px var(--body);letter-spacing:-.01em;margin:0 0 12px}
 .rs-p{margin:0 0 20px}
 .rs-amt{margin:0 0 20px;font:600 15px/24px var(--body)}
 .rs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px}

@@ -1,0 +1,123 @@
+/* Ad landing page (template "ad-landing"), designed in docs/mockups/ebc-trek-ad.html. Every class starts with "ad-". */
+
+/* the page has its own header and footer: the site's offer bar, header, footer and chat bubble are not shown with it */
+body:has(.adl) .offer,
+body:has(.adl) .hdr,
+body:has(.adl) .drawer,
+body:has(.adl) footer:not(.ad-ft),
+body:has(.adl) #chatbase-bubble-button,
+body:has(.adl) #chatbase-bubble-window,
+body:has(.adl) #chatbase-message-bubbles { display: none !important; }
+
+.adl{--ad-black:#0D0D0D;--ad-ink:#2E2E2A;--ad-head:#262622;--ad-muted:#5E5A4D;--ad-line:#E2DED2;--ad-chip:#F4F3EF;background:#fff;color:var(--ad-ink);font:400 16px/24px var(--body)}
+.adl h1,.adl h2,.adl h3{margin:0;color:var(--ad-head);letter-spacing:-.015em;text-wrap:balance}
+.adl a{color:inherit}
+.adl svg{display:block}
+.ad-wrap{width:min(1120px,100% - 32px);margin:0 auto}
+.ad-ico{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+.ad-hd{background:var(--ad-black);color:#fff}
+.ad-hd .ad-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px}
+.ad-hd img{height:56px;width:auto;display:block}
+.ad-hd nav{display:flex;gap:32px}
+.ad-hd nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.ad-hd nav a:hover{color:var(--gold)}
+.adl .ad-call{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700}
+.ad-call i{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center}
+.ad-call svg{width:20px;height:20px}
+
+.ad-band{background:var(--ad-black);color:#fff;border-top:1px solid rgba(255,255,255,.12);padding:24px 0 96px}
+.ad-band.ad-nochat{padding-bottom:24px}
+.ad-band .ad-wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.adl .ad-band h1{color:#fff;font-size:clamp(24px,3.4vw,40px);line-height:1.2}
+.ad-facts{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:rgba(255,255,255,.85)}
+.ad-facts li{display:flex;align-items:center;gap:8px}
+.ad-facts svg{width:20px;height:20px;color:var(--gold)}
+.ad-price{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ad-price p{margin:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:14px;line-height:36px;color:rgba(255,255,255,.75)}
+.ad-price b{font-size:28px;color:var(--gold)}
+.adl .ad-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:24px;background:var(--gold);color:var(--gold-ink);font:600 14px/1 var(--body);text-decoration:none;border:0;cursor:pointer}
+.adl .ad-btn:hover{filter:brightness(1.07)}
+
+.ad-chat{margin:-72px auto 0;width:min(880px,100% - 32px);background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--ad-line),0 24px 60px -24px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;height:560px;position:relative}
+.ad-chat-hd{display:flex;align-items:center;gap:12px;height:64px;flex:none;padding:0 20px;border-bottom:1px solid var(--ad-line)}
+.ad-av{width:32px;height:32px;border-radius:50%;background:var(--ad-black);display:grid;place-items:center;overflow:hidden;flex:none}
+.ad-av img{width:26px;display:block}
+.ad-chat-hd b{font-size:15px;font-weight:600}
+.ad-status{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ad-muted)}
+.ad-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#1F9D55}
+.ad-menu{margin-left:auto;position:relative}
+.ad-menu summary{list-style:none;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ad-muted)}
+.ad-menu summary::-webkit-details-marker{display:none}
+.ad-menu summary:hover,.ad-menu[open] summary{background:#f1efe8}
+.ad-menu div{position:absolute;right:0;top:40px;z-index:3;background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--ad-line),0 12px 32px -12px rgba(0,0,0,.3);padding:6px;white-space:nowrap}
+.ad-menu button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;color:inherit}
+.ad-menu button:hover{background:#f1efe8}
+/* The widget keeps wheel and swipe scrolling to itself. This clear layer over its messages lets the page scroll instead,
+   until the visitor clicks into the chat. */
+.ad-shield{position:absolute;left:0;right:0;top:64px;bottom:150px;z-index:2}
+.ad-skel{position:absolute;left:0;right:0;top:64px;bottom:0;display:flex;flex-direction:column;padding:20px 16px 18px;transition:opacity .2s}
+.ad-skel.off{opacity:0;visibility:hidden}
+.ad-skel i{display:block;flex:none;border-radius:999px;background:#F1EFE8;animation:ad-pulse 1.4s ease-in-out infinite}
+.ad-skel .ad-sk-hello{width:min(440px,85%);height:48px;border-radius:20px}
+.ad-skel div{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.ad-skel .ad-sk-q{height:40px;max-width:100%;font-size:14px}
+.ad-skel .ad-sk-input{height:50px;margin-top:40px}
+.ad-skel .ad-sk-note{width:min(420px,80%);height:10px;margin:22px auto 0}
+@keyframes ad-pulse{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.ad-skel i{animation:none}}
+.ad-chat iframe{position:relative;flex:1;width:100%;min-height:0;border:0;display:block;opacity:0;transition:opacity .2s}
+.ad-chat iframe.on{opacity:1}
+.ad-legal{text-align:center;font-size:clamp(9px,3vw,14px);white-space:nowrap;margin:16px auto 0;padding:0 8px}
+.ad-legal p{margin:0}
+.ad-legal a{font-weight:600;text-decoration:none}
+.ad-legal a:hover{text-decoration:underline}
+
+.ad-sec{padding:clamp(40px,6vw,72px) 0}
+.ad-rv{background:var(--ad-chip)}
+.ad-rank{text-align:center;margin-bottom:28px}
+.ad-rank img{height:36px;width:auto;max-width:240px;margin:0 auto 4px;display:block}
+.ad-rank p{margin:4px 0 0;font-size:15px;color:var(--ad-muted)}
+.ad-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.ad-card{flex:0 1 calc((100% - 40px) / 3);background:#fff;border-radius:20px;padding:24px;box-shadow:inset 0 0 0 1px var(--ad-line);display:flex;flex-direction:column;gap:12px}
+.ad-who{display:flex;align-items:center;gap:12px}
+.ad-who i{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.ad-stars{color:var(--gold);letter-spacing:2px;font-size:16px;line-height:18px}
+.adl .ad-card h3{font-size:17px;line-height:24px}
+.ad-card p{margin:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ad-card small{margin-top:auto;font-size:12px;color:var(--ad-muted)}
+.ad-more{text-align:center;margin:24px 0 0}
+.adl .ad-more a{font-weight:600;text-decoration:none}
+.adl .ad-more a:hover{text-decoration:underline}
+
+.adl .ad-ft{background:var(--ad-black);color:#d8d8d2;text-align:center;padding:32px 16px;font-size:14px}
+.ad-ft nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-bottom:16px}
+.ad-ft a{text-decoration:none}
+.ad-ft a:hover{color:var(--gold)}
+.ad-ft p{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
+
+.ad-dock{display:none}
+
+@media (max-width:860px){
+  .ad-card{flex-basis:100%}
+  .ad-hd nav{display:none}
+}
+@media (max-width:640px){
+  .ad-hd .ad-wrap{min-height:64px}
+  .ad-hd img{height:44px}
+  .ad-call span{display:none}
+  .ad-band{padding:20px 0 88px}
+  .adl .ad-band h1{font-size:22px}
+  .ad-facts{margin-top:8px;gap:4px 16px;font-size:13px;line-height:20px}
+  .ad-facts svg{width:16px;height:16px}
+  .ad-price b{font-size:22px}
+  .adl.ad-hasbar .ad-price .ad-btn{height:40px}
+  .ad-chat-hd{padding:0 16px}
+  .ad-chat{height:570px;width:calc(100% - 16px)}
+  .adl.ad-hasbar{padding-bottom:52px}
+  .ad-dock{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:8px 16px;background:#fff;box-shadow:0 -1px 0 var(--ad-line);z-index:5}
+  .adl .ad-dock a{flex:1;height:36px;border-radius:18px;font-size:13px;gap:8px}
+  .ad-dock svg{width:16px;height:16px;flex:none}
+  .ad-dock .ad-wa{fill:currentColor}
+  .adl .ad-dock .ad-line{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ad-black);color:var(--ad-black)}
+}

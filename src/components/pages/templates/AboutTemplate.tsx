@@ -24,7 +24,7 @@ type C = {
   people_kicker: string; people_heading: string; people_text?: string; people_button_label: string; people_button_url?: string; founder?: string;
   cta_show?: boolean; cta_title: string; cta_text: string; cta_primary_label: string; cta_primary_url: string; cta_secondary_label: string; cta_secondary_url: string;
 };
-type Data = { reviews: { name: string; country: string | null; rating: number; title: string | null; body: string; source: string }[]; video: { code: string; thumb: Img } | null; story_image: Img; give_image: Img; people_image: Img ; award_images?: { image: Img }[] ; why: { eyebrow: string; heading: string; intro: string | null; points: (Item & { icon?: string | null })[] } | null };
+type Data = { reviews: { name: string; country: string | null; rating: number; title: string | null; body: string; source: string }[]; video: { code: string; thumb: Img } | null; story_image: Img; give_image: Img; people_image: Img ; award_images?: { image: Img }[] ; why: { eyebrow: string; heading: string; intro: string | null; points: (Item & { icon?: string | null })[]; link_label: string | null; link_url: string | null } | null };
 
 /** Colourful illustrated icons, in the order of the items (more items than icons start over). */
 const VALUE_ICONS = ["smile", "leaf", "bulb", "people", "glass"];
@@ -166,6 +166,12 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                 <p className="bp-cat">{d.why.eyebrow}</p>
                 <h2 id="ab-wy-h">{d.why.heading}</h2>
                 {d.why.intro ? <p>{d.why.intro}</p> : null}
+                {d.why.link_label && d.why.link_url ? (
+                  <a className="ds-all" href={d.why.link_url} target="_blank" rel="noopener">
+                    {d.why.link_label}
+                    <Icon name="ui-arrow-right" />
+                  </a>
+                ) : null}
               </div>
               <ul className="wy-grid">
                 {why.map((w, i) => (

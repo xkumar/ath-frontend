@@ -8,6 +8,7 @@ export function ChatWidget() {
   return (
     <Script id="chatbase-init" strategy="lazyOnload">{`
 (function(){
+  if(document.querySelector(".adl"))return; // the ad landing page has the chat built in
   if(!window.chatbase||window.chatbase("getState")!=="initialized"){
     window.chatbase=(...args)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(args)};
     window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}});

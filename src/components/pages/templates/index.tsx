@@ -18,6 +18,7 @@ import { AwardsTemplate } from "@/components/pages/templates/AwardsTemplate";
 import { BookWithConfidenceTemplate } from "@/components/pages/templates/BookWithConfidenceTemplate";
 import { VideoReviewsTemplate } from "@/components/pages/templates/VideoReviewsTemplate";
 import { FindTripsTemplate } from "@/components/pages/templates/FindTripsTemplate";
+import { AdLandingTemplate } from "@/components/pages/templates/AdLandingTemplate";
 import type { CmsPage } from "@/lib/pages";
 
 /** One React layout per page template; the keys match backend/app/Support/PageTemplates/PageTemplates.php. */
@@ -42,4 +43,5 @@ export const TEMPLATES: Record<string, ComponentType<{ page: CmsPage<any, any> }
   reviews: ReviewsTemplate,
   newsletter: NewsletterTemplate,
   "find-trips": FindTripsTemplate,
+  "ad-landing": AdLandingTemplate,
 };

@@ -16,13 +16,13 @@ export function SearchSelect({ options, value, onChange, placeholder, searchPlac
   const list = useRef<HTMLUListElement>(null);
   const listId = useId();
 
-  // the pinned option (e.g. "Other") stays last and is always reachable, even when the search finds nothing
-  const all = useMemo(() => (pinned ? [...options, pinned] : options), [options, pinned]);
+  // the pinned option (e.g. "Other") stays first and is always reachable, even when the search finds nothing
+  const all = useMemo(() => (pinned ? [pinned, ...options] : options), [options, pinned]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return all;
     const hits = options.filter((o) => o.label.toLowerCase().includes(q));
-    return pinned ? [...hits, pinned] : hits;
+    return pinned ? [pinned, ...hits] : hits;
   }, [query, options, pinned, all]);
   const current = all.find((o) => o.value === value);
 
@@ -88,7 +88,9 @@ export function SearchSelect({ options, value, onChange, placeholder, searchPlac
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            setActive(0);
+            // Enter picks what was searched for: the first match, not the pinned option above it
+            const q = e.target.value.trim().toLowerCase();
+            setActive(pinned && q && options.some((o) => o.label.toLowerCase().includes(q)) ? 1 : 0);
           }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
