@@ -21,7 +21,10 @@ export const newTabLinks = (h: string) =>
   h.replace(/<a\s([^>]*?)>/gi, (tag, attrs: string) => {
     const href = /href\s*=\s*["']([^"']*)["']/i.exec(attrs)?.[1] ?? "";
     if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href) || /\btarget\s*=/i.test(attrs)) return tag;
-    return `<a ${attrs} target="_blank" rel="noopener">`;
+    // a link marked "No follow" in the editor keeps that next to "noopener"
+    const rel = /\brel\s*=\s*["']([^"']*)["']/i.exec(attrs)?.[1] ?? "";
+    const rest = attrs.replace(/\brel\s*=\s*["'][^"']*["']/i, "").trim();
+    return `<a ${rest} target="_blank" rel="${/\bnofollow\b/i.test(rel) ? "noopener nofollow" : "noopener"}">`;
   });
 
 /** The WeTravel checkout link of a departure (HBL trips read the dates from the same link shape). Built here, not sent for every departure. */
