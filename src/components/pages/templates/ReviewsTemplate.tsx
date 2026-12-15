@@ -21,7 +21,7 @@ type C = {
   cta_secondary_label: string;
   cta_secondary_url?: string;
 };
-type D = { sites: Site[]; count: string; reviews: Rv[]; texts: { lead: string | null; summary_title: string | null }; tripadvisor_url: string | null; google_url: string | null };
+type D = { sites: Site[]; total: string; reviews: Rv[]; texts: { lead: string | null; summary_title: string | null }; tripadvisor_url: string | null; google_url: string | null };
 
 const LOGO: Record<string, string> = { tripadvisor: "/m/logos/tripadvisor-mark.svg", google: "/m/logos/google-mark.svg", trustpilot: "/m/logos/trustpilot-mark.svg", exped: "/m/footer/exped-mark.png" };
 
