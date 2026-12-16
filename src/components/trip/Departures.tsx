@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useBooking } from "@/components/booking/BookingModal";
+import { HbCalendar } from "@/components/booking/HbCalendar";
 import { useViewer } from "@/components/ui/Viewer";
 import { useWeTravel } from "@/components/ui/WeTravelPopup";
 import { prefersCalm } from "@/lib/scroll";
@@ -28,12 +29,58 @@ function Status({ d }: { d: Dep }) {
   );
 }
 
-/** "Private trip" tab: the intro text and the request form (managed in the admin under Forms). */
+/** The private trip start dates ("Show dates" in the admin): pick a month, then a date, then book it with our own booking form. */
+function PrivateDates({ t }: { t: Trip }) {
+  const booking = useBooking();
+  const deps = t.private_departures ?? [];
+  const av = Object.fromEntries(deps.map((d) => [d.start, { st: d.status === "sold_out" ? "full" : (LEGACY_STATUS[d.status] ?? "open"), end: fmt(d.end) }]));
+  // the calendar opens on the month of the first date
+  const [month, setMonth] = useState(() => ({ y: Number(deps[0]?.start.slice(0, 4)), m: Number(deps[0]?.start.slice(5, 7)) - 1 }));
+  const [date, setDate] = useState("");
+  const sel = deps.find((d) => d.start === date);
+  const own = t.private_price;
+  const grouped = own ? own.group : t.price.group_pricing;
+  const from = own ? own.from : grouped ? t.price.from : (sel?.price ?? t.price.from);
+  return (
+    <div className="tp-pd">
+      <HbCalendar av={av} date={date} month={month} onMonth={setMonth} onPick={setDate} limitedKey={false} months={2} />
+      <div className="tp-pd-s" aria-live="polite">
+        {sel ? (
+          <>
+            <div>
+              <b>
+                {fmt(sel.start)} to {fmt(sel.end)}
+              </b>
+              {from !== null ? <span>{`${grouped ? "From " : ""}USD ${num(from)} per person`}</span> : null}
+            </div>
+            {from !== null ? (
+              <button type="button" className="tp-bk" onClick={() => booking.open(sel.id)}>
+                Book now
+              </button>
+            ) : (
+              <InquireLink className="tp-bk">Inquire</InquireLink>
+            )}
+          </>
+        ) : (
+          <span>Select a date to book your private trip.</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** "Private trip" tab: the intro text, the dates that can be booked, and the request form (managed in the admin under Forms). */
 function PrivatePanel({ t, form, visible }: { t: Trip; form?: FormDefinition | null; visible: boolean }) {
   const intro = "Looking to arrange a private trip for your group, tailored to your preferences? Complete the form below, and our team will get in touch with you to plan your trip.";
   return (
     <div className="tp-tp" data-t="private" role="tabpanel" hidden={!visible}>
       {t.private_note ? <div className="tp-ptxt tp-prose" dangerouslySetInnerHTML={{ __html: rich(t.private_note) }} /> : <p className="tp-ptxt">{intro}</p>}
+      {t.private_departures?.length ? (
+        <>
+          <PrivateDates t={t} />
+          <p className="tp-ptxt">Need another date or something tailored? Send us your plans below.</p>
+        </>
+      ) : null}
       {form ? (
         <InlineInquiry form={form} visible={visible} tripTitle={t.display_title} tripSlug={t.slug} />
       ) : (

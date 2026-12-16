@@ -5,15 +5,15 @@ import { byIso } from "@/components/forms/Combobox";
 import { siteImage } from "@/lib/media";
 import { fmt, LEGACY_STATUS } from "@/lib/tripHtml";
 import type { Trip } from "@/lib/types";
+import { HbCalendar, isoDate, MNAME } from "./HbCalendar";
 import { HbPicker } from "./HbPicker";
-import { addonAmount, calc, maxAddon, tripConfig, usd, type Calc, type Config, type Promo } from "./pricing";
+import { addonAmount, calc, maxAddon, privateConfig, tripConfig, usd, type Calc, type Config, type Promo } from "./pricing";
 import { Icon } from "@/icons/Icon";
 
 const Ctx = createContext<{ open: (departureId?: number) => void }>({ open: () => {} });
 export const useBooking = () => useContext(Ctx);
 
 const STEPS = ["Date & travelers", "Traveler info", "Add-ons", "Review & pay"];
-const MNAME = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const EM = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const IC = {"check": "ui-tick", "minus": "ui-dash", "plus": "ui-plus", "lock": "ui-lock", "chevl": "ui-chevron-left", "chevr": "ui-chevron-right", "bank": "ui-bank", "chev": "ui-chevron-down", "arrow": "ui-arrow-right", "x": "ui-close"};
@@ -43,7 +43,6 @@ type State = {
 type Errors = Record<string, string>;
 
 const blankTraveler = (): Traveler => ({ n: "", e: "", g: "", b: "", dial: "US", dialTouched: false, ph: "", nat: "", pp: "" });
-const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
 function dobError(v: string): string {
   if (!v || v === "--") return "Enter the date of birth";
@@ -111,16 +110,22 @@ function SecurePay() {
   );
 }
 
+/** The dates of the pop-up's calendar. A date with fewer places left than the trip's minimum cannot be booked, so it shows as sold out. */
+function availability(deps: Trip["departures"], min: number): Record<string, Av> {
+  const m: Record<string, Av> = {};
+  for (const d of deps) m[d.start] = { st: d.seats_left !== null && d.seats_left < min ? "full" : (LEGACY_STATUS[d.status] ?? "open"), start: fmt(d.start), end: fmt(d.end), seats: d.seats_left, id: d.id, price: d.custom ? d.price : null };
+  return m;
+}
+
 /** The HBL booking pop-up: pick a date, enter travelers, choose add-ons, then go to the bank's payment page. */
 export function BookingProvider({ t, children }: { t: Trip; children: ReactNode }) {
   const cfg = useMemo(() => tripConfig(t), [t]);
-  const av = useMemo(() => {
-    const m: Record<string, Av> = {};
-    // a date with fewer places left than the trip's minimum cannot be booked, so it shows as sold out
-    for (const d of t.departures) m[d.start] = { st: d.seats_left !== null && d.seats_left < cfg.min ? "full" : (LEGACY_STATUS[d.status] ?? "open"), start: fmt(d.start), end: fmt(d.end), seats: d.seats_left, id: d.id, price: d.custom ? d.price : null };
-    return m;
-  }, [t.departures, cfg.min]);
-  const dates = useMemo(() => Object.keys(av).sort(), [av]);
+  const privateCfg = useMemo(() => privateConfig(cfg, t), [cfg, t]);
+  // group departures and private trip dates are two separate calendars: the pop-up shows the one the chosen date is from
+  const [isPrivate, setPrivate] = useState(false);
+  const groupAv = useMemo(() => availability(t.departures, cfg.min), [t.departures, cfg.min]);
+  const privateAv = useMemo(() => availability(t.private_departures ?? [], privateCfg.min), [t.private_departures, privateCfg.min]);
+  const av = isPrivate ? privateAv : groupAv;
 
   const [S, setS] = useState<State | null>(null);
   const [isOpen, setOpen] = useState(false);
@@ -130,17 +135,18 @@ export function BookingProvider({ t, children }: { t: Trip; children: ReactNode 
   const opener = useRef<HTMLElement | null>(null);
 
   const fresh = useCallback(
-    (depId?: number): State => {
+    (av: Record<string, Av>, min: number, depId?: number): State => {
+      const dates = Object.keys(av).sort();
       const k = dates.find((d) => av[d].id === depId) ?? "";
       const a = k ? av[k] : null;
       const first = k || dates[0] || isoDate(new Date());
       const dt = new Date(`${first}T00:00:00Z`);
       return {
         step: 1,
-        pax: cfg.min,
+        pax: min,
         date: a && a.st !== "full" ? k : "",
         month: { y: dt.getUTCFullYear(), m: dt.getUTCMonth() },
-        trav: Array.from({ length: cfg.min }, blankTraveler),
+        trav: Array.from({ length: min }, blankTraveler),
         src: "",
         notes: "",
         addons: {},
@@ -155,16 +161,18 @@ export function BookingProvider({ t, children }: { t: Trip; children: ReactNode 
         payErr: "",
       };
     },
-    [av, dates, cfg.min],
+    [],
   );
 
   const open = useCallback(
     (depId?: number) => {
       opener.current = document.activeElement as HTMLElement | null;
-      setS(fresh(depId));
+      const priv = depId !== undefined && (t.private_departures ?? []).some((d) => d.id === depId);
+      setPrivate(priv);
+      setS(fresh(priv ? privateAv : groupAv, priv ? privateCfg.min : cfg.min, depId));
       setOpen(true);
     },
-    [fresh],
+    [fresh, t.private_departures, privateAv, groupAv, privateCfg.min, cfg.min],
   );
   const close = useCallback(() => {
     setOpen(false);
@@ -212,7 +220,8 @@ export function BookingProvider({ t, children }: { t: Trip; children: ReactNode 
     <Ctx.Provider value={{ open }}>
       {children}
       <div className="hb" id="hb" hidden={!isOpen} role="dialog" aria-modal="true" aria-labelledby="hb-title" ref={root}>
-        {S ? <Form cfg={cfg} av={av} S={S} patch={patch} setS={setS} close={close} bodyRef={bodyRef} xRef={xRef} focusBad={focusBad} /> : null}
+        {/* a private trip date: named as a private trip, with its own prices */}
+        {S ? <Form cfg={isPrivate ? privateCfg : cfg} av={av} S={S} patch={patch} setS={setS} close={close} bodyRef={bodyRef} xRef={xRef} focusBad={focusBad} /> : null}
       </div>
     </Ctx.Provider>
   );
@@ -307,7 +316,7 @@ function Form({ cfg, av, S, patch, setS, close, bodyRef, xRef, focusBad }: FormP
 
   const e = S.tried[S.step] ? errorsFor(S, S.step) : {};
 
-  const promoBox = (
+  const promoBox = !cfg.promo ? null : (
     <div className="hb-promo">
       <label>
         Promo code <i>(optional)</i>
@@ -500,20 +509,7 @@ function Counter({ q, min = 0, max, big, label, onChange }: { q: number; min?: n
 }
 
 function Step1({ cfg, av, S, c, e, cap, patch, setPax, mob }: { cfg: Config; av: Record<string, Av>; S: State; c: Calc; e: Errors; cap: number; patch: (p: Partial<State>) => void; setPax: (n: number) => void; mob: ReactNode }) {
-  const { y, m } = S.month;
-  const dates = Object.keys(av).sort();
-  const minM = dates.length ? +dates[0].slice(0, 4) * 12 + +dates[0].slice(5, 7) - 1 : 0;
-  const maxM = dates.length ? +dates[dates.length - 1].slice(0, 4) * 12 + +dates[dates.length - 1].slice(5, 7) - 1 : 0;
-  const cur = y * 12 + m;
-  const first = new Date(Date.UTC(y, m, 1)).getUTCDay();
-  const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
   const sel = av[S.date];
-  const rs = sel ? new Date(`${S.date}T00:00:00Z`) : null;
-  const re = sel ? parseDisplay(sel.end) : null; // the last day of the chosen departure, to shade the days between
-  const moveMonth = (d: number) => {
-    const nm = cur + d;
-    patch({ month: { y: Math.floor(nm / 12), m: nm % 12 } });
-  };
   const pick = (k: string) => {
     const a = av[k];
     const pax = Math.min(S.pax, Math.min(14, a.seats ?? 14));
@@ -525,49 +521,7 @@ function Step1({ cfg, av, S, c, e, cap, patch, setPax, mob }: { cfg: Config; av:
       <h3>Choose your date and travelers</h3>
       <p className="hb-lead">Pick an available departure, then tell us how many are travelling. {cfg.groupPricing && !sel?.price ? "The price per person drops as your group grows." : null}</p>
       {mob}
-      <div className="hb-cal">
-        <div className="hb-cal-h">
-          <button type="button" aria-label="Previous month" disabled={cur <= minM} onClick={() => moveMonth(-1)}>
-            <Ic n="chevl" />
-          </button>
-          <b aria-live="polite">
-            {MNAME[m]} {y}
-          </b>
-          <button type="button" aria-label="Next month" disabled={cur >= maxM} onClick={() => moveMonth(1)}>
-            <Ic n="chevr" />
-          </button>
-        </div>
-        <div className="hb-cal-g" role="grid" aria-label={`Departure dates, ${MNAME[m]} ${y}`}>
-          {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((x) => (
-            <span className="wd" aria-hidden="true" key={x}>
-              {x}
-            </span>
-          ))}
-          {Array.from({ length: first }, (_, i) => (
-            <span key={`b${i}`} />
-          ))}
-          {Array.from({ length: days }, (_, i) => {
-            const d = i + 1;
-            const dt = new Date(Date.UTC(y, m, d));
-            const k = isoDate(dt);
-            const a = av[k];
-            const ok = !!a && a.st !== "full";
-            const picked = S.date === k;
-            const rng = !!(rs && re && dt > rs && dt <= re && !picked);
-            const lab = `${MNAME[m]} ${d}, ${y}${a ? (a.st === "full" ? ", sold out" : a.st === "limited" ? ", limited availability" : ", available") : ", no departure"}`;
-            return (
-              <button key={k} type="button" className={`hb-d ${a ? "s-" + a.st : ""}${picked ? " sel" : ""}${rng ? " rng" : ""}`} disabled={!ok} aria-label={lab} aria-pressed={picked ? true : undefined} onClick={() => pick(k)}>
-                {d}
-              </button>
-            );
-          })}
-        </div>
-        <ul className="hb-leg">
-          <li>Available</li>
-          <li className="l-l">Limited</li>
-          <li className="l-f">Sold out or no departure</li>
-        </ul>
-      </div>
+      <HbCalendar av={av} date={S.date} month={S.month} onMonth={(month) => patch({ month })} onPick={pick} />
       <p className={`hb-sel${e.date ? " bad" : ""}`}>{S.date ? `Departure ${sel.start} to ${sel.end}` : e.date || "Select a date above."}</p>
       <div className="hb-card hb-row">
         <div>
@@ -612,14 +566,6 @@ function Step1({ cfg, av, S, c, e, cap, patch, setPax, mob }: { cfg: Config; av:
       ) : null}
     </>
   );
-}
-
-/** "Dec 05, 2026" back to a date, for shading the days of the chosen departure. */
-function parseDisplay(s: string): Date | null {
-  const m = /^(\w{3}) (\d{2}), (\d{4})$/.exec(s.trim());
-  if (!m) return null;
-  const mi = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(m[1]);
-  return mi < 0 ? null : new Date(Date.UTC(+m[3], mi, +m[2]));
 }
 
 function Field({ label, opt, error, wide, children }: { label: string; opt?: boolean; error?: string; wide?: boolean; children: ReactNode }) {

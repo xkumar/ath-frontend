@@ -814,13 +814,14 @@
 .hb-cal-h svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hb-cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .hb-cal-g .wd{text-align:center;font:600 12px/16px var(--body);color:var(--muted);padding:4px 0}
+.hb-d{transition:background-color .16s ease,color .16s ease,opacity .16s ease}
 .hb-d:not([disabled]){cursor:pointer;background:var(--chip);color:var(--t2head);font-weight:600}
-.hb-d:not([disabled]):hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hb-d:not([disabled]):not(.sel):hover,.hb-d.hov{background:var(--gold);color:#141000}
 .hb-d[disabled]{opacity:.45;text-decoration:line-through;text-decoration-thickness:1px}
 .hb-d:not([disabled])::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ok)}
 .hb-d.s-guaranteed::after{background:var(--info)}
 .hb-d.s-limited::after{background:#E2A300}
-.hb-d.rng{background:color-mix(in srgb,var(--gold) 48%,var(--surface));color:var(--t2head)}
+.hb-d.rng,.hb-d.rng[disabled]{background:var(--gold);color:#141000;font-weight:600;opacity:1;text-decoration:none}
 .hb-d.sel{background:var(--on-bg);color:var(--on-ink);box-shadow:none}
 .hb-d.sel::after{background:var(--on-ink)}
 .hb-d:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -1121,3 +1122,19 @@ h3.tp-dt{margin:0}
   :root:not([data-theme="light"]) .tp-pkd>summary .pi [stroke="#6F6F6F" i]{stroke:#fff}
   :root:not([data-theme="light"]) .tp-pkd>summary .pi img{filter:brightness(0) invert(1)}
 }
+
+/* private trip tab: the start dates that can be booked */
+.tp-pd{margin:0 0 24px}
+.tp-pd{max-width:760px}
+.hb-cal .gap{width:32px}
+.hb-cal.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
+.hb-cal.two .hb-leg{grid-column:1/-1}
+.hb-cal.two .hb-cal-h button.narrow{visibility:hidden}
+@container (max-width: 640px){
+  .hb-cal.two{grid-template-columns:minmax(0,1fr);row-gap:16px}
+  .hb-cal.two .hb-cal-h button.narrow{visibility:visible}
+  .hb-cal.two .hb-cal-h button.wide{visibility:hidden}
+}
+.tp-pd .hb-cal{margin:0}
+.tp-pd-s{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px;min-height:72px;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:20px;color:var(--t2ink)}
+.tp-pd-s b{display:block;font-size:16px;line-height:24px;color:var(--ink)}

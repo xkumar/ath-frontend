@@ -15,9 +15,17 @@ export function tripConfig(t: Trip) {
   const tiers: Tier[] = t.price.group_pricing ? t.price.tiers.map((x): Tier => [x.min_pax, x.max_pax ?? 99, x.price, x.label || undefined]) : [[1, 99, t.price.from ?? 0]];
   const min = Math.max(1, t.booking.min_participants ?? 1);   // the fewest travelers a booking can be for (set per trip in the admin)
   const addons: Addon[] = t.booking.addons.map((a) => ({ id: String(a.id), name: a.name, description: a.description ?? "", price: a.price, perTraveler: a.unit !== "per_booking", max: a.max_qty || 99 }));
-  return { min, name: t.title, days: t.facts.duration_days, img: t.gallery[0]?.url ?? t.card_image ?? null, dep: t.booking.deposit_percent / 100, fee: t.booking.fee_percent / 100, sources: t.booking.sources, groupPricing: t.price.group_pricing, tiers, addons };
+  return { min, promo: !!t.booking.promo, name: t.title, days: t.facts.duration_days, img: t.gallery[0]?.url ?? t.card_image ?? null, dep: t.booking.deposit_percent / 100, fee: t.booking.fee_percent / 100, sources: t.booking.sources, groupPricing: t.price.group_pricing, tiers, addons };
 }
 export type Config = ReturnType<typeof tripConfig>;
+
+/** The same booking form for a private trip date: named as one, and with the private trip's own prices when it has them. */
+export function privateConfig(c: Config, t: Trip): Config {
+  const p = t.private_price;
+  const min = Math.max(1, t.booking.private_min_participants ?? 1);
+  const own = p ? { groupPricing: p.group, tiers: p.tiers.map((x): Tier => [x.min_pax, x.max_pax ?? 99, x.price, x.label || undefined]) } : {};
+  return { ...c, ...own, min, name: `${c.name} (private trip)` };
+}
 
 export const tierFor = (c: Config, pax: number): Tier => c.tiers.find((t) => pax >= t[0] && pax <= t[1]) ?? c.tiers[c.tiers.length - 1];
 /** The most of an extra that can be added: the limit set for it in the admin, never tied to the number of travelers. */

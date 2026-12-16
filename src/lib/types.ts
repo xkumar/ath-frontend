@@ -49,11 +49,15 @@ export type Trip = {
     deposit_percent: number;
     fee_percent: number;
     min_participants?: number;
+    private_min_participants?: number;
+    promo?: boolean;   // a promo code can be used on this trip right now
     sources: string[];
     addons: { id: number; name: string; description: string | null; price: number; unit: "per_person" | "per_booking" | "per_day"; max_qty: number | null }[];
   };
   group: { enabled: boolean; note: string | null };
   departures: Departure[];
+  private_departures?: Departure[];   // private trip start dates that can be booked online ("Show dates")
+  private_price?: { group: boolean; from: number; tiers: { min_pax: number; max_pax: number | null; label: string | null; price: number }[] } | null;   // null: the normal price
   itinerary: { day: number; title: string; summary: string | null; body: string | null; videos?: { code: string; title: string | null }[]; stats: { altitudes: { place: string; m: number; ft: number }[]; activities: { type: string; label: string; icon: string; value: string }[]; distance: string | null; driving_distance: string | null; overnight: string | null; meals: string | null }; photos: Img[] }[];
   itinerary_notes: { key: string; title: string; style: "warn" | "info"; icon: "info" | "plane" | "heli"; full: boolean; html: string }[];
   inclusions: { title: string | null; groups: { name: string; icon: string; html: string }[]; excludes: { title: string | null; html: string | null } };
