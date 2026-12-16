@@ -5,7 +5,7 @@ import type { CmsPage } from "@/lib/pages";
 import { SITE_URL } from "@/lib/siteUrl";
 
 type Img = { url: string; alt: string; width: number | null; height: number | null };
-type C = { heading: string; lead: string; text: string };
+type C = { heading: string; lead: string; body_text?: string };
 type D = { vehicles: { caption: string; image: Img }[] };
 
 /** Template "Our fleets" (designed in docs/mockups/our-fleets.html): the title with two paragraphs, then the pictures of the vehicles. */
@@ -31,7 +31,7 @@ export function FleetsTemplate({ page }: { page: CmsPage<C, D> }) {
           <header className="pg-head fl-head">
             <h1>{c.heading}</h1>
             <p className="ds-lead">{c.lead}</p>
-            {c.text ? <p className="fl-p">{c.text}</p> : null}
+            {c.body_text ? <div className="fl-p pg-text" dangerouslySetInnerHTML={{ __html: c.body_text }} /> : null}
           </header>
           {vehicles.length ? <FleetGrid vehicles={vehicles} /> : null}
         </div>

@@ -74,7 +74,7 @@ export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
             <div>
               <h1>{c.heading}</h1>
               <p className="ds-lead">{c.intro}</p>
-              {c.tagline ? <p className="ab-for">{c.tagline}</p> : null}
+              {c.tagline ? <div className="ab-for pg-text" dangerouslySetInnerHTML={{ __html: c.tagline }} /> : null}
               <div className="ab-hero-cta">
                 <Link className="tp-btn gold" href={c.hero_primary_url}>{c.hero_primary_label}</Link>
                 <Link className="tp-btn line" href={c.hero_secondary_url}>{c.hero_secondary_label}</Link>
