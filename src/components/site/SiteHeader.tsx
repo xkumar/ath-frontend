@@ -368,9 +368,12 @@ export function SiteHeader({ nav, experts, email, offer, popular }: { nav: NavIt
         <div className="trips" role="tabpanel">
           <div className="trips-head">
             <p className="trips-title">{a.n}</p>
-            <A href={a.u} onClick={closePanel}>
-              View all {a.t.length} trips →
-            </A>
+            {/* no "View all" link for an activity that has no landing page (its link is empty or #) */}
+            {a.u && a.u.trim() !== "#" ? (
+              <A href={a.u} onClick={closePanel}>
+                View all {a.t.length} trips →
+              </A>
+            ) : null}
           </div>
           <ul className="tl" style={{ "--rows": Math.ceil(a.t.length / 2) } as React.CSSProperties}>
             {a.t.map((t, k) => (

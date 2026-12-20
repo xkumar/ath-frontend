@@ -8,8 +8,9 @@ import { Icon } from "@/icons/Icon";
 import { getForm } from "@/lib/forms";
 import { flagFor } from "@/lib/flags";
 import type { CmsPage } from "@/lib/pages";
-import { ORG_ID } from "@/lib/schema";
+import { ORG_ID, SITE_ID } from "@/lib/schema";
 import { SITE_NAME, SITE_URL } from "@/lib/siteUrl";
+import { getMapEmbed } from "@/lib/mapEmbed";
 import { getContacts } from "@/lib/site";
 
 type C = {
@@ -27,7 +28,7 @@ const digits = (n: string) => n.replace(/\D+/g, "");
 /** Template "Contact us" (designed in docs/mockups/contact.html). Numbers, e-mail, address, hours, SOS and the experts come from Site settings. */
 export async function ContactTemplate({ page }: { page: CmsPage<C> }) {
   const c = page.content;
-  const [{ experts, footer }, form] = await Promise.all([getContacts(), getForm(c.form_slug || "contact")]);
+  const [{ experts, footer, seo }, form] = await Promise.all([getContacts(), getForm(c.form_slug || "contact")]);
   const office = footer?.head_office ? { ...footer.head_office, hours: footer.head_office.hours ?? [] } : undefined;
   const sos = footer?.sos;
   const wa = experts.find((e) => e.whatsapp_url);
@@ -35,23 +36,28 @@ export async function ContactTemplate({ page }: { page: CmsPage<C> }) {
   const email = office?.email;
   const address = office?.address ?? "";
   const mapQuery = (c.map_query || address || "Ace the Himalaya, Thamel, Kathmandu, Nepal").trim();
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
-  const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  // the Map Link of Site settings (SEO > Search engines) when set, else a Google Maps search for the same place
+  const mapLink = seo?.map_link || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  // "Place on the map" (text) wins when it is filled in; else the exact listing behind the Map Link; else a search for the address
+  const listing = c.map_query?.trim() ? null : await getMapEmbed(seo?.map_link);
+  const mapSrc = listing ?? `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
   const quick = [
     wa?.whatsapp_url ? { k: "wa", icon: "brand-whatsapp", title: c.whatsapp_title, text: c.whatsapp_text, action: "Start a chat", href: wa.whatsapp_url, ext: true } : null,
-    phone ? { k: "call", icon: "ui-phone", title: c.call_title, text: `${phone.replace(/\s+/g, " ")}. ${c.call_text}`, action: "Call now", href: `tel:+${digits(phone)}`, ext: false } : null,
+    phone ? { k: "call", icon: "ui-phone", title: c.call_title, text: `${(office?.landlines ?? []).map((n) => n.replace(/\s+/g, " ")).join(", ")}. ${c.call_text}`, action: "Call now", href: `tel:+${digits(phone)}`, ext: false } : null,
     email ? { k: "mail", icon: "ui-mail-box", title: c.email_title, text: `${email}. ${c.email_text}`, action: "Send an email", href: `mailto:${email}`, ext: false } : null,
     c.book_url ? { k: "cal", icon: "ui-calendar", title: c.book_title, text: c.book_text, action: "Choose a time", href: c.book_url, ext: true } : null,
   ].filter((q): q is NonNullable<typeof q> => !!q);
   const faqs = c.faqs ?? [];
+  // the page's own address, so a changed slug is followed
+  const url = `${SITE_URL}/${page.slug}/`;
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ContactPage", "@id": `${SITE_URL}/contact-us/#page`, url: `${SITE_URL}/contact-us/`, name: c.heading,
-        mainEntity: { "@id": ORG_ID },
+        "@type": "ContactPage", "@id": `${url}#page`, url, name: page.seo.title || page.title, description: page.seo.description || c.lead || undefined,
+        inLanguage: "en", isPartOf: { "@id": SITE_ID }, breadcrumb: seo?.on.breadcrumbs ? { "@id": `${url}#breadcrumb` } : undefined, mainEntity: { "@id": ORG_ID },
       },
-      faqs.length ? { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) } : null,
+      faqs.length ? { "@type": "FAQPage", "@id": `${url}#faq`, isPartOf: { "@id": `${url}#page` }, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) } : null,
     ].filter(Boolean),
   };
 
@@ -61,17 +67,6 @@ export async function ContactTemplate({ page }: { page: CmsPage<C> }) {
       {c.map_show !== false ? (
         <section className="ct2-map" aria-label="Map of our Kathmandu office">
           <iframe title={`${SITE_NAME} head office on Google Maps`} src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-          {address ? (
-            <div className="tp-wrap">
-              <div className="ct2-mapcard">
-                <b>{SITE_NAME}, head office</b>
-                <span>{address}</span>
-                <a href={mapLink} target="_blank" rel="noopener">
-                  Open in Google Maps
-                </a>
-              </div>
-            </div>
-          ) : null}
         </section>
       ) : null}
       <div className="tp-wrap">

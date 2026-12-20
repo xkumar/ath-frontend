@@ -6,7 +6,7 @@ import { TripCardView } from "@/components/home/TripCard";
 import type { TripCard } from "@/lib/home";
 import { Icon } from "@/icons/Icon";
 
-type FindTrip = TripCard & { destination: string | null; activity: string | null; regions: string[]; difficulty: { name: string | null; level: number | null; note: string | null } | null; months: number[] };
+type FindTrip = TripCard & { destination: string | null; activity: string | null; activities?: string[]; regions: string[]; difficulty: { name: string | null; level: number | null; note: string | null } | null; months: number[] };
 type Shortcut = { label: string; destination?: string; activity?: string; days?: string; type?: string };
 export type FindData = { shortcuts: Shortcut[]; trips: FindTrip[] };
 
@@ -45,10 +45,12 @@ function toUrl(f: F): string {
   const s = p.toString();
   return s ? `?${s}` : window.location.pathname;
 }
+/** Every activity the trip is on: its main one and the others it is also shown in. */
+const actsOf = (t: FindTrip) => t.activities ?? (t.activity ? [t.activity] : []);
 function matches(t: FindTrip, f: F): boolean {
   if (f.q && !t.title.toLowerCase().includes(f.q.toLowerCase())) return false;
   if (f.dest.length && !(t.destination && f.dest.includes(t.destination))) return false;
-  if (f.act.length && !(t.activity && f.act.includes(t.activity))) return false;
+  if (f.act.length && !actsOf(t).some((a) => f.act.includes(a))) return false;
   if (f.reg.length && !t.regions.some((r) => f.reg.includes(r))) return false;
   if (f.type.length && !f.type.some((x) => (x === "group" ? t.type !== "private" : true))) return false;
   if (f.dur.length && !f.dur.includes(lengthOf(t.days))) return false;
@@ -150,7 +152,7 @@ export function FindTrips({ data, heading, lead }: { data: FindData; heading: st
       top,
       min: Math.min(500, Math.floor(Math.min(...prices.filter(Boolean), 500) / 100) * 100),
       dest: [...dests.entries()].sort((a, b) => b[1] - a[1]),
-      act: [...count(trips, (t) => [t.activity]).entries()].sort((a, b) => b[1] - a[1]),
+      act: [...count(trips, actsOf).entries()].sort((a, b) => b[1] - a[1]),
       reg: [...count(trips, (t) => t.regions).entries()].sort((a, b) => b[1] - a[1]),
     };
   }, [trips]);

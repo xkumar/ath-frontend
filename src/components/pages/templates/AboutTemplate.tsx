@@ -6,7 +6,9 @@ import { AwardSwiper } from "@/components/pages/AwardSwiper";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { ViewerProvider } from "@/components/ui/Viewer";
 import type { CmsPage } from "@/lib/pages";
-import { SITE_NAME, SITE_URL } from "@/lib/siteUrl";
+import { ORG_ID, SITE_ID } from "@/lib/schema";
+import { SITE_URL } from "@/lib/siteUrl";
+import { getContacts } from "@/lib/site";
 import { Icon } from "@/icons/Icon";
 
 type Img = { url: string; alt: string; width: number | null; height: number | null } | null;
@@ -53,15 +55,22 @@ function Reason({ w, i }: { w: Item & { icon?: string | null }; i: number }) {
 }
 
 /** Template "About us" (designed in docs/mockups/about-us.html). */
-export function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
+export async function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
   const c = page.content;
   const d = page.data;
   const why = d.why?.points ?? [];
+  const { seo } = await getContacts();
+  // the page's own address, so a changed slug is followed
+  const url = `${SITE_URL}/${page.slug}/`;
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "AboutPage", "@id": `${SITE_URL}/about-us/#page`, url: `${SITE_URL}/about-us/`, name: c.heading, description: c.intro, about: { "@id": `${SITE_URL}/#organization` } },
-      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: page.title, item: `${SITE_URL}/about-us/` }] },
+      {
+        "@type": "AboutPage", "@id": `${url}#page`, url, name: page.seo.title || page.title, description: page.seo.description || c.intro || undefined,
+        inLanguage: "en", isPartOf: { "@id": SITE_ID },
+        breadcrumb: seo?.on.breadcrumbs ? { "@id": `${url}#breadcrumb` } : undefined,   // the trail itself is added by the page route
+        about: { "@id": ORG_ID },
+      },
     ],
   };
   return (

@@ -6,21 +6,28 @@ import { inlineHtml } from "@/lib/inlineHtml";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import type { ActivityPage } from "@/lib/activities";
+import { pageBreadcrumbGraph } from "@/lib/schema";
+import { getContacts } from "@/lib/site";
 import { SITE_URL } from "@/lib/siteUrl";
 import { Icon } from "@/icons/Icon";
 
 /** The landing page of an activity (designed in docs/mockups/activity.html): its regions when it has any, all its trips six at a time, a text with headings and FAQs. */
-export function ActivityView({ a }: { a: ActivityPage }) {
+export async function ActivityView({ a }: { a: ActivityPage }) {
+  const site = await getContacts();
+  const url = `${SITE_URL}/${a.slug}/`;
+  const trail = [...(a.destination ? [{ name: a.destination.name, url: `${SITE_URL}/${a.destination.slug}/` }] : []), ...(a.parent ? [{ name: a.parent.name, url: `${SITE_URL}/${a.parent.slug}/` }] : [])];
+  const crumbs = pageBreadcrumbGraph(site, url, a.name, trail);
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CollectionPage", "@id": `${SITE_URL}/${a.slug}/#page`, url: `${SITE_URL}/${a.slug}/`, name: a.seo.title || a.name, description: a.seo.description || a.lead || undefined },
+      { "@type": "CollectionPage", "@id": `${url}#page`, url, name: a.seo.title || a.name, description: a.seo.description || a.lead || undefined, breadcrumb: crumbs ? { "@id": `${url}#breadcrumb` } : undefined },
       ...(a.faqs.length ? [{ "@type": "FAQPage", mainEntity: a.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }] : []),
     ],
   };
   return (
     <main className="tp pg" id="top">
       <JsonLd data={ld} />
+      <JsonLd data={crumbs} />
       <div className="tp-wrap">
         <Breadcrumb title={a.name} trail={[...(a.destination ? [{ label: a.destination.name, href: `/${a.destination.slug}/` }] : []), ...(a.parent ? [{ label: a.parent.name, href: `/${a.parent.slug}/` }] : [])]} />
         <header className="ds-hero">

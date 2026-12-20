@@ -10,6 +10,10 @@ import { DestinationView } from "@/components/destination/DestinationView";
 import { getActivity, getActivitySlugs } from "@/lib/activities";
 import { ActivityView } from "@/components/activity/ActivityView";
 import { getRegion, getRegionSlugs } from "@/lib/regions";
+import { getContacts } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { pageBreadcrumbGraph } from "@/lib/schema";
+import { SITE_URL } from "@/lib/siteUrl";
 import "../mockup-pages.css";
 
 // Pages made in the admin (Pages): the template chosen there decides the layout. Built ahead for every published page.
@@ -62,5 +66,12 @@ async function CmsPageView({ params }: { params: Promise<{ slug: string }> }) {
     return <ActivityView a={activity} />;
   }
   const Template = TEMPLATES[page.template] ?? TEMPLATES.default;
-  return <Template page={page} />;
+  // the breadcrumb trail for search engines on every page, except ad landing pages (they are not for search)
+  const crumbs = page.template === "ad-landing" ? null : pageBreadcrumbGraph(await getContacts(), `${SITE_URL}/${page.slug}/`, page.title);
+  return (
+    <>
+      <Template page={page} />
+      <JsonLd data={crumbs} />
+    </>
+  );
 }

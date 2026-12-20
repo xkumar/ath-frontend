@@ -14,7 +14,7 @@ export type SiteFooter = {
 };
 /** Site settings > Search engines: the facts for the agency schema and which schema blocks are on. */
 export type SiteSeo = {
-  legal_name: string; description: string; founding_year: string; founder: string; price_range: string;
+  legal_name: string; registered_name: string; map_link: string; description: string; founding_year: string; founder: string; price_range: string;
   geo: { lat: number; lng: number } | null;
   address: { locality: string; region: string; postal_code: string; country: string };
   area_served: string[]; awards: string[];

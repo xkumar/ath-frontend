@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { preconnect } from "react-dom";
+import { Icon } from "@/icons/Icon";
 
 const ORIGIN = "https://www.chatbase.co";
 
@@ -70,11 +71,7 @@ export function AdChat({ botId, name, status, greeting, questions, placeholder, 
         <span className="ad-status">{status}</span>
         <details className="ad-menu" ref={menu}>
           <summary aria-label="Chat menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <circle cx="5" cy="12" r="2" />
-              <circle cx="12" cy="12" r="2" />
-              <circle cx="19" cy="12" r="2" />
-            </svg>
+            <Icon name="ui-more" width={18} height={18} fill="currentColor" />
           </summary>
           <div>
             <button type="button" onClick={() => reset(false)}>{newLabel}</button>

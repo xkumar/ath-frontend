@@ -11,6 +11,8 @@ import { JsonLd } from "@/components/JsonLd";
 import type { TripCard } from "@/lib/home";
 import type { DestinationPage } from "@/lib/destinations";
 import { AV, SITES } from "@/lib/tripHtml";
+import { pageBreadcrumbGraph } from "@/lib/schema";
+import { getContacts } from "@/lib/site";
 import { SITE_URL } from "@/lib/siteUrl";
 import { Icon } from "@/icons/Icon";
 
@@ -23,17 +25,20 @@ const Grid = ({ trips, label }: { trips: TripCard[]; label: string }) => (
 );
 
 /** The landing page of a destination (designed in docs/mockups/destination-bhutan.html): trips as plain card grids. */
-export function DestinationView({ d }: { d: DestinationPage }) {
+export async function DestinationView({ d }: { d: DestinationPage }) {
+  const url = `${SITE_URL}/${d.slug}/`;
+  const crumbs = pageBreadcrumbGraph(await getContacts(), url, d.name);
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CollectionPage", "@id": `${SITE_URL}/${d.slug}/#page`, url: `${SITE_URL}/${d.slug}/`, name: d.seo.title || d.name, description: d.seo.description || d.lead || undefined, about: { "@type": "Country", name: d.name } },
+      { "@type": "CollectionPage", "@id": `${url}#page`, url, name: d.seo.title || d.name, description: d.seo.description || d.lead || undefined, about: { "@type": "Country", name: d.name }, breadcrumb: crumbs ? { "@id": `${url}#breadcrumb` } : undefined },
       ...(d.faqs.length ? [{ "@type": "FAQPage", mainEntity: d.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }] : []),
     ],
   };
   return (
     <main className="tp pg" id="top">
       <JsonLd data={ld} />
+      <JsonLd data={crumbs} />
       <div className="tp-wrap">
         <Breadcrumb title={d.name} />
         <header className="ds-hero">

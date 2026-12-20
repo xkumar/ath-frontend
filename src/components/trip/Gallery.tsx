@@ -36,7 +36,7 @@ export function Gallery({ t }: { t: Trip }) {
             viewer.open(items, 0);
           }}
         >
-          <Image src={g[0].url} alt={alt(g[0], 0)} title={g[0].title ?? undefined} fill priority sizes="(max-width: 760px) 100vw, 600px" />
+          <Image src={g[0].url} alt={alt(g[0], 0)} title={g[0].title ?? undefined} fill preload loading="eager" fetchPriority="high" sizes="(max-width: 760px) 100vw, 600px" />
         </a>
         {seeAll()}
       </div>

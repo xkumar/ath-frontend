@@ -517,12 +517,6 @@ a.ac-chip{text-decoration:none}
 .ct2-map{position:relative;height:clamp(260px,26cqi,380px);background:var(--chip)}
 .ct2-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .ct2-map .tp-wrap{position:relative;height:100%;pointer-events:none}
-.ct2-mapcard{pointer-events:auto;position:absolute;left:clamp(16px,3cqi,40px);bottom:20px;display:flex;flex-direction:column;gap:4px;max-width:340px;padding:16px 20px;border-radius:16px;background:var(--surface);box-shadow:0 8px 28px rgba(20,16,0,.22)}
-.ct2-mapcard b{font:600 16px/22px var(--body);color:var(--t2head)}
-.ct2-mapcard span{font-size:14px;line-height:20px;color:var(--t2ink)}
-.ct2-mapcard a{margin-top:4px;font:600 14px/20px var(--body);color:var(--link);text-decoration:none}
-.ct2-mapcard a:hover{text-decoration:underline}
-@container (max-width: 640px){ .ct2-mapcard{left:12px;right:12px;bottom:12px;max-width:none;padding:12px 16px} }
 .ct-dir{display:inline-flex;width:auto;margin-top:16px;height:40px}
 .ct-sos{background:color-mix(in srgb,#B3261E 7%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,#B3261E 25%,var(--surface))}
 .ct-sos h3{display:flex;align-items:center;gap:8px;color:#B3261E}

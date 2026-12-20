@@ -38,23 +38,27 @@ export function agencyNode(site: Site): Node | null {
   const o = site.footer?.head_office;
   const email = o?.email || site.email;
   const phone = o?.landlines?.[0];
+  const phones = (o?.landlines ?? []).map(digits).filter(Boolean);
   // days with the same hours are one entry
   const groups = new Map<string, string[]>();
   for (const h of o?.hours ?? []) if (h.open) groups.set(`${h.from}-${h.to}`, [...(groups.get(`${h.from}-${h.to}`) ?? []), h.day]);
-  const sameAs = [...Object.values(site.footer?.social ?? {}), ...Object.values(site.reviewLinks)].filter(Boolean);
+  // the Facebook group is a community, not the company's own profile, so it stays out of sameAs (it still shows in the footer)
+  const sameAs = [...Object.entries(site.footer?.social ?? {}).filter(([k]) => k !== "facebook_group").map(([, v]) => v), ...Object.values(site.reviewLinks)].filter(Boolean);
   return {
     "@type": "TravelAgency",
     "@id": ORG_ID,
     name: seo.legal_name,
+    legalName: seo.registered_name || undefined,
     url: SITE_URL,
     description: seo.description,
     logo: site.logo ? { "@type": "ImageObject", url: abs(site.logo.url) } : undefined,
     image: site.logo ? abs(site.logo.url) : undefined,
     email: email || undefined,
-    telephone: phone ? digits(phone) : undefined,
+    telephone: phones.length > 1 ? phones : phones[0] || undefined, // every landline of the head office
     address: o?.address
       ? { "@type": "PostalAddress", streetAddress: o.address, addressLocality: seo.address.locality, addressRegion: seo.address.region, postalCode: seo.address.postal_code, addressCountry: seo.address.country }
       : undefined,
+    hasMap: seo.map_link || undefined,
     geo: seo.geo ? { "@type": "GeoCoordinates", latitude: seo.geo.lat, longitude: seo.geo.lng } : undefined,
     openingHoursSpecification: groups.size ? [...groups].map(([k, days]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: k.split("-")[0], closes: k.split("-")[1] })) : undefined,
     contactPoint: phone || email ? [{ "@type": "ContactPoint", contactType: "customer service", telephone: phone ? digits(phone) : undefined, email: email || undefined, availableLanguage: "English" }] : undefined,
@@ -75,6 +79,12 @@ export function websiteNode(site: Site): Node | null {
 export function breadcrumbNode(site: Site, id: string, trail: { name: string; url: string }[]): Node | null {
   if (!site.seo?.on.breadcrumbs) return null;
   return { "@type": "BreadcrumbList", "@id": id, itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: t.url })) };
+}
+
+/** The breadcrumb (Home > the page, with the steps between when there are any) of a page, as its own script. Null when breadcrumbs are switched off in Site settings. */
+export function pageBreadcrumbGraph(site: Site, url: string, title: string, trail: { name: string; url: string }[] = []): Node | null {
+  const n = breadcrumbNode(site, `${url}#breadcrumb`, [{ name: "Home", url: `${SITE_URL}/` }, ...trail, { name: title, url }]);
+  return n ? { "@context": "https://schema.org", "@graph": [n] } : null;
 }
 
 export function faqNode(site: Site, id: string, items: { question: string; answer: string }[]): Node | null {

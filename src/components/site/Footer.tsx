@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { cacheLife } from "next/cache";
 import Link from "@/components/site/Link";
 import { Associated } from "@/components/site/Associated";
 import { Newsletter } from "@/components/home/Newsletter";
@@ -67,17 +66,9 @@ const SOCIAL: { key: string; label: string; icon: string }[] = [
   }
 ];
 
-/** The current year for the copyright line, computed once and cached (the page may not read the clock while it is prerendered). */
-async function currentYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
-
 /** The part of the footer below the link columns: review sites, social links, head office, SOS, representatives, copyright. All from Site settings. */
 async function FooterLower({ f }: { f: FooterData }) {
   const o = f.head_office;
-  const year = await currentYear();
   const legal = [
     f.legal?.tourism_license_no ? `Tourism License No. ${f.legal.tourism_license_no}` : null,
     f.legal?.company_reg_no ? `Company Regd. ${f.legal.company_reg_no}` : null,
@@ -196,7 +187,7 @@ async function FooterLower({ f }: { f: FooterData }) {
         ) : null}
       </div>
       <div className="ft-bot">
-        <p>&copy; 2006 - {year} Ace the Himalaya{legal ? ` · ${legal}` : ""}</p>
+        <p>&copy; Ace the Himalaya{legal ? ` · ${legal}` : ""}</p>
         {f.co2.show && f.co2.logo ? (
           <a href={f.co2.url ?? "#"} target="_blank" rel="noopener">
             {/* eslint-disable-next-line @next/next/no-img-element */}
