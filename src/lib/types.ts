@@ -38,6 +38,7 @@ export type Trip = {
   };
   highlights: { title: string | null; html: string | null };
   overview_title: string | null;
+  related_title: string | null;
   overview: string | null;
   gallery: Img[];
   card_image: string | null;
