@@ -172,23 +172,16 @@ export async function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
           {d.why && why.length ? (
             <section className="ab-sec" aria-labelledby="ab-wy-h">
               <div className={d.why.video ? "ab-wy-split" : undefined}>
-                <div>
-                  <div className="ab-sh">
-                    <p className="bp-cat">{d.why.eyebrow}</p>
-                    <h2 id="ab-wy-h">{d.why.heading}</h2>
-                    {d.why.intro ? <p>{d.why.intro}</p> : null}
-                    {d.why.link_label && d.why.link_url ? (
-                      <a className="ds-all" href={d.why.link_url} target="_blank" rel="noopener">
-                        {d.why.link_label}
-                        <Icon name="ui-arrow-right" />
-                      </a>
-                    ) : null}
-                  </div>
-                  <ul className="wy-grid">
-                    {why.map((w, i) => (
-                      <Reason w={w} i={i} key={w.title} />
-                    ))}
-                  </ul>
+                <div className="ab-sh">
+                  <p className="bp-cat">{d.why.eyebrow}</p>
+                  <h2 id="ab-wy-h">{d.why.heading}</h2>
+                  {d.why.intro ? <p>{d.why.intro}</p> : null}
+                  {d.why.link_label && d.why.link_url ? (
+                    <a className="ds-all" href={d.why.link_url} target="_blank" rel="noopener">
+                      {d.why.link_label}
+                      <Icon name="ui-arrow-right" />
+                    </a>
+                  ) : null}
                 </div>
                 {d.why.video ? (
                   <div className="ab-wy-vid">
@@ -196,6 +189,11 @@ export async function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
                   </div>
                 ) : null}
               </div>
+              <ul className="wy-grid">
+                {why.map((w, i) => (
+                  <Reason w={w} i={i} key={w.title} />
+                ))}
+              </ul>
             </section>
           ) : null}
 
