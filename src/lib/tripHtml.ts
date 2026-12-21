@@ -33,6 +33,26 @@ export const bookUrl = (wetravelRef: string | null, start: string, end: string) 
 
 export const rich = (h: string | null | undefined) => newTabLinks(h ?? "");
 
+/**
+ * The private trip note, split at the first paragraph that holds nothing but a link: what comes before it (with the link) is the
+ * blue box with its button, what comes after is plain text. Null when the note has no such paragraph (it is then shown as it is).
+ */
+export function splitPrivateNote(html: string | null | undefined): { before: string; href: string; label: string; after: string } | null {
+  const blocks = (html ?? "").match(/<(p|ul|ol|h[1-6])\b[\s\S]*?<\/\1>/gi) ?? [];
+  for (let i = 0; i < blocks.length; i++) {
+    const p = /^<p\b[^>]*>([\s\S]*)<\/p>$/i.exec(blocks[i]);
+    if (!p) continue;
+    const inner = p[1].replace(/<\/?(?:strong|em|b|i|u|span)\b[^>]*>/gi, "").replace(/&nbsp;|<br\s*\/?>/gi, " ").trim();
+    const a = /^<a\b([^>]*)>([\s\S]*?)<\/a>$/i.exec(inner);
+    if (!a || /<a\b/i.test(a[2])) continue;
+    const href = /\bhref\s*=\s*"([^"]*)"/i.exec(a[1])?.[1]?.replace(/&amp;/g, "&");
+    const label = plainText(a[2]);
+    if (!href || !label || !/^(https?:\/\/|\/)/i.test(href)) continue;
+    return { before: blocks.slice(0, i).join(""), href, label, after: blocks.slice(i + 1).join("") };
+  }
+  return null;
+}
+
 export const DASH = ["#22C55E", "#84CC16", "#EAB308", "#F97316", "#EF4444"];
 
 export const NOTE_CHARS = 200;

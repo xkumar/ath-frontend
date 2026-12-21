@@ -9,7 +9,7 @@ import { prefersCalm } from "@/lib/scroll";
 import { InquireLink } from "@/components/forms/InquireLink";
 import { InlineInquiry } from "@/components/forms/InquiryModal";
 import type { FormDefinition } from "@/lib/forms";
-import { bookUrl, fmt, LEGACY_STATUS, MONTHS, num, rich, SHORT, ST_LABEL } from "@/lib/tripHtml";
+import { bookUrl, fmt, LEGACY_STATUS, MONTHS, num, rich, SHORT, splitPrivateNote, ST_LABEL } from "@/lib/tripHtml";
 import type { Trip } from "@/lib/types";
 import { Icon } from "@/icons/Icon";
 
@@ -72,13 +72,37 @@ function PrivateDates({ t }: { t: Trip }) {
 /** "Private trip" tab: the intro text, the dates that can be booked, and the request form (managed in the admin under Forms). */
 function PrivatePanel({ t, form, visible }: { t: Trip; form?: FormDefinition | null; visible: boolean }) {
   const intro = "Looking to arrange a private trip for your group, tailored to your preferences? Complete the form below, and our team will get in touch with you to plan your trip.";
+  const wetravel = useWeTravel();
+  // a note with a paragraph that is only a link: the text and the link are the blue box with its button, the rest follows as plain text
+  const split = splitPrivateNote(t.private_note);
   return (
     <div className="tp-tp" data-t="private" role="tabpanel" hidden={!visible}>
-      {t.private_note ? <div className="tp-ptxt tp-prose" dangerouslySetInnerHTML={{ __html: rich(t.private_note) }} /> : <p className="tp-ptxt">{intro}</p>}
+      {split ? (
+        <>
+          <div className="tp-pbox">
+            {split.before ? <div className="tp-ptxt tp-prose" dangerouslySetInnerHTML={{ __html: rich(split.before) }} /> : null}
+            <a
+              className="tp-bk tp-pbtn"
+              href={split.href}
+              target="_blank"
+              rel="nofollow noopener"
+              onClick={(e) => {
+                // the WeTravel checkout opens in the pop-up; any other link, and a new-tab click, keep their normal behaviour
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !/wetravel\.com\/checkout_embed/i.test(split.href)) return;
+                e.preventDefault();
+                wetravel.open(split.href);
+              }}
+            >
+              {split.label}
+            </a>
+          </div>
+          {split.after ? <div className="tp-ptxt tp-prose" dangerouslySetInnerHTML={{ __html: rich(split.after) }} /> : null}
+        </>
+      ) : t.private_note ? <div className="tp-ptxt tp-prose" dangerouslySetInnerHTML={{ __html: rich(t.private_note) }} /> : <p className="tp-ptxt">{intro}</p>}
       {t.private_departures?.length ? (
         <>
           <PrivateDates t={t} />
-          <p className="tp-ptxt">If you have any special requests or would like to tailor your trip to your preferences, please complete the form below, and our team will be happy to assist you.</p>
+          {split?.after ? null : <p className="tp-ptxt">If you have any special requests or would like to tailor your trip to your preferences, please complete the form below, and our team will be happy to assist you.</p>}
         </>
       ) : null}
       {form ? (
