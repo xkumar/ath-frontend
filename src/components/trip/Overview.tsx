@@ -55,7 +55,7 @@ function Facts({ t }: { t: Trip }) {
     if (v) rows.push({ i, label, value: v });
   };
   add(0, "Country", f.country);
-  add(1, "Duration", `${f.duration_days} Days`);
+  add(1, "Duration", `${f.duration_days} ${f.duration_days === 1 ? "Day" : "Days"}`);
   add(3, "Activity", f.activity);
   add(4, "Max. altitude", f.max_altitude_m ? `${num(f.max_altitude_m)} m\n${num(f.max_altitude_ft ?? 0)} ft` : null);
   add(5, "Best season", f.best_season);

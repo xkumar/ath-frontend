@@ -410,7 +410,7 @@ function Form({ cfg, av, S, patch, setS, close, bodyRef, xRef, focusBad }: FormP
       <header className="hb-head">
         <div className="hb-ht">
           <b id="hb-title">Book {cfg.name}</b>
-          <span id="hb-sub">{sel ? `${sel.start} to ${sel.end} · ${cfg.days} days` : ""}</span>
+          <span id="hb-sub">{sel ? `${sel.start} to ${sel.end} · ${cfg.days} ${cfg.days === 1 ? "day" : "days"}` : ""}</span>
         </div>
         <button className="hb-x" id="hb-x" type="button" aria-label="Close booking" ref={xRef} onClick={close}>
           <Ic n="x" />

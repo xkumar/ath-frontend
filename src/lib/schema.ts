@@ -110,7 +110,7 @@ export function tripGraph(t: Trip, site: Site): Node | null {
   const trail = [{ name: "Home", url: `${SITE_URL}/` }, { name: t.destination.name, url: `${SITE_URL}/${t.destination.slug}/` }, ...(t.activity ? [{ name: t.activity.name, url: `${SITE_URL}/${t.activity.slug}/` }] : []), { name: t.display_title, url }];
   const f = t.facts;
   const props = [
-    { name: "Duration", value: `${f.duration_days} days` },
+    { name: "Duration", value: `${f.duration_days} ${f.duration_days === 1 ? "day" : "days"}` },
     f.difficulty ? { name: "Difficulty", value: f.difficulty.name } : null,
     f.max_altitude_m ? { name: "Maximum altitude", value: `${f.max_altitude_m} m` } : null,
     f.best_season ? { name: "Best season", value: f.best_season } : null,
