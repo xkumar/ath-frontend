@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
-import { flushSync } from "react-dom";
 import { Icon } from "@/icons/Icon";
 import { FACT_ICON } from "@/icons/slots";
 import { DASH, listItems, NOTE_CHARS, NOTE_ICON, num, pad, plainText, rich } from "@/lib/tripHtml";
@@ -191,22 +190,6 @@ function Facts({ t }: { t: Trip }) {
 export function Overview({ t }: { t: Trip }) {
   const items = listItems(t.highlights.html);
   const hasText = !!t.overview?.replace(/<[^>]*>|&nbsp;/g, "").trim();
-  const [more, setMore] = useState(false);
-  const clamp = useRef<HTMLDivElement>(null);
-  const toggle = () => {
-    const el = clamp.current;
-    if (!el) return;
-    if (!more) {
-      setMore(true);
-      el.style.maxHeight = `${el.scrollHeight}px`;
-    } else {
-      // start the closing animation from the full height
-      el.style.maxHeight = `${el.scrollHeight}px`;
-      void el.offsetWidth;
-      flushSync(() => setMore(false));
-      el.style.maxHeight = "";
-    }
-  };
   return (
     <section className="tp-sec" id="tp-overview" aria-labelledby="tp-ov-h">
       {t.lead ? <div className="tp-lead" dangerouslySetInnerHTML={html(t.lead)} /> : null}
@@ -227,21 +210,7 @@ export function Overview({ t }: { t: Trip }) {
       {hasText ? (
         <>
         <h2>{t.overview_title || `${t.title} overview`}</h2>
-        <div
-          className={`tp-clamp${more ? " open" : ""}`}
-          id="tp-ovc"
-          ref={clamp}
-          onClick={(e) => {
-            // tapping the faded text opens it, unless the tap was on a link or ended a text selection
-            if (!more && !(e.target as HTMLElement).closest("a") && !String(window.getSelection())) toggle();
-          }}
-        >
-          <div className="tp-prose" dangerouslySetInnerHTML={html(t.overview ?? "")} />
-        </div>
-        <button className="tp-more" id="tp-ovm" type="button" aria-expanded={more} aria-controls="tp-ovc" onClick={toggle}>
-          <span>{more ? "Show less" : "Read more"}</span>
-          <Icon name="ui-chevron-down" />
-        </button>
+        <div className="tp-prose" dangerouslySetInnerHTML={html(t.overview ?? "")} />
         </>
       ) : null}
     </section>
