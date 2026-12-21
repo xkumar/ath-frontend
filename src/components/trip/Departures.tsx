@@ -78,7 +78,7 @@ function PrivatePanel({ t, form, visible }: { t: Trip; form?: FormDefinition | n
       {t.private_departures?.length ? (
         <>
           <PrivateDates t={t} />
-          <p className="tp-ptxt">Need another date or something tailored? Send us your plans below.</p>
+          <p className="tp-ptxt">If you have any special requests or would like to tailor your trip to your preferences, please complete the form below, and our team will be happy to assist you.</p>
         </>
       ) : null}
       {form ? (
