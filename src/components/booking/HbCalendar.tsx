@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "@/icons/Icon";
 
 export const MNAME = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -19,8 +19,21 @@ function parseDisplay(s: string): Date | null {
 }
 
 /** The month calendar of start dates, used by the booking pop-up and the trip page's private trip tab. `av` is keyed "YYYY-MM-DD". */
-export function HbCalendar({ av, date, month, onMonth, onPick, limitedKey = true, months = 1 }: { av: Record<string, CalDay>; date: string; month: CalMonth; onMonth: (m: CalMonth) => void; onPick: (k: string) => void; limitedKey?: boolean; months?: 1 | 2 }) {
+export function HbCalendar({ av, date, month, onMonth, onPick, limitedKey = true, months: wanted = 1 }: { av: Record<string, CalDay>; date: string; month: CalMonth; onMonth: (m: CalMonth) => void; onPick: (k: string) => void; limitedKey?: boolean; months?: 1 | 2 }) {
   const { y, m } = month;
+  // two months side by side need room: on a phone only one month is shown
+  const root = useRef<HTMLDivElement>(null);
+  const [narrow, setNarrow] = useState(false);
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el || wanted < 2) return;
+    const check = () => setNarrow(el.clientWidth < 640);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [wanted]);
+  const months = wanted > 1 && narrow ? 1 : wanted;
   const dates = Object.keys(av).sort();
   const minM = dates.length ? +dates[0].slice(0, 4) * 12 + +dates[0].slice(5, 7) - 1 : 0;
   const maxM = dates.length ? +dates[dates.length - 1].slice(0, 4) * 12 + +dates[dates.length - 1].slice(5, 7) - 1 : 0;
@@ -42,7 +55,7 @@ export function HbCalendar({ av, date, month, onMonth, onPick, limitedKey = true
   );
   const gap = <span className="gap" aria-hidden="true" />;
   return (
-    <div className={`hb-cal${months > 1 ? " two" : ""}`}>
+    <div ref={root} className={`hb-cal${months > 1 ? " two" : ""}`}>
       {Array.from({ length: months }, (_, n) => {
         const my = Math.floor((cur + n) / 12);
         const mm = (cur + n) % 12;

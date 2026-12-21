@@ -26,7 +26,7 @@ type C = {
   people_kicker: string; people_heading: string; people_text?: string; people_button_label: string; people_button_url?: string; founder?: string;
   cta_show?: boolean; cta_title: string; cta_text: string; cta_primary_label: string; cta_primary_url: string; cta_secondary_label: string; cta_secondary_url: string;
 };
-type Data = { reviews: { name: string; country: string | null; rating: number; title: string | null; body: string; source: string }[]; video: { code: string; thumb: Img } | null; story_image: Img; give_image: Img; people_image: Img ; award_images?: { image: Img }[] ; why: { eyebrow: string; heading: string; intro: string | null; points: (Item & { icon?: string | null })[]; link_label: string | null; link_url: string | null } | null };
+type Data = { reviews: { name: string; country: string | null; rating: number; title: string | null; body: string; source: string }[]; video: { code: string; thumb: Img } | null; story_image: Img; give_image: Img; people_image: Img ; award_images?: { image: Img }[] ; why: { eyebrow: string; heading: string; intro: string | null; points: (Item & { icon?: string | null })[]; video: { code: string; thumb: Img } | null; link_label: string | null; link_url: string | null } | null };
 
 /** Colourful illustrated icons, in the order of the items (more items than icons start over). */
 const VALUE_ICONS = ["smile", "leaf", "bulb", "people", "glass"];
@@ -171,22 +171,31 @@ export async function AboutTemplate({ page }: { page: CmsPage<C, Data> }) {
 
           {d.why && why.length ? (
             <section className="ab-sec" aria-labelledby="ab-wy-h">
-              <div className="ab-sh">
-                <p className="bp-cat">{d.why.eyebrow}</p>
-                <h2 id="ab-wy-h">{d.why.heading}</h2>
-                {d.why.intro ? <p>{d.why.intro}</p> : null}
-                {d.why.link_label && d.why.link_url ? (
-                  <a className="ds-all" href={d.why.link_url} target="_blank" rel="noopener">
-                    {d.why.link_label}
-                    <Icon name="ui-arrow-right" />
-                  </a>
+              <div className={d.why.video ? "ab-wy-split" : undefined}>
+                <div>
+                  <div className="ab-sh">
+                    <p className="bp-cat">{d.why.eyebrow}</p>
+                    <h2 id="ab-wy-h">{d.why.heading}</h2>
+                    {d.why.intro ? <p>{d.why.intro}</p> : null}
+                    {d.why.link_label && d.why.link_url ? (
+                      <a className="ds-all" href={d.why.link_url} target="_blank" rel="noopener">
+                        {d.why.link_label}
+                        <Icon name="ui-arrow-right" />
+                      </a>
+                    ) : null}
+                  </div>
+                  <ul className="wy-grid">
+                    {why.map((w, i) => (
+                      <Reason w={w} i={i} key={w.title} />
+                    ))}
+                  </ul>
+                </div>
+                {d.why.video ? (
+                  <div className="ab-wy-vid">
+                    <AboutVideo code={d.why.video.code} title={d.why.heading} thumb={d.why.video.thumb} priority={false} />
+                  </div>
                 ) : null}
               </div>
-              <ul className="wy-grid">
-                {why.map((w, i) => (
-                  <Reason w={w} i={i} key={w.title} />
-                ))}
-              </ul>
             </section>
           ) : null}
 
