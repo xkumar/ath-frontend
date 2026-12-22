@@ -1172,3 +1172,6 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
 .pg-text ul{list-style:disc;padding-left:22px}
 .pg-text ol{list-style:decimal;padding-left:22px}
 .pg-text a{text-decoration:underline;text-underline-offset:2px}
+.rv-bar{gap:8px}
+.rv-bar .ac-chips{scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
+@media (pointer:coarse){ .rv-bar .bl-ar{display:none} }

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useViewer } from "@/components/ui/Viewer";
 import type { VideoReviewsPageData } from "@/lib/home";
 import { Icon } from "@/icons/Icon";
@@ -11,6 +11,23 @@ export function VideoReviewsGrid({ data }: { data: VideoReviewsPageData }) {
   const viewer = useViewer();
   const [trip, setTrip] = useState<string>("all");
   const bar = useRef<HTMLDivElement>(null);
+  // the chips scroll sideways: arrows at both ends (desktop), each shown only while there is more to see that way
+  const [more, setMore] = useState({ left: false, right: false });
+  const measure = useCallback(() => {
+    const b = bar.current;
+    if (!b) return;
+    const max = b.scrollWidth - b.clientWidth;
+    setMore({ left: b.scrollLeft > 2, right: b.scrollLeft < max - 2 });
+  }, []);
+  useEffect(() => {
+    const b = bar.current;
+    if (!b) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(b);
+    return () => ro.disconnect();
+  }, [measure, data.trips.length]);
+  const slide = (dir: number) => bar.current?.scrollBy({ left: dir * bar.current.clientWidth * 0.7, behavior: "smooth" });
   const shown = data.items.filter((v) => trip === "all" || v.trips.includes(trip));
 
   function pick(t: string, el: HTMLElement) {
@@ -23,13 +40,19 @@ export function VideoReviewsGrid({ data }: { data: VideoReviewsPageData }) {
     <>
       {data.trips.length > 1 ? (
         <div className="rv-bar">
-          <div className="ac-chips" role="group" aria-label="Trip" ref={bar}>
+          <button type="button" className="bl-ar" aria-label="Scroll trips left" hidden={!more.left} onClick={() => slide(-1)}>
+            <Icon name="ui-chevron-left" />
+          </button>
+          <div className="ac-chips" role="group" aria-label="Trip" ref={bar} onScroll={measure} style={{ "--fl": more.left ? "48px" : "0px", "--fr": more.right ? "48px" : "0px" } as React.CSSProperties}>
             {["all", ...data.trips].map((t) => (
               <button type="button" className="ac-chip" key={t} aria-pressed={trip === t} onClick={(e) => pick(t, e.currentTarget)}>
                 {t === "all" ? "All trips" : t}
               </button>
             ))}
           </div>
+          <button type="button" className="bl-ar" aria-label="Scroll trips right" hidden={!more.right} onClick={() => slide(1)}>
+            <Icon name="ui-chevron-right" />
+          </button>
         </div>
       ) : null}
       <ul className="vr-grid">
