@@ -12,8 +12,10 @@ const LOGO: Record<string, string> = {
   tripadvisor: "/m/logos/tripadvisor-mark.svg",
   google: "/m/logos/google-mark.svg",
   trustpilot: "/m/logos/trustpilot-mark.svg",
-  exped: "/m/footer/exped-mark.png",
+  exped: "/m/logos/exped-mark.svg",
 };
+/** The Exped Review mark is three times as wide as it is tall: it keeps its shape instead of shrinking into a square. */
+const wide = (id: string, h: number) => (id === "exped" ? { width: "auto", height: h, borderRadius: 0 } : undefined);
 const PAGE = 12;
 const initials = (n: string) => {
   const w = n.trim().split(/\s+/).filter(Boolean).map((x) => Array.from(x)[0]);
@@ -35,7 +37,7 @@ function Card({ r, site, onOpen }: { r: Rv; site: Site | undefined; onOpen: (el:
           <b>{r.name}</b>
           {sub ? <small>{sub}</small> : null}
         </div>
-        {site && LOGO[site.id] ? /* eslint-disable-next-line @next/next/no-img-element */ <img className="rvc-src" src={LOGO[site.id]} alt={site.name} width={24} height={24} /> : null}
+        {site && LOGO[site.id] ? /* eslint-disable-next-line @next/next/no-img-element */ <img className="rvc-src" src={LOGO[site.id]} alt={site.name} width={24} height={24} style={wide(site.id, 20)} /> : null}
       </div>
       <div className="rvc-st" role="img" aria-label={`${r.rating} out of 5`}>
         {"★".repeat(r.rating)}
@@ -100,7 +102,7 @@ function ReviewModal({ r, site, onClose }: { r: Rv; site: Site | undefined; onCl
         {site ? (
           <div className="rvm-src">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {LOGO[site.id] ? <img src={LOGO[site.id]} alt={`${site.name} logo`} width={22} height={22} /> : null}
+            {LOGO[site.id] ? <img src={LOGO[site.id]} alt={`${site.name} logo`} width={22} height={22} style={wide(site.id, 22)} /> : null}
             <span>Review on {site.name}</span>
             {site.url ? (
               <a href={site.url} target="_blank" rel="noopener noreferrer">
@@ -137,7 +139,7 @@ export function ReviewsList({ reviews, sites, videoLabel, videoUrl }: { reviews:
           {present.map((s) => (
             <button type="button" className="ac-chip" key={s.id} aria-pressed={src === s.id} onClick={() => { setSrc(s.id); setShown(PAGE); }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={LOGO[s.id]} alt={`${s.name} logo`} width={18} height={18} />
+              <img src={LOGO[s.id]} alt={`${s.name} logo`} width={18} height={18} style={wide(s.id, 18)} />
               {s.name}
             </button>
           ))}

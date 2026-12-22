@@ -338,3 +338,7 @@
 .eo-price b{text-transform:none}
 .eo-list{list-style:none;margin:0;padding:0}
 .eo-cta{grid-row:-2 / -1}
+/* The Exped Review mark is blue; in dark mode it is white (on the selected tab it sits on a white badge, so it stays blue) */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rtab img[src$="exped-mark.svg"]{filter:brightness(0) invert(1)} }
+:root[data-theme="dark"] .rtab img[src$="exped-mark.svg"]{filter:brightness(0) invert(1)}
+.rtab[aria-selected="true"] img[src$="exped-mark.svg"]{filter:none}

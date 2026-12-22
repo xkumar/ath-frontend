@@ -10,7 +10,7 @@ const SRC: Record<string, { name: string; logo: string; color: string; ink: stri
   tripadvisor: { name: "Tripadvisor", logo: "/m/logos/tripadvisor-mark.svg", color: "#00AA6C", ink: "#0D0D0D" },
   google: { name: "Google", logo: "/m/logos/google-mark.svg", color: "#FBBC04", ink: "#141000" },
   trustpilot: { name: "Trustpilot", logo: "/m/logos/trustpilot-mark.svg", color: "#00B67A", ink: "#0D0D0D" },
-  exped: { name: "Exped Review", logo: "/m/footer/exped-mark.png", color: "#1C55AD", ink: "#FFFFFF", wide: true },
+  exped: { name: "Exped Review", logo: "/m/logos/exped-mark.svg", color: "#1C55AD", ink: "#FFFFFF", wide: true },
 };
 // Avatar colours: every one has at least 4.5:1 contrast with white text.
 const AV = ["#B3261E", "#C2410C", "#A16207", "#15803D", "#0F766E", "#0369A1", "#4338CA", "#7E22CE", "#BE185D", "#475569", "#9A3412", "#0E7490"];

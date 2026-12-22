@@ -1175,3 +1175,6 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
 .rv-bar{gap:8px}
 .rv-bar .ac-chips{scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
 @media (pointer:coarse){ .rv-bar .bl-ar{display:none} }
+/* The Exped Review mark is blue; in dark mode it is white */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) img[src$="exped-mark.svg"]{filter:brightness(0) invert(1)} }
+:root[data-theme="dark"] img[src$="exped-mark.svg"]{filter:brightness(0) invert(1)}

@@ -23,7 +23,7 @@ type C = {
 };
 type D = { sites: Site[]; total: string; reviews: Rv[]; texts: { lead: string | null; summary_title: string | null }; tripadvisor_url: string | null; google_url: string | null };
 
-const LOGO: Record<string, string> = { tripadvisor: "/m/logos/tripadvisor-mark.svg", google: "/m/logos/google-mark.svg", trustpilot: "/m/logos/trustpilot-mark.svg", exped: "/m/footer/exped-mark.png" };
+const LOGO: Record<string, string> = { tripadvisor: "/m/logos/tripadvisor-mark.svg", google: "/m/logos/google-mark.svg", trustpilot: "/m/logos/trustpilot-mark.svg", exped: "/m/logos/exped-mark.svg" };
 
 /** Template "Customer reviews" (designed in docs/mockups/reviews.html): a rating summary, a card for each review site, filter buttons and the written reviews. */
 export function ReviewsTemplate({ page }: { page: CmsPage<C, D> }) {
@@ -64,7 +64,7 @@ export function ReviewsTemplate({ page }: { page: CmsPage<C, D> }) {
               const inner = (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={LOGO[s.id]} alt={`${s.name} logo`} width={32} height={32} />
+                  <img src={LOGO[s.id]} alt={`${s.name} logo`} width={32} height={32} style={s.id === "exped" ? { width: "auto", height: 24 } : undefined} />
                   <div>
                     <b>{s.name}</b>
                     <span>{s.count ? `${s.count.toLocaleString("en-US")} reviews` : "Recommended"}</span>
