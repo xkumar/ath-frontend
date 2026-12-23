@@ -84,6 +84,6 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // not for the site's own technical and file addresses
-  matcher: ["/((?!api|_next|storage|m/|.*\\..*).*)"],
+  // not for the site's own technical and file addresses; old ".html" addresses do come through, so they can be redirected
+  matcher: ["/((?!api|_next|storage|m/|.*\\.(?!html$)[^/]*$).*)"],
 };
