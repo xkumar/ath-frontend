@@ -118,9 +118,11 @@ export function tripGraph(t: Trip, site: Site): Node | null {
   // reviews of this trip that the page shows; stars only when there are enough of them to mean something
   const own = t.reviews.filter((r) => r.this_trip && r.rating >= 1);
   const avg = own.length ? own.reduce((s, r) => s + r.rating, 0) / own.length : 0;
-  // the review count entered in the admin (Publishing & SEO) is what search engines get, always; the rating that goes with it is entered there too
-  const count = Math.floor(Number(t.seo?.review_count) || 0);
+  // the review count entered in the admin (Publishing & SEO) is what search engines get; the rating that goes with it is entered there too.
+  // Left empty, the reviews the page shows are counted instead, so the reviews are never listed without an overall rating (Google rejects that)
+  const count = Math.floor(Number(t.seo?.review_count) || 0) || own.length;
   const rating = Number(t.seo?.rating_value) || avg;
+  const stars = count > 0 && rating > 0;
   const breadcrumb = breadcrumbNode(site, `${url}#breadcrumb`, trail);
   const faq = faqNode(site, `${url}#faq`, t.faqs.flatMap((g) => g.items));
   const nodes: (Node | null)[] = [
@@ -155,9 +157,9 @@ export function tripGraph(t: Trip, site: Site): Node | null {
       itinerary: t.itinerary.length
         ? { "@type": "ItemList", itemListElement: t.itinerary.map((d) => ({ "@type": "ListItem", position: d.day, name: `Day ${d.day}: ${text(d.title)}` })) }
         : undefined,
-      aggregateRating: count > 0 && rating > 0 ? { "@type": "AggregateRating", ratingValue: Number(rating.toFixed(1)), reviewCount: count, bestRating: 5, worstRating: 1 } : undefined,
+      aggregateRating: stars ? { "@type": "AggregateRating", ratingValue: Number(rating.toFixed(1)), reviewCount: count, bestRating: 5, worstRating: 1 } : undefined,
       review:
-        own.length >= 3
+        stars && own.length >= 3
           ? own.slice(0, MAX_REVIEWS).map((r) => ({ "@type": "Review", author: { "@type": "Person", name: r.name }, name: r.title || undefined, reviewBody: text(r.body), datePublished: r.date || undefined, reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 } }))
           : undefined,
     },
