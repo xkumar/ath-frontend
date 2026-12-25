@@ -30,6 +30,8 @@ export function TripPage({ t, inquiry, privateForm }: { t: Trip; inquiry?: FormD
           <div className="tp-body">
           <Subnav t={t} />
           <div className="tp-cols">
+            {/* the booking card comes first in the page: on a phone it is shown above the text, and when it came after it the text jumped down when it arrived */}
+            <Side t={t} />
             <div className="tp-main">
               <Overview t={t} />
               <ShortItinerary t={t} />
@@ -44,7 +46,6 @@ export function TripPage({ t, inquiry, privateForm }: { t: Trip; inquiry?: FormD
               <Reviews t={t} />
               <VideoReviews t={t} />
             </div>
-            <Side t={t} />
           </div>
           </div>
           <Related t={t} />

@@ -43,8 +43,8 @@
 .tp-all svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .tp-all:hover{background:var(--gold)}
 .tp-cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,4cqi,56px);align-items:start;margin-top:clamp(16px,2cqi,24px)}
-.tp-main{min-width:0}
-.tp-side{position:sticky;top:calc(var(--hdr-h) + 16px);display:flex;flex-direction:column;gap:16px}
+.tp-main{min-width:0;grid-column:1;grid-row:1}
+.tp-side{position:sticky;top:calc(var(--hdr-h) + 16px);display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:1}
 .tp-sh-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tp-lead{margin:0 0 20px;font-size:18px;line-height:28px;color:var(--t2head);font-weight:500}
 .tp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px;margin:0 0 8px;padding:24px;border-radius:16px;background:color-mix(in srgb,var(--info) 8%,var(--card))}
@@ -217,7 +217,8 @@
 .tp-bar{display:none}
 @container (max-width: 1000px){
   .tp-cols{grid-template-columns:1fr}
-  .tp-side{position:static;order:-1}
+  .tp-main,.tp-side{grid-column:auto;grid-row:auto}
+  .tp-side{position:static}
   .tp-bar{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px,3cqi);background:var(--card);box-shadow:0 -8px 24px -12px rgba(0,0,0,.3);border-top:1px solid var(--line)}
   .tp-bar div{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
   .tp-bar small{font-size:12px;color:var(--muted)}

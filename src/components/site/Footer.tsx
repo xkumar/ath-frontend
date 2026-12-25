@@ -84,7 +84,7 @@ async function FooterLower({ f }: { f: FooterData }) {
                 {f.recommended.map((r, i) => (
                   <a key={i} href={r.url ?? "#"} target="_blank" rel="nofollow noopener" aria-label={r.logo.alt}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={siteImage(r.logo.url, 384)} alt={r.logo.alt} loading="lazy" decoding="async" />
+                    <img src={siteImage(r.logo.url, 384)} alt={r.logo.alt} width={r.logo.width ?? undefined} height={r.logo.height ?? undefined} loading="lazy" decoding="async" />
                   </a>
                 ))}
               </div>
