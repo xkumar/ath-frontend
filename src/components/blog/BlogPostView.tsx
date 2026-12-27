@@ -85,9 +85,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
                           <span>{f.question}</span>
                           <Icon name="ui-plus" />
                         </summary>
-                        <div>
-                          <p>{f.answer}</p>
-                        </div>
+                        <div className="ds-rich" dangerouslySetInnerHTML={{ __html: f.answer }} />
                       </details>
                     ))}
                   </div>
