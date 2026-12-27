@@ -15,6 +15,9 @@ Ace the Himalaya works with experienced local trekking guides and climbing profe
 - Tourism License No.: 812
 - Certification: Travelife Certified
 - Awards: Tripadvisor Travelers' Choice Best of the Best (2022, 2024, 2025, 2026); Tripadvisor Certificate of Excellence (2012–2019)
+- Guides: Licensed and trained
+- Permits: Ace arranges required trekking permits, including restricted-area permits such as Manaslu; for Bhutan and Tibet it handles permits and visas
+- Prices: Listed per person in USD on each trip page
 - Email: info@acethehimalaya.com
 - Phone: +977 1 4523719, +977 1 4523720
 - WhatsApp: +977 9851233710
@@ -37,71 +40,75 @@ Ace the Himalaya works with experienced local trekking guides and climbing profe
 
 - [Meet the Team]({{SITE}}/team/): Office staff and guides.
 
+- [Terms and Conditions]({{SITE}}/terms-and-conditions/): Booking, payment, cancellation, and rescheduling terms.
+
 - [Contact Us]({{SITE}}/contact-us/): Kathmandu office, phone, WhatsApp, and email.
+
+Each trip lists its duration, maximum altitude, and difficulty (city tours list duration only).
 
 ## Everest Region
 
-- [Everest Base Camp Trek – 14 Days]({{SITE}}/trip/everest-base-camp-trek/): Best-selling EBC Trek featuring iconic Himalayan scenery, Sherpa culture, and expert local guides.
+- [Everest Base Camp Trek – 14 Days]({{SITE}}/trip/everest-base-camp-trek/): 5,555 m, Strenuous. Best-selling EBC Trek featuring iconic Himalayan scenery, Sherpa culture, and expert local guides.
 
-- [Everest Base Camp Trek with Helicopter Return – 12 Days]({{SITE}}/trip/ebc-trek-with-helicopter-return/): EBC trek with a scenic helicopter return from Gorakshep.
+- [Everest Base Camp Trek with Helicopter Return – 12 Days]({{SITE}}/trip/ebc-trek-with-helicopter-return/): 5,555 m, Strenuous. EBC trek with a scenic helicopter return from Gorakshep.
 
-- [Gokyo to Everest Base Camp Trek – 17 Days]({{SITE}}/trip/gokyo-to-everest-base-camp-trek/): Guided Everest trek combining Gokyo Lakes, Cho La Pass, and Everest Base Camp.
+- [Gokyo to Everest Base Camp Trek – 17 Days]({{SITE}}/trip/gokyo-to-everest-base-camp-trek/): 5,555 m, Strenuous. Guided Everest trek combining Gokyo Lakes, Cho La Pass, and Everest Base Camp.
 
-- [Everest Three Passes Trek – 20 Days]({{SITE}}/trip/everest-three-passes-trek/): Challenging Everest trekking package covering the three high passes of the Khumbu.
+- [Everest Three Passes Trek – 20 Days]({{SITE}}/trip/everest-three-passes-trek/): 5,555 m, Strenuous. Challenging Everest trekking package covering the three high passes of the Khumbu.
 
-- [Everest Panorama Trek – 9 Days]({{SITE}}/trip/everest-panorama-trek/): Shorter Everest region trek.
+- [Everest Panorama Trek – 9 Days]({{SITE}}/trip/everest-panorama-trek/): 3,880 m, Demanding. Shorter Everest region trek.
 
-- [Gokyo Lake Trek – 13 Days]({{SITE}}/trip/gokyo-lake-trek/): Trek to the Gokyo Lakes.
+- [Gokyo Lake Trek – 13 Days]({{SITE}}/trip/gokyo-lake-trek/): 5,483 m, Strenuous. Trek to the Gokyo Lakes.
 
 ## Annapurna Region
 
-- [Annapurna Base Camp Trek – 12 Days]({{SITE}}/trip/annapurna-base-camp-trek/): Popular Annapurna Base Camp trekking package with experienced Nepal trekking guides.
+- [Annapurna Base Camp Trek – 12 Days]({{SITE}}/trip/annapurna-base-camp-trek/): 4,130 m, Demanding. Popular Annapurna Base Camp trekking package with experienced Nepal trekking guides.
 
-- [Short Annapurna Base Camp Trek – 10 Days]({{SITE}}/trip/short-annapurna-base-camp-trek/): Short Annapurna Base Camp trek for travelers with limited time in Nepal.
+- [Short Annapurna Base Camp Trek – 10 Days]({{SITE}}/trip/short-annapurna-base-camp-trek/): 4,130 m, Demanding. Short Annapurna Base Camp trek for travelers with limited time in Nepal.
 
-- [Annapurna Circuit Trek – 13 Days]({{SITE}}/trip/annapurna-circuit-trek/): Classic Annapurna Circuit trekking tour with expert local guides.
+- [Annapurna Circuit Trek – 13 Days]({{SITE}}/trip/annapurna-circuit-trek/): 5,416 m, Strenuous. Classic Annapurna Circuit trekking tour with expert local guides.
 
-- [Ghorepani Poon Hill Trek – 9 Days]({{SITE}}/trip/ghorepani-poon-hill-trek/): Popular short Nepal trek with Poon Hill sunrise and Annapurna views.
+- [Ghorepani Poon Hill Trek – 9 Days]({{SITE}}/trip/ghorepani-poon-hill-trek/): 3,210 m, Moderate. Popular short Nepal trek with Poon Hill sunrise and Annapurna views.
 
-- [Mardi Himal Trek – 10 Days]({{SITE}}/trip/mardi-himal-trek/): Short Nepal trekking package with spectacular Annapurna and Machhapuchhre views.
+- [Mardi Himal Trek – 10 Days]({{SITE}}/trip/mardi-himal-trek/): 4,500 m, Demanding. Short Nepal trekking package with spectacular Annapurna and Machhapuchhre views.
 
-- [Annapurna Base Camp Trek with Helicopter Return – 11 Days]({{SITE}}/trip/annapurna-base-camp-trek-with-helicopter-return/): Annapurna Base Camp with a helicopter return.
+- [Annapurna Base Camp Trek with Helicopter Return – 11 Days]({{SITE}}/trip/annapurna-base-camp-trek-with-helicopter-return/): 4,130 m, Demanding. Annapurna Base Camp with a helicopter return.
 
-- [Annapurna Circuit with Tilicho Lake Trek – 17 Days]({{SITE}}/trip/annapurna-circuit-with-tilicho-lake-trek/): Annapurna Circuit with a side trip to Tilicho Lake.
+- [Annapurna Circuit with Tilicho Lake Trek – 17 Days]({{SITE}}/trip/annapurna-circuit-with-tilicho-lake-trek/): 5,416 m, Strenuous. Annapurna Circuit with a side trip to Tilicho Lake.
 
 ## Manaslu, Langtang & Remote Region Trekking in Nepal
 
-- [Manaslu Circuit Trek – 15 Days]({{SITE}}/trip/manaslu-circuit-trek/): Guided Manaslu Circuit trek operated by an experienced trekking company in Nepal.
+- [Manaslu Circuit Trek – 15 Days]({{SITE}}/trip/manaslu-circuit-trek/): 5,160 m, Strenuous. Guided Manaslu Circuit trek operated by an experienced trekking company in Nepal.
 
-- [Langtang Valley Trek – 10 Days]({{SITE}}/trip/langtang-valley-trek/): Popular Langtang trekking package with local guides and Himalayan scenery.
+- [Langtang Valley Trek – 10 Days]({{SITE}}/trip/langtang-valley-trek/): 4,984 m, Strenuous. Popular Langtang trekking package with local guides and Himalayan scenery.
 
-- [Tsum Valley Trek – 16 Days]({{SITE}}/trip/tsum-valley-trek/): Remote Nepal trekking tour through traditional Himalayan villages and Buddhist communities.
+- [Tsum Valley Trek – 16 Days]({{SITE}}/trip/tsum-valley-trek/): 3,700 m, Demanding. Remote Nepal trekking tour through traditional Himalayan villages and Buddhist communities.
 
-- [Upper Mustang Trek (Drive & Trek) – 15 Days]({{SITE}}/trip/upper-mustang-trek/): Guided Upper Mustang trek through Nepal's restricted trans-Himalayan region.
+- [Upper Mustang Trek (Drive & Trek) – 15 Days]({{SITE}}/trip/upper-mustang-trek/): 4,135 m, Demanding. Guided Upper Mustang trek through Nepal's restricted trans-Himalayan region.
 
-- [Manaslu Tsum Valley Trek – 21 Days]({{SITE}}/trip/manaslu-tsum-valley-trek/): Manaslu Circuit combined with Tsum Valley.
+- [Manaslu Tsum Valley Trek – 21 Days]({{SITE}}/trip/manaslu-tsum-valley-trek/): 5,160 m, Strenuous. Manaslu Circuit combined with Tsum Valley.
 
-- [Kanchenjunga Base Camp Trek – 22 Days]({{SITE}}/trip/kanchenjunga-base-camp-trek/): Remote trek in far eastern Nepal.
+- [Kanchenjunga Base Camp Trek – 22 Days]({{SITE}}/trip/kanchenjunga-base-camp-trek/): 5,140 m, Strenuous. Remote trek in far eastern Nepal.
 
-- [Upper Dolpo Trek – 25 Days]({{SITE}}/trip/upper-dolpo-trek/): Remote trek in the Dolpo region.
+- [Upper Dolpo Trek – 25 Days]({{SITE}}/trip/upper-dolpo-trek/): 5,306 m, Strenuous. Remote trek in the Dolpo region.
 
 ## Peak Climbing & Mountaineering
 
-- [Island Peak Climbing – 15 Days]({{SITE}}/trip/island-peak-climbing/): Popular Nepal peak climbing adventure with experienced Himalayan climbing guides.
+- [Island Peak Climbing – 15 Days]({{SITE}}/trip/island-peak-climbing/): 6,187 m, Advanced Beginner. Popular Nepal peak climbing adventure with experienced Himalayan climbing guides.
 
-- [Mera Peak Climbing – 19 Days]({{SITE}}/trip/mera-peak-climbing/): Guided Mera Peak climbing expedition with professional local support.
+- [Mera Peak Climbing – 19 Days]({{SITE}}/trip/mera-peak-climbing/): 6,470 m, Advanced Beginner. Guided Mera Peak climbing expedition with professional local support.
 
-- [Everest Base Camp and Lobuche East – 18 Days]({{SITE}}/trip/everest-base-camp-and-lobuche-east/): Everest Base Camp trek and Lobuche East climbing adventure in Nepal.
+- [Everest Base Camp and Lobuche East – 18 Days]({{SITE}}/trip/everest-base-camp-and-lobuche-east/): 6,119 m, Advanced Beginner. Everest Base Camp trek and Lobuche East climbing adventure in Nepal.
 
 ## Luxury Treks
 
-- [Everest Base Camp Luxury Trek – 14 Days]({{SITE}}/trip/everest-base-camp-luxury-trek/): Luxury Everest Base Camp trekking package with expert local guides.
+- [Everest Base Camp Luxury Trek – 14 Days]({{SITE}}/trip/everest-base-camp-luxury-trek/): 5,555 m, Strenuous. Luxury Everest Base Camp trekking package with expert local guides.
 
-- [Luxury Everest Base Camp Trek with Helicopter Return – 11 Days]({{SITE}}/trip/luxury-everest-base-camp-trek-with-helicopter-return/): Luxury Everest Base Camp trek with premium lodges and helicopter return.
+- [Luxury Everest Base Camp Trek with Helicopter Return – 11 Days]({{SITE}}/trip/luxury-everest-base-camp-trek-with-helicopter-return/): 5,555 m, Strenuous. Luxury Everest Base Camp trek with premium lodges and helicopter return.
 
-- [VIP Everest Base Camp Trek – 10 Days]({{SITE}}/trip/vvip-everest-base-camp-trek/): Premium private Everest Base Camp trekking experience in Nepal.
+- [VIP Everest Base Camp Trek – 10 Days]({{SITE}}/trip/vvip-everest-base-camp-trek/): 5,555 m, Strenuous. Premium private Everest Base Camp trekking experience in Nepal.
 
-- [Annapurna in Luxury – 9 Days]({{SITE}}/trip/annapurna-in-luxury/): Luxury Annapurna trekking holiday with personalized service and comfortable lodges.
+- [Annapurna in Luxury – 9 Days]({{SITE}}/trip/annapurna-in-luxury/): 1,940 m, Moderate. Luxury Annapurna trekking holiday with personalized service and comfortable lodges.
 
 ## Nepal Cultural & Sightseeing Tours
 
@@ -109,19 +116,19 @@ Ace the Himalaya works with experienced local trekking guides and climbing profe
 
 - [Kathmandu and Pokhara Unveiled – 5 Days]({{SITE}}/trip/kathmandu-and-pokhara-unveiled/): Nepal cultural tour combining Kathmandu and Pokhara sightseeing, heritage attractions, and Himalayan scenery.
 
-- [Nepal Highlights – 14 Days]({{SITE}}/trip/nepal-highlights/): Nepal highlights tour combining cultural sightseeing, Himalayan scenery, wildlife experiences, and popular destinations.
+- [Nepal Highlights – 14 Days]({{SITE}}/trip/nepal-highlights/): 1,600 m, Easy. Nepal highlights tour combining cultural sightseeing, Himalayan scenery, wildlife experiences, and popular destinations.
 
-- [Experience Nepal – 15 Days]({{SITE}}/trip/experience-nepal/): Complete Nepal tour featuring cultural heritage, sightseeing, wildlife, Himalayan landscapes, and authentic local experiences.
+- [Experience Nepal – 15 Days]({{SITE}}/trip/experience-nepal/): 3,210 m, Active. Complete Nepal tour featuring cultural heritage, sightseeing, wildlife, Himalayan landscapes, and authentic local experiences.
 
 ## Tibet & Bhutan Tours & Adventures
 
-- [Lhasa Overland Tour from Kathmandu – 13 Days]({{SITE}}/trip/lhasa-overland-tour-from-kathmandu/): Kathmandu to Lhasa overland tour combining Tibetan culture, historic sites, and spectacular Himalayan landscapes.
+- [Lhasa Overland Tour from Kathmandu – 13 Days]({{SITE}}/trip/lhasa-overland-tour-from-kathmandu/): 5,220 m, Demanding. Kathmandu to Lhasa overland tour combining Tibetan culture, historic sites, and spectacular Himalayan landscapes.
 
-- [Kailash Mansarovar Yatra – 16 Days]({{SITE}}/trip/kailash-mansarovar-yatra/): Kailash Mansarovar pilgrimage tour combining sacred Mount Kailash, Lake Manasarovar and spiritual experiences.
+- [Kailash Mansarovar Yatra – 16 Days]({{SITE}}/trip/kailash-mansarovar-yatra/): 5,600 m, Demanding. Kailash Mansarovar pilgrimage tour combining sacred Mount Kailash, Lake Manasarovar and spiritual experiences.
 
-- [Bhutan Vistas Tour – 5 Days]({{SITE}}/trip/bhutan-vistas-tour/): Short Bhutan tour featuring cultural sightseeing, Buddhist heritage, Himalayan scenery, and popular Bhutan attractions.
+- [Bhutan Vistas Tour – 5 Days]({{SITE}}/trip/bhutan-vistas-tour/): 3,120 m, Easy. Short Bhutan tour featuring cultural sightseeing, Buddhist heritage, Himalayan scenery, and popular Bhutan attractions.
 
-- [Druk Path Trek – 8 Days]({{SITE}}/trip/druk-path-trek/): Popular Bhutan trek combining Himalayan hiking, mountain scenery, ancient monasteries, and cultural experiences.
+- [Druk Path Trek – 8 Days]({{SITE}}/trip/druk-path-trek/): 4,090 m, Demanding. Popular Bhutan trek combining Himalayan hiking, mountain scenery, ancient monasteries, and cultural experiences.
 
 ## Nepal Trekking Blogs & Travel Guides
 
