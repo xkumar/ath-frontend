@@ -38,7 +38,12 @@ const nextConfig: NextConfig = {
   },
   // the index address WordPress (Yoast) sites use: the old site's was /sitemap_index.xml
   async redirects() {
-    return [{ source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true }];
+    return [
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      // the old site's pictures and files: /wp-content/uploads/2022/10/Makalu.jpg is now /storage/2022/10/Makalu.jpg (same year, month and
+      // name). Done here, not in the Redirects of the admin: that one lowercases the address and never sees addresses with a file ending.
+      { source: "/wp-content/uploads/:path*", destination: "/storage/:path*", permanent: true },
+    ];
   },
   // basic protection on every answer: no guessing of file types, no framing by other sites, and no more of the address than needed is passed on
   async headers() {
