@@ -1,4 +1,4 @@
-# Ace the Himalaya – Best Trekking Company in Nepal
+# Ace the Himalaya
 
 > Ace the Himalaya is a locally owned trekking and adventure travel company based in Kathmandu, Nepal, specializing in guided Nepal trekking tours, Himalayan hiking, peak climbing, mountaineering, cultural tours, luxury treks, private journeys, and tailor-made adventures across Nepal, Bhutan, and Tibet.
 
@@ -6,11 +6,38 @@ Ace the Himalaya is an established Nepal trekking company and Himalayan adventur
 
 Ace the Himalaya works with experienced local trekking guides and climbing professionals and focuses on traveler safety, responsible and sustainable tourism, personalized service, acclimatization, and professionally managed Himalayan logistics. Popular destinations include Everest Base Camp, Annapurna Base Camp, Annapurna Circuit, Manaslu Circuit, Langtang Valley, Upper Mustang, Gokyo Lakes, and major trekking peaks of Nepal.
 
+## Key Facts
+
+- Founded: 2006, by Prem K. Khatry
+- Office: A1 Business complex, Thamel Marg, Kathmandu, Bagmati Province 44600, Nepal
+- Google Maps: https://g.page/r/Car__Z_bLuY8EBM/
+- Company Registration No.: 43821
+- Tourism License No.: 812
+- Certification: Travelife Certified
+- Awards: Tripadvisor Travelers' Choice Best of the Best (2022, 2024, 2025, 2026); Tripadvisor Certificate of Excellence (2012–2019)
+- Email: info@acethehimalaya.com
+- Phone: +977 1 4523719, +977 1 4523720
+- WhatsApp: +977 9851233710
+
 ## About Ace the Himalaya
 
-- [Ace the Himalaya – Best Trekking Company in Nepal]({{SITE}}/): One of the best trekking companies in Nepal, Ace the Himalaya is Travelife Certified and a Tripadvisor Travelers’ Choice Best of the Best award recipient in 2026, 2025, 2024, and 2022, offering guided Himalayan treks with sustainable adventures using Katadyn water filtration systems.
+- [Home]({{SITE}}/): Trip search, destinations, and current offers.
 
 - [About Ace the Himalaya]({{SITE}}/about-us/): Trusted trekking agency in Nepal with experienced local guides and Himalayan expertise.
+
+- [Why Ace]({{SITE}}/why-ace/): Reasons to book with Ace the Himalaya.
+
+- [Reviews]({{SITE}}/reviews/): Traveler reviews.
+
+- [Awards and Achievements]({{SITE}}/awards/): Awards and recognition.
+
+- [Legal Documents]({{SITE}}/legal-documents/): Company registration and licences.
+
+- [Sustainability Policy]({{SITE}}/sustainability-policy/): Responsible travel commitments.
+
+- [Meet the Team]({{SITE}}/team/): Office staff and guides.
+
+- [Contact Us]({{SITE}}/contact-us/): Kathmandu office, phone, WhatsApp, and email.
 
 ## Everest Region
 
@@ -22,17 +49,25 @@ Ace the Himalaya works with experienced local trekking guides and climbing profe
 
 - [Everest Three Passes Trek – 20 Days]({{SITE}}/trip/everest-three-passes-trek/): Challenging Everest trekking package covering the three high passes of the Khumbu.
 
+- [Everest Panorama Trek – 9 Days]({{SITE}}/trip/everest-panorama-trek/): Shorter Everest region trek.
+
+- [Gokyo Lake Trek – 13 Days]({{SITE}}/trip/gokyo-lake-trek/): Trek to the Gokyo Lakes.
+
 ## Annapurna Region
 
-- [Annapurna Base Camp Trek – 13 Days]({{SITE}}/trip/annapurna-base-camp-trek/): Popular Annapurna Base Camp trekking package with experienced Nepal trekking guides.
+- [Annapurna Base Camp Trek – 12 Days]({{SITE}}/trip/annapurna-base-camp-trek/): Popular Annapurna Base Camp trekking package with experienced Nepal trekking guides.
 
 - [Short Annapurna Base Camp Trek – 10 Days]({{SITE}}/trip/short-annapurna-base-camp-trek/): Short Annapurna Base Camp trek for travelers with limited time in Nepal.
 
-- [Annapurna Circuit Trek – 16 Days]({{SITE}}/trip/annapurna-circuit-trek/): Classic Annapurna Circuit trekking tour with expert local guides.
+- [Annapurna Circuit Trek – 13 Days]({{SITE}}/trip/annapurna-circuit-trek/): Classic Annapurna Circuit trekking tour with expert local guides.
 
 - [Ghorepani Poon Hill Trek – 9 Days]({{SITE}}/trip/ghorepani-poon-hill-trek/): Popular short Nepal trek with Poon Hill sunrise and Annapurna views.
 
 - [Mardi Himal Trek – 10 Days]({{SITE}}/trip/mardi-himal-trek/): Short Nepal trekking package with spectacular Annapurna and Machhapuchhre views.
+
+- [Annapurna Base Camp Trek with Helicopter Return – 11 Days]({{SITE}}/trip/annapurna-base-camp-trek-with-helicopter-return/): Annapurna Base Camp with a helicopter return.
+
+- [Annapurna Circuit with Tilicho Lake Trek – 17 Days]({{SITE}}/trip/annapurna-circuit-with-tilicho-lake-trek/): Annapurna Circuit with a side trip to Tilicho Lake.
 
 ## Manaslu, Langtang & Remote Region Trekking in Nepal
 
@@ -42,7 +77,13 @@ Ace the Himalaya works with experienced local trekking guides and climbing profe
 
 - [Tsum Valley Trek – 16 Days]({{SITE}}/trip/tsum-valley-trek/): Remote Nepal trekking tour through traditional Himalayan villages and Buddhist communities.
 
-- [Upper Mustang Trek – 16 Days]({{SITE}}/trip/upper-mustang-trek/): Guided Upper Mustang trek through Nepal's restricted trans-Himalayan region.
+- [Upper Mustang Trek (Drive & Trek) – 15 Days]({{SITE}}/trip/upper-mustang-trek/): Guided Upper Mustang trek through Nepal's restricted trans-Himalayan region.
+
+- [Manaslu Tsum Valley Trek – 21 Days]({{SITE}}/trip/manaslu-tsum-valley-trek/): Manaslu Circuit combined with Tsum Valley.
+
+- [Kanchenjunga Base Camp Trek – 22 Days]({{SITE}}/trip/kanchenjunga-base-camp-trek/): Remote trek in far eastern Nepal.
+
+- [Upper Dolpo Trek – 25 Days]({{SITE}}/trip/upper-dolpo-trek/): Remote trek in the Dolpo region.
 
 ## Peak Climbing & Mountaineering
 
@@ -90,4 +131,14 @@ Ace the Himalaya works with experienced local trekking guides and climbing profe
 
 - [How to Prepare for Everest Base Camp Trek]({{SITE}}/how-to-prepare-for-everest-base-camp-trek/): Learn how to prepare for the Everest Base Camp trek with practical guidance on physical training, fitness, acclimatization, packing, gear, and essential EBC preparation tips.
 
-- [Where Is Mount Everest? Location, Height & Facts]({{SITE}}/where-is-mount-everest/): Discover where Mount Everest is located, its height, location in Nepal and Tibet, Himalayan geography, and key facts about the world's highest mountain.
+- [Where Is Mount Everest? Location, Height & Facts]({{SITE}}/where-is-mount-everest-located/): Discover where Mount Everest is located, its height, location in Nepal and Tibet, Himalayan geography, and key facts about the world's highest mountain.
+
+- [Best Time for Everest Base Camp Trek]({{SITE}}/best-time-for-everest-base-camp-trek/): Seasons and weather on the EBC route.
+
+- [Everest Base Camp Trek Difficulty]({{SITE}}/everest-base-camp-trek-difficulty/): How hard the trek is and why.
+
+- [Everest Base Camp Trek Packing List]({{SITE}}/everest-base-camp-trek-packing-list/): Gear and clothing checklist.
+
+- [Altitude Sickness Prevention]({{SITE}}/altitude-sickness-prevention/): Preventing altitude sickness on treks in Nepal.
+
+- [Nepal Travel Insurance]({{SITE}}/nepal-travel-insurance/): Why travelers to Nepal need insurance.
