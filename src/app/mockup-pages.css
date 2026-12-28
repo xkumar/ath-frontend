@@ -147,7 +147,10 @@ p.bs-chips{margin:0 0 12px}
 .bs-body .bs-trip a.card{color:var(--ink);font-size:16px;line-height:24px;text-decoration:none}
 .bs-body .bs-trip a.card:hover,.bs-body .bs-trip a.card:focus-visible{text-decoration:none}
 .bs-body .bs-trip .card h3{margin:0;font-size:16px;line-height:24px}
-.bs-trip{margin:8px 0 24px;padding:12px}
+.bs-trip{margin:8px 0 24px;padding:12px;display:flex;flex-direction:column;gap:12px}
+/* the photo fills the box beside the text and does not set the card height (it made each card about 210px tall) */
+.bs-trip .card .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bs-trip .card .cbody h3{min-height:0}
 .bs-tl{margin:0 0 8px}
 .bs-body img,.bs-hero img{display:block;width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;outline:0;box-shadow:none;background:none}
 .bs-hero img{width:100%}

@@ -7,11 +7,11 @@ import { Icon } from "@/icons/Icon";
 const TYPE = { group: ["Group", "ui-group"], private: ["Private", "ui-person"], both: ["Group & Private", "ui-group"] } as const;
 const usd = (n: number) => n.toLocaleString("en-US");
 
-/** A trip card of the home page rails. `compact` leaves out the Group / Private pill. */
-export function TripCardView({ t, i, compact = false, meta }: { t: TripCard; i: number; compact?: boolean; meta?: ReactNode }) {
+/** A trip card of the home page rails. `compact` leaves out the Group / Private pill; `newTab` opens the trip in a new tab. */
+export function TripCardView({ t, i, compact = false, meta, newTab = false }: { t: TripCard; i: number; compact?: boolean; meta?: ReactNode; newTab?: boolean }) {
   const [label, icon] = TYPE[t.type] ?? TYPE.both;
   return (
-    <Link className="card" style={{ "--i": i } as CSSProperties} href={`/trip/${t.slug}/`}>
+    <Link className="card" style={{ "--i": i } as CSSProperties} href={`/trip/${t.slug}/`} {...(newTab ? { target: "_blank", rel: "noopener" } : {})}>
       <div className="media">
         {t.image ? <Image src={t.image} alt={t.title} width={720} height={480} sizes="(max-width: 700px) 85vw, 336px" /> : null}
         {t.offer ? (

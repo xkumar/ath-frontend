@@ -103,6 +103,24 @@ export function PostVideos() {
   useEffect(() => {
     const body = document.getElementById("bs-body");
     if (!body) return;
+    // the sharp picture (maxresdefault) does not exist for every video: YouTube then sends an error or a tiny grey image, and the 480x360 one is used instead
+    body.querySelectorAll<HTMLImageElement>(".bs-yt img").forEach((img) => {
+      const id = img.closest<HTMLElement>(".bs-yt")?.dataset.yt;
+      if (!id) return;
+      const fallback = () => {
+        if (img.dataset.fb) return;
+        img.dataset.fb = "1";
+        img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      };
+      const check = () => {
+        if (img.naturalWidth <= 120) fallback();
+      };
+      if (img.complete) check();
+      else {
+        img.addEventListener("error", fallback, { once: true });
+        img.addEventListener("load", check, { once: true });
+      }
+    });
     const click = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const box = (e.target as Element).closest<HTMLElement>(".bs-yt-a")?.parentElement;

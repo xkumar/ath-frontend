@@ -19,6 +19,7 @@ export type BlogPost = {
   body: string;
   toc: { id: string; title: string }[];
   faqs: { question: string; answer: string }[];
+  faqs_title?: string | null;
   author: { name: string; photo: string | null; bio: string | null } | null;
   trips: TripCard[];
   more: { title: string; url: string; excerpt: string | null; category: string | null; image: string | null; published_at: string | null; read_minutes: number }[];

@@ -78,7 +78,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
               ) : null}
               {post.faqs?.length ? (
                 <section className="bs-faq" aria-labelledby="bs-faq-h">
-                  <h2 id="bs-faq-h">Frequently asked questions</h2>
+                  <h2 id="bs-faq-h">{post.faqs_title || "Frequently asked questions"}</h2>
                   <div className="fq-grid">
                     {post.faqs.map((f) => (
                       <details className="fq" key={f.question}>
@@ -96,7 +96,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
                 <aside className="bs-trip" aria-label="Featured trips">
                   <p className="bs-tl">{post.trips.length > 1 ? "Featured trips" : "Featured trip"}</p>
                   {post.trips.map((t, i) => (
-                    <TripCardView t={t} i={i} key={t.slug} />
+                    <TripCardView t={t} i={i} key={t.slug} newTab />
                   ))}
                 </aside>
               ) : null}
