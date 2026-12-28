@@ -1178,3 +1178,20 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
 /* The Exped Review mark is blue; in dark mode it is white */
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) img[src$="exped-mark.svg"]{filter:brightness(0) invert(1)} }
 :root[data-theme="dark"] img[src$="exped-mark.svg"]{filter:brightness(0) invert(1)}
+/* blog post: a YouTube link on its own line is shown as the video picture with a play button (clicking swaps in the player). 16:9, as wide as the text, so it fits every screen. */
+.bs-body .bs-yt{position:relative;aspect-ratio:16/9;width:100%;margin:8px 0 28px;border-radius:16px;overflow:hidden;background:#000}
+.bs-body .bs-yt-a{position:absolute;inset:0;display:block;-webkit-tap-highlight-color:transparent}
+.bs-body .bs-yt-a:hover{text-decoration:none}
+.bs-body .bs-yt-a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.bs-body .bs-yt img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
+.bs-body .bs-yt-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.68);box-shadow:0 0 0 2px rgba(255,255,255,.85);transition:background .15s,transform .15s}
+.bs-body .bs-yt-play::before{content:"";position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
+.bs-body .bs-yt-a:hover .bs-yt-play,.bs-body .bs-yt-a:focus-visible .bs-yt-play{background:var(--gold);transform:scale(1.06)}
+.bs-body .bs-yt-a:hover .bs-yt-play::before,.bs-body .bs-yt-a:focus-visible .bs-yt-play::before{border-left-color:#000}
+.bs-body .bs-yt-f{position:absolute;inset:0;width:100%;height:100%;border:0}
+@container (max-width: 640px){
+  .bs-body .bs-yt{margin:4px 0 24px;border-radius:12px}
+  .bs-body .bs-yt-play{width:52px;height:52px;margin:-26px 0 0 -26px}
+  .bs-body .bs-yt-play::before{left:20px;top:16px;border-width:10px 0 10px 16px}
+}
+@media (prefers-reduced-motion: reduce){ .bs-body .bs-yt-play{transition:none} }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "@/components/site/Link";
-import { PostProgress, PostToc, ShareMenu } from "@/components/blog/PostClient";
+import { PostProgress, PostToc, PostVideos, ShareMenu } from "@/components/blog/PostClient";
 import { TripCardView } from "@/components/home/TripCard";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
 import type { BlogPost } from "@/lib/posts";
@@ -28,6 +28,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
     <main className="tp pg" id="top">
       <JsonLd data={postGraph(post, site)} />
       <PostProgress />
+      <PostVideos />
       <div className="tp-wrap">
         <Breadcrumb title="Blog" href="/blog/" />
         <article aria-labelledby="post-title">

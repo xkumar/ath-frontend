@@ -94,6 +94,36 @@ export function PostToc({ toc }: { toc: { id: string; title: string }[] }) {
 }
 
 
+/**
+ * The videos of the article (a YouTube link on a line of its own, made into a picture with a play button by the backend) turn into the player
+ * when clicked. Until then nothing of YouTube is loaded, and without scripting the picture is still a link to the video. A click with Ctrl, Cmd
+ * or Shift, or the middle button, keeps its normal meaning (open the video on YouTube in a new tab).
+ */
+export function PostVideos() {
+  useEffect(() => {
+    const body = document.getElementById("bs-body");
+    if (!body) return;
+    const click = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const box = (e.target as Element).closest<HTMLElement>(".bs-yt-a")?.parentElement;
+      const id = box?.dataset.yt;
+      if (!box || !id || !/^[\w-]{11}$/.test(id)) return;
+      e.preventDefault();
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      f.title = "YouTube video player";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.className = "bs-yt-f";
+      box.replaceChildren(f);
+      f.focus();
+    };
+    body.addEventListener("click", click);
+    return () => body.removeEventListener("click", click);
+  }, []);
+  return null;
+}
+
 /** The share icon: hover, focus or click opens a menu with the ways to share the article. */
 export function ShareMenu({ title }: { title: string }) {
   const [open, setOpen] = useState(false);
