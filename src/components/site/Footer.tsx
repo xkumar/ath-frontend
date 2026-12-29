@@ -165,7 +165,7 @@ async function FooterLower({ f }: { f: FooterData }) {
                         <b>{e.name}</b>
                         <i aria-hidden="true">&middot;</i>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={flagFor(e.country_code)} alt={e.country ? `Flag of ${e.country}` : "Flag"} width={20} height={14} />
+                        <img src={flagFor(e.country_code)} alt={e.country ? `Flag of ${e.country}` : "Flag"} width={20} height={14} loading="lazy" decoding="async" />
                         <span>{e.country}</span>
                       </p>
                       <a href={e.whatsapp_url ?? `tel:${e.tel}`} target="_blank" rel="noopener">
@@ -191,7 +191,7 @@ async function FooterLower({ f }: { f: FooterData }) {
         {f.co2.show && f.co2.logo ? (
           <a href={f.co2.url ?? "#"} target="_blank" rel="noopener">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={siteImage(f.co2.logo.url, 384)} alt={f.co2.logo.alt} width={148} height={48} />
+            <img src={siteImage(f.co2.logo.url, 384)} alt={f.co2.logo.alt} width={148} height={48} loading="lazy" decoding="async" />
           </a>
         ) : null}
       </div>

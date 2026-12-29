@@ -78,7 +78,7 @@ export function Expert({ data }: { data: ExpertData }) {
                 <p className="sx-who">
                   <b>{c.name}</b>
                   {c.country ? <> · {c.country}</> : null} {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={flagFor(c.country_code)} alt={c.country ? `Flag of ${c.country}` : "Flag"} width={20} height={14} />
+                  <img src={flagFor(c.country_code)} alt={c.country ? `Flag of ${c.country}` : "Flag"} width={20} height={14} loading="lazy" decoding="async" />
                 </p>
                 <p className="sx-ct">
                   {c.whatsapp_url ? "WhatsApp:" : "Phone call:"}{" "}
