@@ -9,6 +9,7 @@ import { HbCalendar, isoDate, MNAME } from "./HbCalendar";
 import { HbPicker } from "./HbPicker";
 import { addonAmount, calc, maxAddon, privateConfig, tripConfig, usd, type Calc, type Config, type Promo } from "./pricing";
 import { Icon } from "@/icons/Icon";
+import { AcceptedCards } from "./AcceptedCards";
 
 const Ctx = createContext<{ open: (departureId?: number) => void }>({ open: () => {} });
 export const useBooking = () => useContext(Ctx);
@@ -85,8 +86,6 @@ const blocker = (S: State, n: number) => {
 const dialString = (t: Traveler) => `${byIso(t.dial)?.[2] ?? ""} ${t.ph.trim()}`.trim();
 const FOCUSABLE = "button,input,select,textarea,a[href],summary";
 
-const CARDS: [icon: string, name: string][] = [["brand-pay-visa", "Visa"], ["brand-pay-mastercard", "Mastercard"], ["brand-pay-amex", "American Express"], ["brand-pay-unionpay", "UnionPay"]];
-
 /** The reassurance under the order summary: the payment is encrypted, and the cards that are accepted. */
 function SecurePay() {
   return (
@@ -99,13 +98,7 @@ function SecurePay() {
           Your card details are safe!
         </span>
       </p>
-      <ul aria-label="Accepted cards">
-        {CARDS.map(([icon, name]) => (
-          <li key={icon}>
-            <Icon name={icon} role="img" aria-hidden={false} aria-label={name} />
-          </li>
-        ))}
-      </ul>
+      <AcceptedCards />
     </div>
   );
 }

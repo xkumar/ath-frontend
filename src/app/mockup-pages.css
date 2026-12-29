@@ -1198,3 +1198,10 @@ body:has(.fd-side.open) #chatbase-bubble-button,body:has(.fd-side.open) #chatbas
   .bs-body .bs-yt-play::before{left:20px;top:16px;border-width:10px 0 10px 16px}
 }
 @media (prefers-reduced-motion: reduce){ .bs-body .bs-yt-play{transition:none} }
+/* payment page: the secure-payment note and the accepted cards under the form, the same as the booking form */
+.pay-secure{margin-top:20px}
+.pay-secure p{display:flex;align-items:center;gap:12px;margin:0;padding:0 0 12px;font:400 15px/22px var(--body);color:var(--muted)}
+.pay-secure p svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--ok);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pay-secure ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0 0 0 40px}
+.pay-secure li{display:flex}
+.pay-secure li svg{width:44px;height:auto;aspect-ratio:750/471;border-radius:4px;box-shadow:0 0 0 1px var(--line)}

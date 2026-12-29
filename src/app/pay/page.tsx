@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/pages/Breadcrumb";
+import { AcceptedCards } from "@/components/booking/AcceptedCards";
 import { PayForm } from "@/components/pay/PayForm";
 import { Icon } from "@/icons/Icon";
 import { pageMeta } from "@/lib/seo";
@@ -24,12 +25,17 @@ export default async function PayPage() {
           ) : (
             <p className="inq-err">The payment form is not available right now. Please try again shortly or contact us.</p>
           )}
-          <aside className="pay-note">
-            <Icon name="ui-lock" />
+          <div className="pay-secure">
             <p>
-              You will be taken to our bank&rsquo;s secure page to enter your card details. The card processing fee is shown before you pay.
+              <Icon name="ui-lock" />
+              <span>
+                This is a secure and SSL encrypted payment.
+                <br />
+                Your card details are safe!
+              </span>
             </p>
-          </aside>
+            <AcceptedCards />
+          </div>
         </div>
       </div>
     </main>
